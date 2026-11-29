@@ -92,6 +92,9 @@
    Actualizado el 16 de noviembre de 2026: la Amarok se republicó gratis y
    cambió de id y de URL (#4204181048), mismo precio US$ 26.000. Su tarjeta
    vuelve a enlazar a Mercado Libre. Ningún otro cambio.
+   Actualizado el 29 de noviembre de 2026: la Amarok bajó a US$ 25.000 en
+   Mercado Libre, sin cambio de id (#4204181048). Las otras tres unidades
+   siguen activas con el mismo precio. Lectura pública de las fichas del 29/11.
    ============================================================================= */
 
 export const UNIDADES = [
@@ -99,7 +102,7 @@ export const UNIDADES = [
   {
     id: '4204181048',
     titulo: 'Volkswagen Amarok V6 Highline — 3.0 258 cv 4x4 AT',
-    precio: 26000,
+    precio: 25000,
     moneda: 'USD',
     /* Republicada entre el 11/09 y el 16/09/2026 (id nuevo; el viejo
        #3786044120 quedó finalizado y su enlace está muerto). Al republicarla
@@ -115,7 +118,9 @@ export const UNIDADES = [
        Venció cerca del 14/11 (#4084892066 finalizada; el 15/11 la tarjeta
        quedó sin enlace) y se republicó gratis el 16/11/2026 (id nuevo; el
        viejo #4084892066 quedó finalizado y su enlace está muerto). Mismo
-       precio, US$ 26.000, verificado en la ficha pública el 16/11. */
+       precio, US$ 26.000, verificado en la ficha pública el 16/11.
+       Precio bajado a US$ 25.000 sin republicar (mismo id), verificado en la
+       ficha pública el 29/11. */
     url: 'https://auto.mercadolibre.com.ar/MLA-4204181048-volkswagen-amarok-30-cd-tdi-258cv-v6-highline-4x4-at-_JM',
     estado: 'publicada',
     foto: 'amarok-v6-2023.webp',
