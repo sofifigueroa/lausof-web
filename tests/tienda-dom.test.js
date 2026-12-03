@@ -348,6 +348,22 @@ test('sin compra en el catálogo (`reservar: null`, 18/11): «Reservar» y «Ped
   assert.strictEqual(sin.$$('[data-asistente-abrir]').length, 0);
 });
 
+test('`enlaces.privacidad` en null, vacío o ausente (Apacheta, 03/12): la vitrina se dibuja igual, en es/en/pt, sin un enlace muerto', async () => {
+  const conPrivacidad = (valor) => { const cat = catalogo(); cat.enlaces.privacidad = valor; return cat; };
+  const sinClave = () => { const cat = catalogo(); delete cat.enlaces.privacidad; return cat; };
+  const sinEnlaces = () => { const cat = catalogo(); delete cat.enlaces; return cat; };
+  for (const archivo of ['traslado-salta-cafayate.html', 'en/salta-to-cafayate-transfer.html', 'pt/traslado-salta-cafayate.html']) {
+    const base = await abrir(archivo, { cat: conPrivacidad(`${SITIO}/lausof/privacidad`) });
+    const cuerpo = base.doc.body.innerHTML;
+    assert.ok(base.zonas().some(Boolean), `${archivo}: la vitrina dibujó precios`);
+    for (const [que, cat] of [['null', conPrivacidad(null)], ['vacío', conPrivacidad('')], ['sin la clave', sinClave()], ['sin enlaces', sinEnlaces()]]) {
+      const p = await abrir(archivo, { cat });
+      assert.strictEqual(p.doc.body.innerHTML, cuerpo, `${archivo}, privacidad ${que}: la página cambió`);
+      assert.ok(p.$$('a').every((a) => { const h = a.getAttribute('href'); return h && h !== 'null' && h !== 'undefined'; }), `${archivo}, ${que}: un enlace muerto`);
+    }
+  }
+});
+
 test('el catálogo se pide en el idioma de la página, y los nombres y vehículos se muestran como llegan', async () => {
   for (const [archivo, idioma] of [['traslado-salta-cafayate.html', 'es'], ['en/salta-to-cafayate-transfer.html', 'en'], ['pt/traslado-salta-cafayate.html', 'pt']]) {
     const p = await abrir(archivo);

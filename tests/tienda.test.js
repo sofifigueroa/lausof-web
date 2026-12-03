@@ -207,6 +207,23 @@ test('«Botón de arrepentimiento»: literal, en la fila legal del pie de cada p
   assert.doesNotMatch(css, /pie-arrepentimiento/, 'tienda.css no estiliza el enlace de arrepentimiento');
 });
 
+test('`enlaces.privacidad` del catálogo puede llegar en null (Apacheta, 03/12): el pie lleva siempre nuestro aviso y nada del catálogo', async () => {
+  // La vitrina no lee `enlaces.privacidad`: el aviso es el nuestro (scripts/menu.mjs, Ley 25.326 art. 6).
+  // Con la dirección, null, vacía o sin la clave, cada página sale idéntica, sin un enlace muerto ni «null».
+  const con = await salida(perfilDemo(), ENLACES);
+  const propio = { es: '/privacidad.html', en: '/en/privacy.html', pt: '/pt/privacidade.html' };
+  const { privacidad: _, ...sinClave } = ENLACES;
+  for (const enlaces of [{ ...ENLACES, privacidad: null }, { ...ENLACES, privacidad: '' }, sinClave]) {
+    const out = await salida(perfilDemo(), enlaces);
+    for (const [archivo, html] of Object.entries(out)) {
+      assert.strictEqual(html, con[archivo], `${archivo} con privacidad ${JSON.stringify(enlaces.privacidad)}`);
+      if (!/<body[\s>]/.test(html)) continue;
+      assert.ok(html.includes(`<p class="legal-enlaces"><a href="${propio[idiomaDe(archivo)]}"`), `${archivo}: el aviso propio en el pie`);
+      assert.doesNotMatch(html, /\/lausof\/privacidad|href="(?:null|undefined)?"/, `${archivo}: un enlace de privacidad del catálogo o muerto`);
+    }
+  }
+});
+
 test('el botón del chat va redondo y sobre la barra del teléfono (R5)', () => {
   const css = fs.readFileSync(path.join(raiz, 'css', 'tienda.css'), 'utf8');
   assert.match(css, /@media\(max-width:880px\)\{:root\{--apacheta-asistente-abajo:calc\(85px \+ env\(safe-area-inset-bottom\)\);--apacheta-asistente-forma:redonda\}\}/);
