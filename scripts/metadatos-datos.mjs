@@ -87,7 +87,7 @@ export const METADATOS = {
   },
   "flota-en-venta.html": {
     "titulo": "Flota en venta: unidades usadas en Salta | Lausof",
-    "descripcion": "Unidades de la flota de Lausof en venta en Salta Capital: combis Sprinter 19+1, Volkswagen Amarok V6 y Mercedes-Benz ML350. Se pueden ver y probar."
+    "descripcion": "Unidades de la flota de Lausof en venta en Salta Capital: combis Sprinter 19+1 y Volkswagen Amarok V6. Se pueden ver y probar."
   },
   "galeria.html": {
     "titulo": "Flota de Lausof: combis, camiones y 4x4 en Salta",

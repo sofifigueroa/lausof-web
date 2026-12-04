@@ -887,7 +887,7 @@ publicadas: habilitaciones CNRT y AMT vigentes, seguro de carga y pasajeros
 vigente, agencia de turismo habilitada, registro de temperatura durante el
 viaje, psicofísicos y ART de los choferes al día, GPS en las unidades en
 servicio, más de una década de trabajo en la Puna y los 120.000 km de la
-ML350. (La capacidad de carga de 7,5 toneladas era del camión plancha, el
+ML350 (vendida: salió del sitio el 04/12/2026). (La capacidad de carga de 7,5 toneladas era del camión plancha, el
 Accelo 1016, vendido: salió del sitio el 04/11/2026.) De todo eso siguen
 faltando los números (CNRT, AMT, legajo de la agencia) y el nombre de la
 aseguradora, que son lo único que se publica cuando lleguen.

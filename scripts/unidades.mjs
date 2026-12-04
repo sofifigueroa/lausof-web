@@ -95,6 +95,10 @@
    Actualizado el 29 de noviembre de 2026: la Amarok bajó a US$ 25.000 en
    Mercado Libre, sin cambio de id (#4204181048). Las otras tres unidades
    siguen activas con el mismo precio. Lectura pública de las fichas del 29/11.
+   Actualizado el 4 de diciembre de 2026: se sacó el Mercedes-Benz ML350 2007
+   (#4162770210, $ 21.500.000), vendido (aviso de Lautaro del 04/12).
+   Comprador, precio final y canal, pendientes de confirmar. Quedan tres
+   unidades publicadas.
    ============================================================================= */
 
 export const UNIDADES = [
@@ -172,28 +176,6 @@ export const UNIDADES = [
     foto: 'sprinter-2016.webp',
     ficha: ['2016', '684.000 km', '19+1 pasajeros', 'Diésel', 'Único dueño'],
     resumen: 'Motor a nuevo, recién rectificado. Único dueño desde cero, siempre dentro de la flota de la empresa.'
-  },
-
-  {
-    id: '4162770210',
-    titulo: 'Mercedes-Benz ML350 3.5 nafta — 4x4',
-    precio: 21500000,
-    moneda: 'ARS',
-    /* Republicada entre el 04/10 y el 06/10/2026 (id nuevo; el viejo
-       #2064024005 quedó finalizado y su enlace está muerto). El precio no
-       cambió: $ 23.000.000, verificado en la ficha pública el 10/10.
-       Precio bajado a $ 22.000.000 sin republicar (mismo id), verificado en la
-       ficha pública el 14/10.
-       Republicada antes del 15/11/2026 (id nuevo; el viejo #2154314473 quedó
-       finalizado y su enlace está muerto). Precio bajado a $ 21.500.000,
-       verificado en la ficha pública el 15/11. */
-    url: 'https://auto.mercadolibre.com.ar/MLA-4162770210-mercedes-benz-clase-ml-35-ml350-nafta-_JM',
-    estado: 'publicada',
-    foto: 'ml350-2007.webp',
-    /* La ficha de Mercado Libre y la descripción no coincidían en los kilómetros.
-       Lautaro confirmó el 16/08 que valen los 120.000 km de la ficha. */
-    ficha: ['2007', '120.000 km', '4x4', 'Automática', 'Nafta', '272 hp'],
-    resumen: 'Se le cambiaron amortiguadores, parrillas y bujes. Neumáticos nuevos Kumho y pantalla multimedia con cámara. Estado general impecable.'
   }
 
 ];
