@@ -99,6 +99,10 @@
    (#4162770210, $ 21.500.000), vendido (aviso de Lautaro del 04/12).
    Comprador, precio final y canal, pendientes de confirmar. Quedan tres
    unidades publicadas.
+   Actualizado el 5 de diciembre de 2026: la Sprinter 2016 se republicó gratis
+   y cambió de id y de URL (#2353379423; el viejo #4162730646 quedó
+   finalizado), mismo precio $ 37.000.000, mismo texto y fotos. Su tarjeta
+   enlaza a la ficha nueva. Ningún otro cambio.
    ============================================================================= */
 
 export const UNIDADES = [
@@ -158,7 +162,7 @@ export const UNIDADES = [
   },
 
   {
-    id: '4162730646',
+    id: '2353379423',
     titulo: 'Mercedes-Benz Sprinter 515 — combi 19+1',
     precio: 37000000,
     moneda: 'ARS',
@@ -170,8 +174,11 @@ export const UNIDADES = [
        ficha pública el 14/10.
        Republicada antes del 15/11/2026 (id nuevo; el viejo #4031198338 quedó
        finalizado y su enlace está muerto). Precio bajado a $ 37.000.000,
-       verificado en la ficha pública el 15/11. */
-    url: 'https://auto.mercadolibre.com.ar/MLA-4162730646-mercedes-benz-sprinter-21-515-combi-4325-150cv-191-_JM',
+       verificado en la ficha pública el 15/11.
+       Republicada gratis el 05/12/2026 (id nuevo; el viejo #4162730646 quedó
+       finalizado y su enlace está muerto). Mismo precio, $ 37.000.000, mismo
+       texto y fotos. */
+    url: 'https://auto.mercadolibre.com.ar/MLA-2353379423-mercedes-benz-sprinter-21-515-combi-4325-150cv-191-_JM',
     estado: 'publicada',
     foto: 'sprinter-2016.webp',
     ficha: ['2016', '684.000 km', '19+1 pasajeros', 'Diésel', 'Único dueño'],
