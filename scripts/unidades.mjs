@@ -103,6 +103,11 @@
    y cambió de id y de URL (#2353379423; el viejo #4162730646 quedó
    finalizado), mismo precio $ 37.000.000, mismo texto y fotos. Su tarjeta
    enlaza a la ficha nueva. Ningún otro cambio.
+   Actualizado el 12 de diciembre de 2026: la Sprinter 2019 se republicó y
+   cambió de id y de URL (#4307995470; el viejo #2279223455 dejó de verse en
+   público el 10/12) y bajó a $ 50.000.000. La Amarok bajó a US$ 24.000 en
+   Mercado Libre, sin cambio de id (#4204181048). Lectura pública del vigía
+   del 12/12 (fichas y vitrinas).
    ============================================================================= */
 
 export const UNIDADES = [
@@ -110,7 +115,7 @@ export const UNIDADES = [
   {
     id: '4204181048',
     titulo: 'Volkswagen Amarok V6 Highline — 3.0 258 cv 4x4 AT',
-    precio: 25000,
+    precio: 24000,
     moneda: 'USD',
     /* Republicada entre el 11/09 y el 16/09/2026 (id nuevo; el viejo
        #3786044120 quedó finalizado y su enlace está muerto). Al republicarla
@@ -128,7 +133,9 @@ export const UNIDADES = [
        viejo #4084892066 quedó finalizado y su enlace está muerto). Mismo
        precio, US$ 26.000, verificado en la ficha pública el 16/11.
        Precio bajado a US$ 25.000 sin republicar (mismo id), verificado en la
-       ficha pública el 29/11. */
+       ficha pública el 29/11.
+       Precio bajado a US$ 24.000 sin republicar (mismo id), verificado en la
+       ficha pública el 12/12. */
     url: 'https://auto.mercadolibre.com.ar/MLA-4204181048-volkswagen-amarok-30-cd-tdi-258cv-v6-highline-4x4-at-_JM',
     estado: 'publicada',
     foto: 'amarok-v6-2023.webp',
@@ -137,9 +144,9 @@ export const UNIDADES = [
   },
 
   {
-    id: '2279223455',
+    id: '4307995470',
     titulo: 'Mercedes-Benz Sprinter 515 — combi 19+1',
-    precio: 52000000,
+    precio: 50000000,
     moneda: 'ARS',
     /* Republicada entre el 08/09 y el 10/09/2026 (id nuevo; el viejo
        #1972787369 quedó finalizado y su enlace está muerto). Al republicarla
@@ -153,8 +160,11 @@ export const UNIDADES = [
        ficha pública el 14/10.
        Republicada antes del 15/11/2026 (id nuevo; el viejo #4055363136 quedó
        finalizado y su enlace está muerto). Mismo precio, $ 52.000.000,
-       verificado en la ficha pública el 15/11. */
-    url: 'https://auto.mercadolibre.com.ar/MLA-2279223455-mercedes-benz-sprinter-21-515-combi-4325-150cv-191-_JM',
+       verificado en la ficha pública el 15/11.
+       Republicada antes del 12/12/2026 (id nuevo; el viejo #2279223455 dejó
+       de verse en público el 10/12) y bajada a $ 50.000.000, verificado en la
+       ficha pública y en la vitrina de Raúl el 12/12. */
+    url: 'https://auto.mercadolibre.com.ar/MLA-4307995470-mercedes-benz-sprinter-21-515-combi-4325-150cv-191-_JM',
     estado: 'publicada',
     foto: 'sprinter-2019.webp',
     ficha: ['2019', '480.000 km', '19+1 pasajeros', 'Diésel', 'Único dueño'],
