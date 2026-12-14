@@ -36,15 +36,28 @@ test('próximos recitales: hay filas y la lista está marcada para el script', (
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
+const etiqueta = (iso) => {
+  const [a, m, d] = iso.split('-').map(Number);
+  return `${DIAS[new Date(Date.UTC(a, m - 1, d)).getUTCDay()]} ${d} ${MESES[m - 1]}`;
+};
+
+// Una noche: <time datetime> = data-hasta y "vie 11 dic". Varias noches seguidas
+// (un festival): <time datetime> es la primera, data-hasta la última y el texto
+// "vie 5 – lun 8 feb", como en las páginas de evento (tests/eventos.test.js).
 test('próximos recitales: cada fila tiene fecha válida, igual al <time> y con el día de la semana correcto', () => {
   for (const { hasta, cuerpo } of filasHtml) {
     assert.match(hasta, /^\d{4}-\d{2}-\d{2}$/, `data-hasta mal escrito: "${hasta}"`);
     const t = cuerpo.match(/<time datetime="([^"]*)">([^<]*)<\/time>/);
     assert.ok(t, `la fila ${hasta} no tiene <time>`);
-    assert.strictEqual(t[1], hasta, `la fila ${hasta} muestra otra fecha en el <time>`);
-    const [a, m, d] = hasta.split('-').map(Number);
-    const fecha = new Date(Date.UTC(a, m - 1, d));
-    const esperado = `${DIAS[fecha.getUTCDay()]} ${d} ${MESES[m - 1]}`;
+    assert.match(t[1], /^\d{4}-\d{2}-\d{2}$/, `datetime mal escrito en la fila ${hasta}: "${t[1]}"`);
+    assert.ok(t[1] <= hasta, `la fila ${hasta} empieza después de terminar (${t[1]})`);
+    let esperado = etiqueta(hasta);
+    if (t[1] < hasta) {
+      const [ini, fin] = [etiqueta(t[1]).split(' '), etiqueta(hasta).split(' ')];
+      esperado = ini[2] === fin[2]
+        ? `${ini[0]} ${ini[1]} – ${fin.join(' ')}`
+        : `${ini.join(' ')} – ${fin.join(' ')}`;
+    }
     assert.strictEqual(t[2], esperado, `la fila ${hasta} dice "${t[2]}", debería decir "${esperado}"`);
   }
 });
@@ -61,10 +74,13 @@ test('próximos recitales: cada fila cotiza por WhatsApp con un mensaje que nomb
     // La primera línea nombra el recital; abajo van los renglones para
     // completar (scripts/prefill.mjs).
     const texto = decodeURIComponent(wa[1]).split('\n')[0];
-    assert.match(texto, /^Hola Lausof, quiero cotizar una combi al recital de .+ \(\d{1,2}\/\d{1,2}\)$/,
+    assert.match(texto, /^Hola Lausof, quiero cotizar una combi al recital de .+ \((\d{1,2} al )?\d{1,2}\/\d{1,2}\)$/,
       `mensaje pre-armado inesperado en la fila ${hasta}: "${texto}"`);
     const [, m, d] = hasta.split('-').map(Number);
-    assert.ok(texto.endsWith(`(${d}/${m})`), `el mensaje de la fila ${hasta} nombra otra fecha`);
+    const desde = cuerpo.match(/<time datetime="\d{4}-\d{2}-(\d{2})">/);
+    const dia1 = desde ? Number(desde[1]) : d;
+    const fecha = dia1 === d ? `(${d}/${m})` : `(${dia1} al ${d}/${m})`;
+    assert.ok(texto.endsWith(fecha), `el mensaje de la fila ${hasta} nombra otra fecha (se esperaba ${fecha})`);
   }
 });
 
