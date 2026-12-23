@@ -112,6 +112,10 @@
    id y de URL (#2409391113; el viejo #4204181048 dejó de verse en público),
    mismo precio US$ 24.000. Ningún otro cambio. Lectura pública del vigía del
    19/12 (vitrina de LAUSOF).
+   Actualizado el 23 de diciembre de 2026: bajaron dos precios en Mercado
+   Libre, sin cambios de id: Sprinter 2019 a $ 48.000.000 (#4307995470) y
+   Sprinter 2016 a $ 36.000.000 (#2353379423). La Amarok no cambió. Lectura
+   pública del vigía del 23/12 (fichas y vitrina de Raúl).
    ============================================================================= */
 
 export const UNIDADES = [
@@ -153,7 +157,7 @@ export const UNIDADES = [
   {
     id: '4307995470',
     titulo: 'Mercedes-Benz Sprinter 515 — combi 19+1',
-    precio: 50000000,
+    precio: 48000000,
     moneda: 'ARS',
     /* Republicada entre el 08/09 y el 10/09/2026 (id nuevo; el viejo
        #1972787369 quedó finalizado y su enlace está muerto). Al republicarla
@@ -170,7 +174,9 @@ export const UNIDADES = [
        verificado en la ficha pública el 15/11.
        Republicada antes del 12/12/2026 (id nuevo; el viejo #2279223455 dejó
        de verse en público el 10/12) y bajada a $ 50.000.000, verificado en la
-       ficha pública y en la vitrina de Raúl el 12/12. */
+       ficha pública y en la vitrina de Raúl el 12/12.
+       Precio bajado a $ 48.000.000 sin republicar (mismo id), verificado en la
+       ficha pública y en la vitrina de Raúl el 23/12. */
     url: 'https://auto.mercadolibre.com.ar/MLA-4307995470-mercedes-benz-sprinter-21-515-combi-4325-150cv-191-_JM',
     estado: 'publicada',
     foto: 'sprinter-2019.webp',
@@ -181,7 +187,7 @@ export const UNIDADES = [
   {
     id: '2353379423',
     titulo: 'Mercedes-Benz Sprinter 515 — combi 19+1',
-    precio: 37000000,
+    precio: 36000000,
     moneda: 'ARS',
     /* Republicada entre el 04/10 y el 06/10/2026 (id nuevo; el viejo
        #2064023927 quedó finalizado y su enlace está muerto). Precio subido a
@@ -194,7 +200,9 @@ export const UNIDADES = [
        verificado en la ficha pública el 15/11.
        Republicada gratis el 05/12/2026 (id nuevo; el viejo #4162730646 quedó
        finalizado y su enlace está muerto). Mismo precio, $ 37.000.000, mismo
-       texto y fotos. */
+       texto y fotos.
+       Precio bajado a $ 36.000.000 sin republicar (mismo id), verificado en la
+       ficha pública y en la vitrina de Raúl el 23/12. */
     url: 'https://auto.mercadolibre.com.ar/MLA-2353379423-mercedes-benz-sprinter-21-515-combi-4325-150cv-191-_JM',
     estado: 'publicada',
     foto: 'sprinter-2016.webp',
