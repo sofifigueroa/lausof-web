@@ -100,3 +100,47 @@ test('una foto de la biblioteca en un encabezado mide al menos 1600 px de ancho'
     }
   }
 });
+
+// Ninguna patente legible en una página pública (Lautaro, 05/11/2026). El
+// control semanal mira la carpeta de Drive, no lo que ya está publicado: así 16
+// fotos en uso pasaron con la patente a la vista hasta el 28/12/2026. No se
+// intenta leer patentes: se exige que alguien haya mirado cada foto en uso, y
+// que haya mirado esos bytes. `en_uso` cubre todo assets/, no sólo assets/fotos/.
+const NOMBRE_DE_VEHICULO = /combi|minibus|camion|4x4|flota|vehiculo|sprinter|amarok|hilux|pasajeros|charter|refrigerad|transporte|^unidades\//;
+const enUso = new Map(manifiesto.en_uso.map((f) => [f.archivo, f]));
+
+// Fotos que piden las páginas, las hojas y los scripts (img, srcset, og:image,
+// JSON-LD, url()), cada una por su original: sin -400w, sin -movil y sin .avif.
+const fotosEn = (texto) => [...sinComentarios(texto).matchAll(/assets\/([\w./-]+\.(?:webp|avif|jpe?g|png))/g)]
+  .map((m) => m[1].replace(/(?:-movil)?(?:-\d+w)?\.(?:webp|avif)$/, '.webp'))
+  .filter((a) => !/(?:^|\/)(?:logo-|favicon|apple-touch-icon)/.test(a));
+
+function sinRevisar(archivo, ficha, huella) {
+  if (!ficha) return `${archivo}: no está en «en_uso» de biblioteca.json. Mirarla a tamaño completo, difuminar toda patente y recién ahí anotarla`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ficha.revisada || '')) return `${archivo}: falta la fecha en que se revisó`;
+  if (typeof ficha.vehiculo !== 'boolean') return `${archivo}: falta decir si se ve un vehículo`;
+  if (!ficha.vehiculo && NOMBRE_DE_VEHICULO.test(archivo)) return `${archivo}: el nombre dice vehículo y la ficha dice que no`;
+  if (ficha.sha256 !== huella) return `${archivo}: cambió después de revisada (${ficha.revisada}); volver a mirarla`;
+  return null;
+}
+
+test('cada foto en uso está revisada: ninguna patente legible', () => {
+  const textos = Object.values(paginas);
+  for (const [carpeta, ext] of [['css', '.css'], ['js', '.js']]) {
+    for (const a of fs.readdirSync(path.join(raiz, carpeta))) if (a.endsWith(ext)) textos.push(fs.readFileSync(path.join(raiz, carpeta, a), 'utf8'));
+  }
+  const usadas = [...new Set(textos.flatMap(fotosEn))].sort();
+  assert.ok(usadas.length > 50, `sólo ${usadas.length} fotos en uso: el patrón dejó de encontrarlas`);
+  const problemas = usadas.map((a) => sinRevisar(a, enUso.get(a), sha(path.join(raiz, 'assets', a)))).filter(Boolean);
+  assert.deepStrictEqual(problemas, []);
+});
+
+test('una foto de vehículo nueva, sin fecha, mal anotada o cambiada no pasa la revisión', () => {
+  const ficha = { vehiculo: true, revisada: '2026-12-28', sha256: 'a' };
+  assert.deepStrictEqual(fotosEn('<img srcset="/assets/galeria/combi-nueva-movil-400w.avif 400w">'), ['galeria/combi-nueva.webp']);
+  assert.strictEqual(sinRevisar('galeria/combi-nueva.webp', ficha, 'a'), null);
+  assert.match(sinRevisar('galeria/combi-nueva.webp', undefined, 'a'), /no está en «en_uso»/);
+  assert.match(sinRevisar('galeria/combi-nueva.webp', { ...ficha, revisada: '' }, 'a'), /falta la fecha/);
+  assert.match(sinRevisar('galeria/combi-nueva.webp', { ...ficha, vehiculo: false }, 'a'), /el nombre dice vehículo/);
+  assert.match(sinRevisar('galeria/combi-nueva.webp', ficha, 'b'), /cambió después de revisada/);
+});

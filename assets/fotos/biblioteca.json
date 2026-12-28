@@ -753,5 +753,548 @@
    "lote": "lote-1",
    "motivo": "el minibús queda en el medio de la ruta (Lautaro, 06/11/2026)"
   }
+ ],
+ "_nota_en_uso": "Todas las fotos que muestra el sitio (también fuera de assets/fotos/): «vehiculo» dice si se ve alguno, propio o ajeno, y «revisada» es el día en que alguien miró ese archivo a tamaño completo y no se lee ninguna patente. El sha256 fija la versión revisada. Una foto nueva entra acá después de mirarla; tests/biblioteca.test.js lo vigila.",
+ "en_uso": [
+  {
+   "archivo": "4x4-1-salinas-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "4f9b3812ace2374e072a3c25b0ab8b5ca4785f527b4c3b08dda7b43513bd297f"
+  },
+  {
+   "archivo": "4x4-2-hilux.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "ffb5c0085f2f4c1ad5edfc953829ff8f8ad505ddba4c8f3232f1b7258583bd8d"
+  },
+  {
+   "archivo": "alquiler-4x4/og-alquiler-4x4.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "26ceeea04e402675562e9b7f02d24bb6402c1ce34b5f8b888c9c2972207e28ff"
+  },
+  {
+   "archivo": "autoelevadores/og-autoelevadores.jpg",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "508455f7271b6d828dcfe2299ddebd32ac5fad778f9b6e3cf1631d865e98f810"
+  },
+  {
+   "archivo": "cargas-5-flota-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "8ac051fcadaee5a555ccffb9a53b3042844aafda4844ef51a226b2770eb93064"
+  },
+  {
+   "archivo": "charter/charter-1-hornocal-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "181f7ddf8de24bebfd58e732a341fb222e227835825f04a9224a71c77832da01"
+  },
+  {
+   "archivo": "charter/charter-2-grupo.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "b256920a14eb329be22119c0e80845e6bffb3dd726f01a6fa9d3b9d64335aba4"
+  },
+  {
+   "archivo": "charter/charter-3-minibus.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "4ab43e2b9c91f58831783d0cb40d984012258bddf4b363466493aa9b9e672990"
+  },
+  {
+   "archivo": "charter/og-charter-v2.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "537ac6a72dd0a48bc26534bc89954b63b5b6e6f3ca69d79171c296d91c8f97f7"
+  },
+  {
+   "archivo": "clubes/clubes-minibus-delegaciones-lausof.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "6ad4f7beec98fa47255d8af822d93e0268bf16d6d19b57ae499d15737cde419c"
+  },
+  {
+   "archivo": "clubes/clubes-minibus-nieve-lausof-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "371307c0c3b95a125ed6b1a78c5aa6e10f745e1ab37c1e5e4b74063f7587eb35"
+  },
+  {
+   "archivo": "clubes/clubes-minibus-ruta-noa-lausof-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "2730d644b4770978e66eaf1af1f8fb8c4ee12ddbbb45264d9eb8708e4f37722b"
+  },
+  {
+   "archivo": "clubes/og-clubes-v2.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "537ac6a72dd0a48bc26534bc89954b63b5b6e6f3ca69d79171c296d91c8f97f7"
+  },
+  {
+   "archivo": "empresas/og-empresas-v2.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "55e3658c9b8da21669ff633560362232aa933b007da97e2c906a73f4d5aa920c"
+  },
+  {
+   "archivo": "estudio/og-estudio.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "feebaa8da3c9c3cc47a38feaa93e3b9b2b978c2ce0d0184cfbc7e46e950a24e7"
+  },
+  {
+   "archivo": "eventos/og-carnaval-quebrada.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "1da0974692806dd07bc26dfcd6f263f77cdf3c8eb6d3f7f8bb0b88a737c2f6c6"
+  },
+  {
+   "archivo": "eventos/og-semana-santa.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "2a71ecbef2f07a3f7a7708911145ed3e107fa2accffa23d2d78c43c90d2e8977"
+  },
+  {
+   "archivo": "eventos/og-serenata-cafayate-v2.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "c5c844d32a7b8af7b0a520fa38c5be9f60bc4dc4279ad27b11e5b4f15a0df21c"
+  },
+  {
+   "archivo": "eventos/og-trail-jujuy.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "aecda7664abb0055556823693c7c15e3d91bd52dac12af4a832ad68cc4e7c244"
+  },
+  {
+   "archivo": "eventos/og-tren-a-las-nubes.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "de0b184d18f544aaf28d522be7b6e1d8fbd6410f9654e305c85e11582f15a365"
+  },
+  {
+   "archivo": "fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "8cf772526991c5bb08113e9f6b61433668c10d4dc0df06d6d76874a1b09de632"
+  },
+  {
+   "archivo": "fotos/4x4/camioneta-4x4-baliza-cerros-nevados-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "bc28d22d7cb2f4984079a1f264a450e8743ad25e18dc3cd0dc99900b1466ce01"
+  },
+  {
+   "archivo": "fotos/4x4/camioneta-4x4-camino-de-montana-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "01bf63e5eb77c1b301ea96a668df940f2d373014ce2319fb0efa8d3dc2f4e947"
+  },
+  {
+   "archivo": "fotos/4x4/camioneta-4x4-cono-de-arita-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "ae1378b33fcdab255814eeb19b08dcaffb9bcca4fb57460ada73a2c27d713460"
+  },
+  {
+   "archivo": "fotos/4x4/camionetas-4x4-barro-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "4d08b6b2c967166fff4b3e5eaf5ea301c0c811282ee87e919ab2fb7aa2f56df7"
+  },
+  {
+   "archivo": "fotos/4x4/camionetas-4x4-cerros-de-roca-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "3f2af1543eee28cbd4c8f866b17412f66b3695cf3d9062253c463d54b2b14162"
+  },
+  {
+   "archivo": "fotos/4x4/caravana-flota-tolar-grande-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "5f6267e54ac7436354ad18ee9367d05781d60fa6c5b7379ec65225414beceaa6"
+  },
+  {
+   "archivo": "fotos/autoelevadores/autoelevadores-lonking-patio-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "0d72a56b8d867ec95df16c8ad38343a83c3cca70a5b659329da2b00af574d906"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-atardecer-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "2aa19ce2be3a1172b7fdfe168189a33b2e8bc0ac65c90155568106d9c5f44278"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-frente-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "f059f6293904bcf5394d528725de6f552fa85b3b5bfbb9b6e4931011a1a18b70"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-puertas-abiertas-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "9e9f64676d5ed2f1f4aaa243dab271234c8025a48cbf0251cdf23a1a4c022896"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camion-termico-furgon-abierto-rampa-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "6d4bf8a5fef7a43b034be0aaede4ffb1fe26bfd91b66ef68c625b9b9a3808eff"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "8f8ed717c064ddcda085fab8420f49ed42d7c74f148cf7104787d27d800986bd"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camion-termico-iveco-frente-volcan-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "791622e1b4c8b6b716bd374c861f64bc8e16e2eb06d9d8dd532bed28a42e79ab"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camion-termico-iveco-puna-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "1fd6a62a180eec760c580970d8deb78b5e7dff127bd4f1ef5ca3a34a8e03353d"
+  },
+  {
+   "archivo": "fotos/cargas-frio/camiones-termicos-y-camionetas-puna-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "9128e30e072ee9371ee46ef256475d15cba60526f959a8061f5bfa68e762a8a2"
+  },
+  {
+   "archivo": "fotos/interior-unidades/furgon-termico-interior-equipo-frio-lausof-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "04e7cffcd3bd744579f13998cf55e3e990ed835844ee98dfa7d3ae7f50aaf196"
+  },
+  {
+   "archivo": "fotos/pasajeros-combis/combi-sprinter-dique-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "592c1df25451df366c29a2db1295f1d979eb9b988087f9dc188f9fd0418ec164"
+  },
+  {
+   "archivo": "fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "7f7b8a79d4912ca4d042b5c68f2e8d8b9baa61f89f2ec94a6657c13cfaa25d6e"
+  },
+  {
+   "archivo": "fotos/pasajeros-combis/minibus-cartel-la-caldera-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "737882a3b8795a4190f29d9e895fb986c1cc590c6759970fa9ef05b542238a77"
+  },
+  {
+   "archivo": "fotos/pasajeros-combis/minibus-entrada-la-caldera-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "30f90bbeaeadba4a52cc71dcc6db6241a48d17a1a3b78125728adc4ead720b06"
+  },
+  {
+   "archivo": "fotos/pasajeros-combis/minibus-lago-cordillera-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "412de30cc83655601d04b13d5e7eb1421db1ce912ae6fe2d8ead00dfa7284831"
+  },
+  {
+   "archivo": "fotos/pasajeros-combis/minibus-puente-la-caldera-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "683ea1453fa929ffc172ed3433bac6c882958e8c951d553c4927d652d196ec02"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "2d10c0f8a4ce70e2d6da47801a59946ab43c1c6e97bc7be106e391d3182960c4"
+  },
+  {
+   "archivo": "galeria/lausof-combi-trenalasnubes.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "13a6f8d91b96364df4770ed4b7ddbc618dc163db2c044406a66a9a4481fe79ab"
+  },
+  {
+   "archivo": "galeria/lausof-combis-vehiculos-turismo-salta-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "060943822682c18ce33bb39d4e65cedda57b0e866fbe354e65d132b5dc221a57"
+  },
+  {
+   "archivo": "galeria/lausof-minibus-nieve-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "12a3d3fdeaf1883a3feebed38541a0bca59fe7ee803871912a4eb50d90585142"
+  },
+  {
+   "archivo": "galeria/lausof-pasajeros-combi-cafayate-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "efaad4da0b547ed26e2b556c5cbb590c76b241c56d78925905a903c331857cb5"
+  },
+  {
+   "archivo": "galeria/lausof-salinasgrandes-combis-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "aa9b7933a6f3d36d3a58916e84b830d5bc1d7918ddbfb91a7479cb625f80627d"
+  },
+  {
+   "archivo": "galeria/turismo-humahuaca-purmamarca-lausof.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "3c0454433489c3d1ed3d39f66449258fc38f8543c57945db3a93dfd271fe5ffe"
+  },
+  {
+   "archivo": "galeria/turismo-purmamarca-transporte-lausof.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "5ffb591975863ec8acce485a20c2040dc8127b97c212e94505f1a54bf4122404"
+  },
+  {
+   "archivo": "galeria/turismo-sanantoniodeloscobres-lausof-transportes.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "531edb18b077bdf26c6fbdc4233376f25e4293bbb39de34f0bf8477ed205281d"
+  },
+  {
+   "archivo": "golf/golf-agasajo-paella.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "def21f34ed81bd65c9d9f4278788d86b180c94fa60f14d92fbe3d362831f4e2c"
+  },
+  {
+   "archivo": "golf/golf-banner-lausof-salon-premios.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "417da9070d6c4ce4b13d807031943216d5cf70ee80a9b08384ebbee474135c13"
+  },
+  {
+   "archivo": "golf/golf-banner-transportes-lausof.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "f64cc7a7ad1ae77243e168b8a0b2ce0b03a976c8e2fb91289430509b2c8c45a7"
+  },
+  {
+   "archivo": "golf/golf-cena-salon-club.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "4bf1312968a7f2857016b6e90afca0d1f9a1725d3bdc54fd4e2af37f82df14b5"
+  },
+  {
+   "archivo": "golf/golf-entrega-trofeos.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "6fdac40e9a3414c6cec780c0e057b514da32a3658ca32c1c36459b06479814e0"
+  },
+  {
+   "archivo": "golf/golf-ganadores-trofeo.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "6efb0a97936c4ad1c6d867f9e27e94ea96a7ed9be04ffac200da9b3bfd388ec3"
+  },
+  {
+   "archivo": "golf/golf-mesa-jugadores.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "d3bfe7aad0409942dc51e66d465f1357f35e9d854967943e37a5207da2fa7632"
+  },
+  {
+   "archivo": "golf/golf-mesa-trofeos.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "95f64cb46ddfcad09c38ac003419f4b47c1e47b3c1e9d21c36cb9203cc345877"
+  },
+  {
+   "archivo": "golf/golf-premiados-grupo.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "9a74e4da4fb69a02a5171cca7bb008d953774facbb6e04997f5b69bafeb18206"
+  },
+  {
+   "archivo": "golf/golf-publico-entrega-premios.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "32d8bd76ba16f9fe10901e3cbbb13b1b8fa9b0d47fcdb03137a495755655d2d6"
+  },
+  {
+   "archivo": "golf/golf-salon-vista-general.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "5b88bd00c49caf2407af3e55198dffe342896655a1ec7d26b5cc2fd6a24e1538"
+  },
+  {
+   "archivo": "golf/golf-terraza-club-lausof.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "fcbc065627a49242f58259bffee215f5ee2117b1352f7c2ec36df83598c3f523"
+  },
+  {
+   "archivo": "mineria-personal-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "506826d591049c606395ab42a1befb7ba86ee0852d17d6ba570e7c6b68b4d9d9"
+  },
+  {
+   "archivo": "nosotros-flota-mixta-lausof-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "481c8ef0463ca0008542d4cd1a5e29174162647d75e84a8abd5d1998d8aec1ad"
+  },
+  {
+   "archivo": "og-combi-dique.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "f14981eccf57531c36c379d26bb6b3196129907e6ceb1a17b5d27f74300fe7c2"
+  },
+  {
+   "archivo": "og-flota-v2.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "7350fce2444e0d5aa469f4e3ca1444e2287f9b246f18b5009c52da2b5bd25d8b"
+  },
+  {
+   "archivo": "og-mineria-v2.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "4a02d60be53d3e4c3db2905ee40b5db08ddc8df33ae3ccfba9b8160b880aaf59"
+  },
+  {
+   "archivo": "og-personal.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "3541c3b540a09ebfa299ca4f0e652ba57cedcb2a9143df984b7811f874123bac"
+  },
+  {
+   "archivo": "pasajeros-1-quebrada.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "dc3ca666b085392487591740afa94ad271442ffc16022f038271b23ce71e5c45"
+  },
+  {
+   "archivo": "pasajeros-2-viaducto.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "87321ed5b49e7d40fd670bd8c0f512206c9f77bc591d99ee2bf34de9ae96860a"
+  },
+  {
+   "archivo": "pasajeros-3-taller-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "384d4cf584ef470137f9d9e34174baa9d8149c7cf14831c834d991e71fc39674"
+  },
+  {
+   "archivo": "pasajeros-4-ruta-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "0fbf97e59401dc8f378b41af0c691622bbe1f88ee5f51339ba6bc269ea6e0920"
+  },
+  {
+   "archivo": "pasajeros-5-flota-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "0020778e09df1b49a03f0e68bbbaa4d3ea61e3f766851aef892b294fc338b016"
+  },
+  {
+   "archivo": "peregrinaciones/og-peregrinaciones.jpg",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "f69420e5a8d7608a085f280959382739238b6df46a05d2865a951e7b85a140f5"
+  },
+  {
+   "archivo": "personal/personal-1-lacaldera.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "e041db48a03dcd863c4c57519206ea73f63134ddc84c993feaa01066a8c6cde0"
+  },
+  {
+   "archivo": "producciones/og-producciones.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "26ceeea04e402675562e9b7f02d24bb6402c1ce34b5f8b888c9c2972207e28ff"
+  },
+  {
+   "archivo": "refrigerados-3-interior-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "9ef680d1b511f01a8c4ced167e261f47cf1920eed7c88ac1ce9e64cc9dd4645d"
+  },
+  {
+   "archivo": "refrigerados-4-trasera-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "c6a08122ed46a1302743d1aa5655bbe223ebf94ec2ee206535fe93a368012f01"
+  },
+  {
+   "archivo": "turismo/catedral-de-salta-atardecer-lausof.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "6b5866307260b6dd5010fbac0857c6290201cca4b48371193efb3a8774bbe825"
+  },
+  {
+   "archivo": "turismo/garganta-del-diablo-cafayate-lausof.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "1c2d8e6b26e0bdc6a16b5c17bf31aba4abc46c6b82e17f96b2354b32b5f5fd15"
+  },
+  {
+   "archivo": "turismo/purmamarca-cerro-siete-colores-lausof.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "dbacf93c0489f66c7f6ef0ebf2bf02a0a8c0adfcec0ddef30f95c6df0e66c623"
+  },
+  {
+   "archivo": "turismo/quebrada-de-las-flechas-angastaco-lausof.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "66511172420d32f3e2121ff6af844f9eefb1b8ffa3a694c7f6ab80982618e8dc"
+  },
+  {
+   "archivo": "turismo/ruta-68-cafayate-salta-lausof.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-28",
+   "sha256": "007fe4d2a45c33fff24e0632bf2f6d42d42adbd4465928dfd5387630fdc396e2"
+  },
+  {
+   "archivo": "turismo/salinas-grandes-turismo-lausof.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "10c1ce6adbf71ea4210bfb84b59d00c27b541bba725a08a7fd2fb8f19acb34d6"
+  },
+  {
+   "archivo": "turismo/san-antonio-de-los-cobres-puna-lausof.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "f56537439213a10de056dad15ec2d9122eb7d16a0c1e0602e24f54420092710b"
+  },
+  {
+   "archivo": "unidades/amarok-v6-2023-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "3c022d767603c86d6b304ea856c0eb0cb2ba04f678e0331a96d33c30ce723896"
+  },
+  {
+   "archivo": "unidades/sprinter-2016.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "418c00311e5e9f2fb54e2ddad9e2c39f1c0a4887b94410af879ee8cfd471295d"
+  },
+  {
+   "archivo": "unidades/sprinter-2019-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-28",
+   "sha256": "b71ffe4061de1e5a6bdb8a2367a572d499afc29634caab296c4d0f40a39e477a"
+  }
  ]
 }

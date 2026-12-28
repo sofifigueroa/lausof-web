@@ -24,7 +24,7 @@ lausof-web/
     ├── *.webp                    # fotos del sitio (calidad 80; el JPEG original queda al lado)
     ├── *-400w.webp, *.avif, …    # variantes generadas por scripts/imagenes.mjs (no se editan a mano)
     ├── *.jpg                     # originales, fuente de futuros recortes; el HTML no los usa
-    ├── og-combi-dique.jpg / og-flota.jpg  # 1200×630 para las previews de WhatsApp/Facebook (og:image va SIEMPRE en JPEG: los scrapers no toman bien WebP)
+    ├── og-combi-dique.jpg / og-flota-v2.jpg  # 1200×630 para las previews de WhatsApp/Facebook (og:image va SIEMPRE en JPEG: los scrapers no toman bien WebP)
     ├── favicon-96.png            # favicon liviano
     ├── apple-touch-icon.png      # 180×180 sobre fondo blanco
     ├── logo-horizontal.png       # original
@@ -51,7 +51,11 @@ lausof-web/
   página nueva o en un lugar nuevo va con las patentes ilegibles, las de Lausof
   y las de cualquier otro vehículo, en el `.jpg`, en el `.webp` y en todas sus
   variantes. Con la biblioteca de fotos lo hace la exportación. Las fotos de la
-  fase 1 de fotos se difuminaron a mano (ver «Galería de fotos»).
+  fase 1 de fotos se difuminaron a mano (ver «Galería de fotos»). Desde el
+  28/12/2026 vale para **toda** foto en uso: cada una se mira a tamaño completo
+  y se anota en `en_uso` de `assets/fotos/biblioteca.json` (archivo, si se ve un
+  vehículo, fecha y `sha256`). `tests/biblioteca.test.js` corta si una página
+  usa una foto que no está anotada o que cambió después de revisada.
 
 ## Fotos responsive (AVIF + WebP en varios anchos)
 
@@ -212,7 +216,13 @@ su nota del 05/11 sobre autoplay o manual por lugar; textos en 4-textos.md §2).
   los mismos parámetros de `scripts/imagenes.mjs`, que no regenera lo que ya
   existe. El 28/12/2026 se sumaron, con el mismo método,
   `galeria/lausof-pasajeros-combi-cafayate-v2` (12 páginas) y su vista previa
-  `eventos/og-serenata-cafayate-v2.jpg`.
+  `eventos/og-serenata-cafayate-v2.jpg`; y el mismo día las últimas 15 en uso con
+  patente legible (25 páginas), todas a `-v2`: `cargas-5-flota`, `mineria-personal`,
+  `nosotros-flota-mixta-lausof`, `charter/charter-1-hornocal`,
+  `clubes/clubes-minibus-nieve-lausof`, `clubes/clubes-minibus-ruta-noa-lausof`,
+  `galeria/lausof-combis-vehiculos-turismo-salta`, `galeria/lausof-minibus-nieve`,
+  `unidades/sprinter-2019`, `unidades/amarok-v6-2023` y las vistas previas
+  `og-flota`, `og-mineria`, `og-charter`, `og-clubes` y `og-empresas`.
 - **Una foto que cambia, cambia de nombre.** `/assets/*` se sirve un año como
   `immutable` (`_headers`): si se reescriben los bytes de un archivo con el
   mismo nombre, quien ya lo vio sigue viendo el viejo. Al difuminar o
