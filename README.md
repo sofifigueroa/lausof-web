@@ -210,7 +210,9 @@ su nota del 05/11 sobre autoplay o manual por lugar; textos en 4-textos.md §2).
   `4x4-1-salinas-v2`, `4x4-3-cerros-v2`, `pasajeros-3-taller-v2`, `pasajeros-5-flota-v2`
   y `galeria/lausof-salinasgrandes-combis-v2`. Las variantes se rehicieron con
   los mismos parámetros de `scripts/imagenes.mjs`, que no regenera lo que ya
-  existe.
+  existe. El 28/12/2026 se sumaron, con el mismo método,
+  `galeria/lausof-pasajeros-combi-cafayate-v2` (12 páginas) y su vista previa
+  `eventos/og-serenata-cafayate-v2.jpg`.
 - **Una foto que cambia, cambia de nombre.** `/assets/*` se sirve un año como
   `immutable` (`_headers`): si se reescriben los bytes de un archivo con el
   mismo nombre, quien ya lo vio sigue viendo el viejo. Al difuminar o

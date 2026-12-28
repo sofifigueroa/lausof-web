@@ -157,6 +157,16 @@ test('hero-flota-paisaje no vuelve al repo en ninguna variante', () => {
   assert.deepStrictEqual(variantes, []);
 });
 
+// La combi en Cafayate se publicó con la patente legible hasta el 28/12/2026.
+// Sólo vale la copia difuminada (-v2), también en la vista previa compartida.
+test('la combi en Cafayate está en assets/ sólo con la patente difuminada', () => {
+  for (const [carpeta, base] of [['galeria', 'lausof-pasajeros-combi-cafayate'], ['eventos', 'og-serenata-cafayate']]) {
+    const variantes = fs.readdirSync(path.join(raiz, 'assets', carpeta)).filter((a) => a.startsWith(base));
+    assert.ok(variantes.length > 0, `${base}: no está`);
+    assert.deepStrictEqual(variantes.filter((a) => !a.startsWith(`${base}-v2`)), []);
+  }
+});
+
 // El cierre de las portadas habla de pasajeros (5d85b85) y no ofrece llevar
 // un vehículo: al turista con el auto roto eso le suena a remolque. El PT se
 // quedó con el título viejo hasta el 05/11/2026 (7b-revision-pt.md, B1).
