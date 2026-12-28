@@ -222,7 +222,11 @@ su nota del 05/11 sobre autoplay o manual por lugar; textos en 4-textos.md §2).
   `clubes/clubes-minibus-nieve-lausof`, `clubes/clubes-minibus-ruta-noa-lausof`,
   `galeria/lausof-combis-vehiculos-turismo-salta`, `galeria/lausof-minibus-nieve`,
   `unidades/sprinter-2019`, `unidades/amarok-v6-2023` y las vistas previas
-  `og-flota`, `og-mineria`, `og-charter`, `og-clubes` y `og-empresas`.
+  `og-flota`, `og-mineria`, `og-charter`, `og-clubes` y `og-empresas`. También el 28/12, las cinco
+  que se leían en parte (13 páginas): `charter/charter-3-minibus-v2`,
+  `clubes/clubes-minibus-delegaciones-lausof-v2`, `personal/personal-1-lacaldera-v2` y
+  las vistas previas `og-alquiler-4x4-v2` y `og-producciones-v2`, que ahora salen de
+  `4x4-1-salinas-v2`, ya difuminada (`charter-3-minibus` y la de clubes son la misma foto).
 - **Una foto que cambia, cambia de nombre.** `/assets/*` se sirve un año como
   `immutable` (`_headers`): si se reescriben los bytes de un archivo con el
   mismo nombre, quien ya lo vio sigue viendo el viejo. Al difuminar o

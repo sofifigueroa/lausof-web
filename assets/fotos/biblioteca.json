@@ -769,10 +769,10 @@
    "sha256": "ffb5c0085f2f4c1ad5edfc953829ff8f8ad505ddba4c8f3232f1b7258583bd8d"
   },
   {
-   "archivo": "alquiler-4x4/og-alquiler-4x4.jpg",
+   "archivo": "alquiler-4x4/og-alquiler-4x4-v2.jpg",
    "vehiculo": true,
    "revisada": "2026-12-28",
-   "sha256": "26ceeea04e402675562e9b7f02d24bb6402c1ce34b5f8b888c9c2972207e28ff"
+   "sha256": "6fb3b165440ccddeafbbbb4fa041ca0842a730daf782c3d4f3057919688168e3"
   },
   {
    "archivo": "autoelevadores/og-autoelevadores.jpg",
@@ -799,10 +799,10 @@
    "sha256": "b256920a14eb329be22119c0e80845e6bffb3dd726f01a6fa9d3b9d64335aba4"
   },
   {
-   "archivo": "charter/charter-3-minibus.webp",
+   "archivo": "charter/charter-3-minibus-v2.webp",
    "vehiculo": true,
    "revisada": "2026-12-28",
-   "sha256": "4ab43e2b9c91f58831783d0cb40d984012258bddf4b363466493aa9b9e672990"
+   "sha256": "fe5da74e896e83558ce19b184d28246a81902f1499532d2ebecdfa0a04945be8"
   },
   {
    "archivo": "charter/og-charter-v2.jpg",
@@ -811,10 +811,10 @@
    "sha256": "537ac6a72dd0a48bc26534bc89954b63b5b6e6f3ca69d79171c296d91c8f97f7"
   },
   {
-   "archivo": "clubes/clubes-minibus-delegaciones-lausof.webp",
+   "archivo": "clubes/clubes-minibus-delegaciones-lausof-v2.webp",
    "vehiculo": true,
    "revisada": "2026-12-28",
-   "sha256": "6ad4f7beec98fa47255d8af822d93e0268bf16d6d19b57ae499d15737cde419c"
+   "sha256": "fe5da74e896e83558ce19b184d28246a81902f1499532d2ebecdfa0a04945be8"
   },
   {
    "archivo": "clubes/clubes-minibus-nieve-lausof-v2.webp",
@@ -1213,16 +1213,16 @@
    "sha256": "f69420e5a8d7608a085f280959382739238b6df46a05d2865a951e7b85a140f5"
   },
   {
-   "archivo": "personal/personal-1-lacaldera.webp",
+   "archivo": "personal/personal-1-lacaldera-v2.webp",
    "vehiculo": true,
    "revisada": "2026-12-28",
-   "sha256": "e041db48a03dcd863c4c57519206ea73f63134ddc84c993feaa01066a8c6cde0"
+   "sha256": "f04d092eca68fef990cf0c87f234fb183aea69aa318893b3b84f9dd96f771e4a"
   },
   {
-   "archivo": "producciones/og-producciones.jpg",
+   "archivo": "producciones/og-producciones-v2.jpg",
    "vehiculo": true,
    "revisada": "2026-12-28",
-   "sha256": "26ceeea04e402675562e9b7f02d24bb6402c1ce34b5f8b888c9c2972207e28ff"
+   "sha256": "6fb3b165440ccddeafbbbb4fa041ca0842a730daf782c3d4f3057919688168e3"
   },
   {
    "archivo": "refrigerados-3-interior-v2.webp",

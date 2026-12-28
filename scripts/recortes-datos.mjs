@@ -267,7 +267,7 @@ export const FUERA = [
   },
   {
     "pagina": "transporte-de-personal.html",
-    "foto": "/assets/personal/personal-1-lacaldera.webp",
+    "foto": "/assets/personal/personal-1-lacaldera-v2.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
@@ -292,7 +292,7 @@ export const FUERA = [
   },
   {
     "pagina": "en/personnel-transport.html",
-    "foto": "/assets/personal/personal-1-lacaldera.webp",
+    "foto": "/assets/personal/personal-1-lacaldera-v2.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
