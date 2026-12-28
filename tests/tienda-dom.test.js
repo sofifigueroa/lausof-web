@@ -479,17 +479,17 @@ test('chat con contexto: el hub lleva cada destino y sus personas; sin contador 
 
 /* ---- la copia con las reservas de producción de Foursa (28/12/2026) ------- */
 
-const abrirFoursa = async (archivo, cambiar = () => {}) => {
+const abrirFoursa = async (archivo, cambiar = () => {}, mas = {}) => {
   const { PERFILES } = await import('../scripts/entorno.mjs');
   const perfil = structuredClone(PERFILES.foursa);
   const cat = catalogo();
   cat.demo = false;
   for (const s of cat.servicios) s.reservar = `${perfil.tienda.sitio}/foursa/reservar?servicio=${s.clave}&idioma=es`;
   cambiar(cat, perfil);
-  return abrir(archivo, { cat, perfil });
+  return abrir(archivo, { cat, perfil, ...mas });
 };
 
-test('foursa: precios y «Reservar» del catálogo que llega por la misma dirección, sin `desde` ni chat', async () => {
+test('foursa: precios y «Reservar» del catálogo que llega por la misma dirección, sin chat', async () => {
   const p = await abrirFoursa('traslado-salta-cafayate.html');
   assert.strictEqual(p.pedidos[0], '/api/publico/foursa/catalogo?idioma=es');
   assert.strictEqual(p.opcionesPedido[0].credentials, 'same-origin', 'la puerta pide la cookie');
@@ -498,7 +498,7 @@ test('foursa: precios y «Reservar» del catálogo que llega por la misma direcc
   for (const a of botones) {
     const u = new URL(a.href);
     assert.strictEqual(u.origin + u.pathname, 'https://getapacheta.com/foursa/reservar');
-    assert.deepStrictEqual([...u.searchParams.keys()], ['servicio', 'idioma', 'pasajeros']);
+    assert.deepStrictEqual([...u.searchParams.keys()], ['servicio', 'idioma', 'pasajeros', 'desde']);
   }
   assert.strictEqual(p.$$('.tienda-total').length, 4, 'el del encabezado y las tres tarjetas');
   assert.strictEqual(p.$$('[data-asistente-abrir], .tienda-chat, .tienda-chip').length, 0);
@@ -506,6 +506,16 @@ test('foursa: precios y «Reservar» del catálogo que llega por la misma direcc
   // Control en rojo: un catálogo de prueba no muestra ni un monto.
   const prueba = await abrirFoursa('traslado-salta-cafayate.html', (cat) => { cat.demo = true; });
   assert.strictEqual(prueba.$$('.tienda-total').length, 0);
+});
+
+test('foursa: «Reservar» lleva la página a la que se vuelve, sin la llave, en los tres idiomas; con `volver` apagado, no', async () => {
+  const desdes = (p) => [...new Set(p.$$('[data-tienda-accion]').map((a) => new URL(a.href).searchParams.get('desde')))];
+  for (const archivo of ['turismo.html', 'traslado-salta-cafayate.html', 'en/tours-and-transfers.html', 'pt/passeios-e-traslados.html']) {
+    const p = await abrirFoursa(archivo, undefined, { antes: (win) => win.history.replaceState(null, '', '?llave=secreta') });
+    assert.deepStrictEqual(desdes(p), [`https://lausof-demo-uvhgjf.netlify.app/${archivo}`], archivo);
+    const apagado = await abrirFoursa(archivo, (cat, perfil) => { perfil.tienda.volver = false; });
+    assert.deepStrictEqual(desdes(apagado), [null], archivo);
+  }
 });
 
 test('foursa: un servicio a consultar va sin precio ni «Reservar», con WhatsApp, y la página no promete precios', async () => {

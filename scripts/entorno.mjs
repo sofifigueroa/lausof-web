@@ -99,7 +99,7 @@ PERFILES.foursa = {
     preciosReales: true,     // el catálogo tiene que decir "demo": false; uno de prueba no muestra montos
     catalogoPropio: true,    // el navegador pide el catálogo a esta misma dirección y lo contesta demo/catalogo.mjs
     clave: null,             // chat: apagado. Encender = la clave pública del sitio en Apacheta
-    volver: false,           // «Reservar» no manda `desde`. Encender = true, con el origen en la lista de Foursa
+    volver: true,            // «Reservar» manda `desde` (la página a la que se vuelve). Pide el origen de la copia en la lista de sitios de Foursa
     arrepentimiento: false,  // pie sin «Botón de arrepentimiento» hasta que su página exista. Encender = true
     // Sin precio ni «Reservar», con «Consultar por WhatsApp». Encender uno = sacarlo de la lista.
     consultar: ['spa_ida', 'spa_ida_vuelta', 'uyuni_ida'],
