@@ -988,11 +988,18 @@ Del lado técnico:
 **Producción nunca se publica desde la raíz del repo.** Se publica una
 exportación armada con una lista de permitidos (`scripts/publicacion.mjs`):
 `git archive` del sha con sólo las páginas `.html` (raíz, `en/`, `pt/`),
-`css/*.css`, `js/*.js`, las fotos de `assets/`, `robots.txt`, `sitemap.xml`,
+`css/*.css`, `js/*.js`, las fotos de `assets/` que alguna página nombra, `robots.txt`, `sitemap.xml`,
 `_headers`, `_redirects`, el archivo de la clave de IndexNow y `.well-known/`,
 en una carpeta nueva fuera del repo. Todo lo demás (`README.md`, `CLAUDE.md`,
 `package.json`, `scripts/`, `tests/`, `demo/`, `e2e/`, `assets/fotos/biblioteca.json`)
 no se sube, así que no se sirve en ninguna grafía.
+
+**Una foto que ninguna página muestra no se publica** (28/12/2026, `fotosSinUso`):
+queda en el repo, pero su URL directa da 404. Se decide sola en cada exportación:
+basta con que un `.html`, `.css`, `.js` o el sitemap nombre el archivo (un
+comentario del HTML no cuenta). Los `.jpg` originales tampoco salen, salvo los
+`og-*`. Los logos y favicons salen siempre. Una foto que un script arme por
+partes (`base + '-400w.webp'`) no se detecta: hay que nombrarla entera en algún lado.
 
 Por qué (06/11/2026, `~/lausof/web/demo-reservas-2026-11-06/8-auditoria-entorno.md`):
 con `--dir .` se subía todo. Netlify guarda y sirve los archivos en minúsculas,

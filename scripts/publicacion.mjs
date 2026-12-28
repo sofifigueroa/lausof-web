@@ -11,7 +11,8 @@
    sirve en ninguna grafía.
 
    exportar --sha <sha40> --salida <carpeta nueva fuera del repo>
-       git archive del sha, SÓLO con las rutas permitidas (PERMITIDOS abajo).
+       git archive del sha, SÓLO con las rutas permitidas (PERMITIDOS abajo)
+       y sin las fotos que ninguna página nombra (fotosSinUso).
        Después revisa la carpeta (problemasDeLaExportacion) y sale con 1 si algo
        sobra o si una página enlaza un archivo que no quedó adentro.
    publicar --sha <sha40> [--salida <carpeta nueva>] [--conservar] [--permitir-anterior]
@@ -64,9 +65,30 @@ export const PERMITIDOS = [
 // de scripts/indexnow.mjs del mismo sha.
 export const claveIndexNowDe = (textoIndexNow) => (String(textoIndexNow).match(/export const CLAVE = '([0-9a-f]{32})'/) || [])[1] || null;
 
-export function esPublico(rel, { clave = null, extras = [] } = {}) {
+// Una foto que ninguna página muestra no se publica (28/12/2026): 58 fotos
+// viejas, varias con la grúa vendida o una patente a la vista, se abrían por su
+// URL directa. Devuelve las imágenes de assets/ que ningún .html, .css, .js,
+// sitemap ni regla de Netlify de ese árbol nombra (un comentario del HTML no
+// cuenta). Los archivos siguen en el repo. Los logos y favicons salen siempre:
+// se usan también fuera del sitio.
+const LOGO = /\/(?:logo-|favicon|apple-touch-icon)[^/]*$/;
+export function fotosSinUso(raiz = RAIZ) {
+  const sueltos = fs.readdirSync(raiz, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name);
+  const enCarpetas = ['en', 'pt', 'css', 'js', 'assets'].filter((d) => fs.existsSync(path.join(raiz, d)))
+    .flatMap((d) => archivosDe(path.join(raiz, d)).map((rel) => `${d}/${rel}`));
+  const publicos = [...sueltos, ...enCarpetas].filter((rel) => PERMITIDOS.some((p) => p.re.test(rel)));
+  const nombradas = new Set(publicos.filter((rel) => /\.(?:html|css|js|xml)$|^_/.test(rel)).flatMap((rel) =>
+    fs.readFileSync(path.join(raiz, rel), 'utf8').replace(/<!--[\s\S]*?-->/g, '')
+      .match(new RegExp(`assets/[\\w./-]+\\.(?:${IMAGEN})\\b`, 'g')) || []));
+  return new Set(publicos.filter((rel) => rel.startsWith('assets/') && !/\.woff2?$/.test(rel) && !LOGO.test(rel) && !nombradas.has(rel)));
+}
+let sinUsoDelRepo = null;
+const sinUsoPorDefecto = () => (sinUsoDelRepo ??= fotosSinUso());
+
+export function esPublico(rel, { clave = null, extras = [], sinUso = sinUsoPorDefecto() } = {}) {
   if (extras.includes(rel)) return true;
   if (clave && rel === `${clave}.txt`) return true;
+  if (sinUso.has(rel)) return false;
   return PERMITIDOS.some((p) => p.re.test(rel));
 }
 
@@ -262,7 +284,8 @@ export async function exportar({ sha, salida, raiz = RAIZ, extras = [] }) {
   if (completo !== sha) throw new Error(`--sha tiene que ser el sha de 40 caracteres (${sha} → ${completo})`);
   const clave = claveDelSha(sha, raiz);
   const todos = archivosDelSha(sha, raiz);
-  const publicos = todos.filter((rel) => esPublico(rel, { clave, extras }));
+  const sinUso = fotosSinUso(raiz);
+  const publicos = todos.filter((rel) => esPublico(rel, { clave, extras, sinUso }));
   const afuera = todos.filter((rel) => !publicos.includes(rel));
   await archivar(sha, publicos, destino, raiz);
   const escritos = archivosDe(destino);

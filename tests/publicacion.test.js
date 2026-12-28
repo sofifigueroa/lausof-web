@@ -46,10 +46,11 @@ const repoDeJuguete = () => {
   const dir = path.join(temporal, `repo-${Date.now()}-${Math.random().toString(16).slice(2)}`);
   const archivos = {
     'index.html': '<link rel="stylesheet" href="/css/a.css?v=1"><img src="/assets/f/x.webp" srcset="/assets/f/x.avif 1x, /assets/f/x.webp 2x"><a href="/en/">en</a><a href="/contact">c</a><a href="turismo">t</a><a href="mailto:a@b.c">m</a><a href="https://www.lausof.com/turismo.html">abs</a><meta property="og:image" content="https://www.lausof.com/assets/f/x.webp"><meta name="description" content="Texto libre con espacios">',
-    'turismo.html': '<a href="/#contacto">x</a>',
+    'turismo.html': '<a href="/#contacto">x</a><!-- antes: /assets/f/suelta.webp -->',
     'en/index.html': '<a href="../index.html">es</a>',
     'css/a.css': 'body{background:url("/assets/f/x.webp")}',
     'assets/f/x.webp': 'w', 'assets/f/x.avif': 'a', 'assets/f/datos.json': '{}',
+    'assets/f/x.jpg': 'j', 'assets/f/suelta.webp': 's', 'assets/f/suelta-400w.avif': 's', 'assets/logo-x.png': 'l',
     'robots.txt': 'User-agent: *\n', 'sitemap.xml': SITEMAP_DE_JUGUETE, '_headers': '/*\n  X: y\n',
     '_redirects': '/contact /en/#contact 301\n/README.md /404.html 404!\n', [`${CLAVE}.txt`]: CLAVE,
     'README.md': 'interno', 'CLAUDE.md': 'interno', 'NOTAS.md': 'interno', 'package.json': '{}',
@@ -72,10 +73,13 @@ test('exportar escribe sólo lo permitido del sha, y la guardia de la carpeta at
   const { dir, sha } = repoDeJuguete();
   const salida = path.join(temporal, `exportado-${Date.now()}`);
   const x = await exportar({ sha, salida, raiz: dir });
-  assert.deepStrictEqual(archivosDe(salida), ['_headers', '_redirects', 'assets/f/x.avif', 'assets/f/x.webp', 'css/a.css',
+  assert.deepStrictEqual(archivosDe(salida), ['_headers', '_redirects', 'assets/f/x.avif', 'assets/f/x.webp', 'assets/logo-x.png', 'css/a.css',
     `${CLAVE}.txt`, 'en/index.html', 'index.html', 'robots.txt', 'sitemap.xml', 'turismo.html'].sort());
   assert.strictEqual(x.clave, CLAVE);
   assert.ok(x.afuera.includes('README.md') && x.afuera.includes('scripts/entorno.mjs') && x.afuera.includes('assets/f/datos.json'));
+  // Las fotos que ninguna página nombra (sólo un comentario, o el .jpg original) quedan afuera; el logo sale igual.
+  assert.deepStrictEqual(x.afuera.filter((rel) => /^assets\/.*\.(?:webp|avif|jpg)$/.test(rel)).sort(),
+    ['assets/f/suelta-400w.avif', 'assets/f/suelta.webp', 'assets/f/x.jpg']);
   assert.deepStrictEqual(problemasDeLaExportacion(salida, { clave: CLAVE }), []);
 
   // Control en rojo: lo que no se publica nunca, metido a mano en la carpeta.
@@ -168,6 +172,20 @@ test('cada imagen y URL del sitio en el JSON-LD es un archivo que la exportació
     ['index.html: enlaza https://www.lausof.com/assets/hero-flota-paisaje.jpg y assets/hero-flota-paisaje.jpg no está en lo exportado']);
 });
 
+// Hasta el 28/12/2026 la exportación subía 58 fotos que ninguna página mostraba
+// (la grúa vendida, una patente entera) y se abrían por su URL directa.
+test('ninguna foto que las páginas no muestran se publica, y las que muestran sí', async () => {
+  const { esPublico, fotosSinUso, referenciasDe, rutaInterna } = await publicacion;
+  const rastreados = execFileSync('git', ['ls-files'], { cwd: raiz, encoding: 'utf8' }).split('\n').filter(Boolean);
+  const publicos = rastreados.filter((rel) => esPublico(rel, { clave: CLAVE }));
+  const usadas = new Set(publicos.filter((rel) => /\.(?:html|css)$/.test(rel))
+    .flatMap((rel) => referenciasDe(fs.readFileSync(path.join(raiz, rel), 'utf8'), rel).map((r) => rutaInterna(r, rel))));
+  const fotos = publicos.filter((rel) => /^assets\/.*\.(?:webp|avif|jpe?g|png)$/.test(rel) && !/\/(?:logo-|favicon|apple-touch-icon)/.test(rel));
+  assert.ok(fotos.length > 500, `sólo ${fotos.length} fotos publicadas`);
+  assert.deepStrictEqual(fotos.filter((rel) => !usadas.has(rel)), []);
+  assert.deepStrictEqual([...fotosSinUso()].filter((rel) => usadas.has(rel)), []);
+});
+
 test('la lista de archivos en vivo (API de Netlify, en minúsculas) sólo tiene rutas permitidas', async () => {
   const { problemasDeLaListaEnVivo } = await publicacion;
   const limpia = ['/index.html', '/en/index.html', '/css/a.css', '/assets/f/x.webp', '/robots.txt', '/sitemap.xml', `/${CLAVE}.txt`, '/netlify.toml'];
@@ -201,6 +219,7 @@ test('exportar escribe en tandas y el resultado es la misma lista de permitidos 
   const { dir } = repoDeJuguete();
   const g = gitEn(dir);
   for (let i = 0; i < TANDA + 5; i += 1) fs.writeFileSync(path.join(dir, 'assets', 'f', `n${i}.webp`), String(i));
+  fs.writeFileSync(path.join(dir, 'turismo.html'), Array.from({ length: TANDA + 5 }, (_, i) => `<img src="/assets/f/n${i}.webp">`).join(''));
   g('add', '-A');
   g('commit', '-q', '-m', 'muchas fotos');
   const sha = g('rev-parse', 'HEAD');
