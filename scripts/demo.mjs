@@ -1,6 +1,11 @@
 /* =============================================================================
-   LA DEMO DE LA VITRINA — node scripts/demo.mjs <armar|publicar|comprobar|llave-nueva>
+   LA DEMO DE LA VITRINA — node scripts/demo.mjs <armar|publicar|comprobar|precios|llave-nueva>
    -----------------------------------------------------------------------------
+   El sitio de la copia muestra uno de dos perfiles de scripts/entorno.mjs: la
+   demo de Apacheta (`demo`) o las reservas de producción de Foursa (`foursa`,
+   Lautaro 28/12/2026). Todas las órdenes usan COPIA_VIGENTE salvo --perfil
+   demo|foursa. README «La copia con las reservas de producción de Foursa».
+
    Diseño: ~/lausof/web/demo-reservas-2026-11-06/3b-diseno-entorno.md (§1, §2,
    §3). Contrato con la vitrina: 7-contrato-overlay.md, misma carpeta. La
    excepción a «sin entornos de prueba» y sus reglas: CLAUDE.md de este repo.
@@ -24,6 +29,9 @@
        producción + manifiesto; cabeceras y cuerpos en vivo; catálogo de la
        demo de Apacheta. Una línea VERDE/ROJO por control; sale con 1 si hay
        algún rojo. Lo que falta de Apacheta (perfil.pendientes) sale en rojo.
+   precios
+       Sólo lecturas: el catálogo que sirve la copia es el de Apacheta en vivo,
+       precio por precio, en los tres idiomas (C4). Sale con 1 si no.
    llave-nueva
        Genera la llave del enlace (32 bytes), la guarda en el Llavero y en la
        variable DEMO_LLAVE del sitio de la demo. No la imprime nunca. Después
@@ -41,7 +49,7 @@ import crypto from 'node:crypto';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  APACHETA, GA4_PRODUCCION, HOST_PRODUCCION, NETLIFY_PRODUCCION, perfil as perfilDe,
+  APACHETA, COPIA_VIGENTE, GA4_PRODUCCION, HOST_PRODUCCION, NETLIFY_PRODUCCION, perfil as perfilDe,
 } from './entorno.mjs';
 import {
   esPublico, exportar, podar, problemasDeLaExportacion, problemasDeLaListaEnVivo, SONDAS,
@@ -119,6 +127,17 @@ const franjaHtml = (FRANJA, idioma) => {
 export const zonaTienda = (html) => [...html.matchAll(/<!-- GENERADO:TIENDA[^>]*-->([\s\S]*?)<!-- \/GENERADO:TIENDA -->/g)]
   .map((m) => m[1]).join('').trim();
 
+// La copia con precios reales: un solo destino posible, escrito acá y no leído
+// del perfil, para que un perfil mal editado no pase (G7).
+export const DESTINO_REAL = Object.freeze({ empresa: 'foursa', ...APACHETA.produccion });
+export const esReal = (perfil) => perfil.tienda.preciosReales === true;
+
+/** El único reenvío que la copia agrega (O14): su catálogo, traído en vivo por Netlify. */
+export const reenvioDelCatalogo = (perfil) => {
+  const ruta = `/api/publico/${perfil.tienda.empresa}/catalogo`;
+  return `${ruta}  ${perfil.tienda.sitio}${ruta}  200\n`;
+};
+
 const PREGUNTA_PRECIO = /(<summary>(?:¿Cuánto cuesta\?|How much does it cost\?|Quanto custa\?)<\/summary>\s*<p>)([\s\S]*?)(<\/p>)/;
 
 export const MANIFIESTO = [
@@ -192,9 +211,10 @@ export const MANIFIESTO = [
     },
   },
   {
-    id: 'O3', tipo: 'solo-demo',
+    id: 'O3', tipo: 'solo-demo', condicional: (perfil) => perfil.marcaDemo === false,
     que: 'la marca: franja después de <body>, su estilo en línea en <head> y «[Demo] » en el <title>',
     aplicar(c) {
+      if (!c.perfil.marcaDemo) return; // precios reales: «precios de prueba · no se cobra» sería falso
       // En línea y no como /css/demo.css: un pedido más que bloquea el render en
       // cada página (pedido 5 del contrato; la vitrina hace lo mismo con su CSS).
       const css = leer(c.fuentes, 'demo/marca.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '').trim();
@@ -210,6 +230,7 @@ export const MANIFIESTO = [
     id: 'O11', tipo: 'valor', condicional: true,
     que: 'la respuesta de «¿Cuánto cuesta?» de 4-textos §5, en las páginas de FAQ_PRECIO cuya vitrina tiene una tarjeta con precio (data-tienda-con-precio)',
     aplicar(c) {
+      if (!c.perfil.tienda.clave) return; // la respuesta remite al chat: sin chat queda la de hoy
       for (const [rel, tipo] of Object.entries(c.textos.FAQ_PRECIO)) {
         if (!existe(c.sitio, rel)) throw new Error(`O11: ${rel} no existe`);
         const html = leer(c.sitio, rel);
@@ -253,6 +274,13 @@ export const MANIFIESTO = [
           .split(APACHETA.produccion.app).join(c.perfil.tienda.app)
           .split(APACHETA.produccion.sitio).join(c.perfil.tienda.sitio);
       });
+    },
+  },
+  {
+    id: 'O14', tipo: 'valor', condicional: (perfil) => !perfil.tienda.catalogoPropio,
+    que: '_redirects: el catálogo de la empresa en la misma dirección de la copia, traído en vivo de Apacheta',
+    aplicar(c) {
+      if (c.perfil.tienda.catalogoPropio) c.editar('_redirects', (r) => `${reenvioDelCatalogo(c.perfil)}${r}`);
     },
   },
 ];
@@ -327,6 +355,7 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
   if (!fs.existsSync(path.join(sitio, 'version-demo.json'))) return ['falta sitio/version-demo.json (O10)'];
   const version = JSON.parse(leer(sitio, 'version-demo.json'));
   const clave = claveIndexNow(fuentes);
+  const real = esReal(perfil);
   const servidos = archivosDe(sitio).filter(esTexto);
 
   // G13: sitio/ tiene sólo lo permitido y cada enlace interno resuelve adentro.
@@ -335,11 +364,16 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
   const sitemap = fs.existsSync(path.join(base, 'sitemap.xml')) ? leer(base, 'sitemap.xml') : '';
   for (const x of problemasDeLaExportacion(sitio, { clave, extras: EXTRAS_DEMO, sitemap })) mal(`G13 ${x}`);
 
-  // G6: la demo siempre se esconde.
+  // G6: la copia siempre se esconde. La demo lleva además su marca; con precios
+  // reales la marca es falsa y no puede estar.
   for (const rel of paginasDe(sitio)) {
     const html = leer(sitio, rel);
     if (!html.includes(META_NOINDEX)) mal(`G6 ${rel}: sin ${META_NOINDEX}`);
     if ((html.match(/<meta name="robots"/g) || []).length !== 1) mal(`G6 ${rel}: más de un meta robots`);
+    if (real) {
+      if (html.includes(CLASE_FRANJA) || /<title>\[Demo\] /.test(html) || html.includes('data-tienda-chip>')) mal(`G6 ${rel}: dice que los precios son de prueba y son reales`);
+      continue;
+    }
     if (!html.includes(`class="${CLASE_FRANJA}"`)) mal(`G6 ${rel}: sin la franja de la demo`);
     if (!/<title>\[Demo\] /.test(html)) mal(`G6 ${rel}: el <title> no empieza con «[Demo] »`);
     if (!html.includes('<style id="demo-marca">.demo-franja{')) mal(`G6 ${rel}: sin el estilo de la franja`);
@@ -358,11 +392,28 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
   else if (leer(salida, 'netlify/edge-functions/llave.js') !== leer(fuentes, 'demo/llave.mjs')) mal('G6 llave.js no es copia de demo/llave.mjs');
   if (existe(sitio, 'netlify') || existe(sitio, 'netlify.toml')) mal('G6 sitio/: netlify/ o netlify.toml dentro de lo publicado');
 
-  // G7: la demo nunca apunta a la Apacheta de producción.
-  if (perfil.tienda.app !== APACHETA.demo.app || perfil.tienda.sitio !== APACHETA.demo.sitio) {
+  // G7: la demo nunca apunta a la Apacheta de producción, y la copia con precios
+  // reales sólo apunta a Foursa en producción: esa empresa, esos dos hosts, y
+  // ningún reenvío más que el de su catálogo.
+  if (real) {
+    for (const [campo, valor] of Object.entries(DESTINO_REAL)) {
+      if (perfil.tienda[campo] !== valor) mal(`G7 perfil ${perfil.nombre}: tienda.${campo} es «${perfil.tienda[campo]}» y sólo puede ser «${valor}»`);
+    }
+    for (const rel of servidos) {
+      const texto = leer(sitio, rel);
+      if (Object.values(APACHETA.demo).some((h) => texto.includes(new URL(h).host))) mal(`G7 ${rel}: nombra un host de la demo de Apacheta`);
+      const config = (texto.match(/<script type="application\/json" id="tienda-config">([\s\S]*?)<\/script>/) || [])[1];
+      if (!config) continue;
+      const t = JSON.parse(config);
+      if (t.empresa !== DESTINO_REAL.empresa || t.sitio !== DESTINO_REAL.sitio) mal(`G7 ${rel}: la vitrina lee ${t.empresa} en ${t.sitio}`);
+      if (t.preciosReales !== true) mal(`G7 ${rel}: la vitrina no declara precios reales (aceptaría un catálogo de prueba)`);
+    }
+    const reenvios = leer(sitio, '_redirects').split('\n').filter((l) => /^[^#]*\s200!?\s*$/.test(l));
+    if (reenvios.length !== 1 || `${reenvios[0]}\n` !== reenvioDelCatalogo({ tienda: DESTINO_REAL })) mal(`G7 _redirects: el único reenvío es el del catálogo de ${DESTINO_REAL.empresa} (hay: ${reenvios.join(' | ') || 'ninguno'})`);
+  } else if (perfil.tienda.app !== APACHETA.demo.app || perfil.tienda.sitio !== APACHETA.demo.sitio) {
     mal(`G7 perfil demo: app/sitio tienen que ser ${APACHETA.demo.app} y ${APACHETA.demo.sitio}`);
   }
-  for (const rel of servidos) {
+  if (!real) for (const rel of servidos) {
     const texto = leer(sitio, rel);
     if (/\bgetapacheta\.com/.test(texto)) mal(`G7 ${rel}: nombra un host de producción de Apacheta`);
   }
@@ -392,7 +443,8 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
   for (const entrada of manifiesto) {
     const r = version.manifiesto.find((x) => x.id === entrada.id);
     if (!r) { mal(`G8 ${entrada.id}: no corrió`); continue; }
-    if (!entrada.condicional && r.cambiados.length + r.agregados.length + r.quitados.length === 0) mal(`G8 ${entrada.id}: no cambió nada (${entrada.que})`);
+    const condicional = typeof entrada.condicional === 'function' ? entrada.condicional(perfil) : entrada.condicional;
+    if (!condicional && r.cambiados.length + r.agregados.length + r.quitados.length === 0) mal(`G8 ${entrada.id}: no cambió nada (${entrada.que})`);
   }
   const conocidas = new Set([...manifiesto.map((e) => e.id), 'O10']);
   for (const r of version.manifiesto) if (!conocidas.has(r.id)) mal(`G8 ${r.id}: entrada que no está en el manifiesto`);
@@ -421,6 +473,29 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
   }
   return problemas;
 }
+
+// ---------------------------------------------------------------------------
+// C4: el catálogo que responde Apacheta es el que el perfil declara. Pura.
+// ---------------------------------------------------------------------------
+export function problemasDelCatalogo(perfil, { status, json }) {
+  if (status !== 200 || !json || json.ok !== true || !Array.isArray(json.servicios) || !json.servicios.length) return [`responde ${status} sin un catálogo con servicios`];
+  const mal = [];
+  if (json.demo !== !esReal(perfil)) mal.push(`"demo" es ${json.demo} y el perfil ${perfil.nombre} pide ${!esReal(perfil)}`);
+  if (json.empresa?.slug !== perfil.tienda.empresa) mal.push(`es de la empresa «${json.empresa?.slug}» y el perfil pide «${perfil.tienda.empresa}»`);
+  return mal;
+}
+
+/** Lo que un precio publicado dice, servicio por servicio: con qué se compara la copia contra Apacheta en vivo. */
+export const preciosDe = (json) => new Map(json.servicios.map((s) => [s.clave || s.id, JSON.stringify([s.nombre, s.precio, s.reservar])]));
+
+/** Los servicios que no dicen lo mismo en los dos catálogos. */
+export function preciosDistintos(a, b) {
+  const [x, y] = [preciosDe(a), preciosDe(b)];
+  return [...new Set([...x.keys(), ...y.keys()])].filter((k) => x.get(k) !== y.get(k));
+}
+
+const urlDelCatalogo = (base, perfil, idioma) => `${base}/api/publico/${encodeURIComponent(perfil.tienda.empresa)}/catalogo?idioma=${idioma}`;
+const leerJson = async (r) => ({ status: r.status, json: r.status === 200 ? await r.json().catch(() => null) : null });
 
 // ---------------------------------------------------------------------------
 // G11: ¿se puede publicar? Pura; publicar le pasa lo que midió.
@@ -490,7 +565,7 @@ export function huellasDelSha(sha) {
 // ---------------------------------------------------------------------------
 // armar
 // ---------------------------------------------------------------------------
-export async function armar({ sha, salida, permitirAnterior = false, perfil = perfilDe('demo') }) {
+export async function armar({ sha, salida, permitirAnterior = false, perfil = perfilDe(COPIA_VIGENTE) }) {
   if (!salida) throw new Error('falta --salida <carpeta nueva>');
   if (fs.existsSync(salida)) throw new Error(`${salida} ya existe: armar sólo escribe en una carpeta nueva`);
   const completo = resolverSha(sha);
@@ -585,8 +660,8 @@ async function llaveNueva() {
 // ---------------------------------------------------------------------------
 // publicar
 // ---------------------------------------------------------------------------
-async function publicar({ sha, salida, permitirAnterior }) {
-  const p = perfilDe('demo');
+async function publicar({ sha, salida, permitirAnterior, perfil = COPIA_VIGENTE }) {
+  const p = perfilDe(perfil);
   if (!sha) throw new Error('falta --sha <sha40>');
   const destino = salida || path.join(os.tmpdir(), `lausof-demo-${sha.slice(0, 12)}-${Date.now()}`);
   const limpio = git('status', '--porcelain') === '';
@@ -599,13 +674,20 @@ async function publicar({ sha, salida, permitirAnterior }) {
   const version = await armar({ sha, salida: destino, permitirAnterior, perfil: p });
   const origen = await origenPara(sha, destino);
   const problemas = verificarSalida({ salida: destino, origen, perfil: p });
+  // Con precios reales, lo publicado depende de lo que Apacheta sirve ahora: se mira antes de subir.
+  if (esReal(p)) {
+    const vivo = await leerJson(await fetch(urlDelCatalogo(p.tienda.sitio, p, 'es'), { redirect: 'manual' }));
+    problemas.push(...problemasDelCatalogo(p, vivo).map((x) => `C4 catálogo de ${p.tienda.empresa}: ${x}`));
+  }
   const motivos = motivosParaNoPublicar({ sitio: destinoSitio, limpio, head, sha, enRama: rama.ok, problemas });
   for (const x of problemas) console.error(`ROJO ${x}`);
   if (motivos.length) throw new Error(`no se publica:\n  - ${motivos.join('\n  - ')}`);
   for (const x of version.pendientes) console.log(`PENDIENTE ${x}`);
-  console.log(`armado en ${destino}; deploy al sitio ${destinoSitio.nombre} (${destinoSitio.id})`);
+  console.log(`armado en ${destino} con el perfil ${p.nombre}; deploy al sitio ${destinoSitio.nombre} (${destinoSitio.id})`);
+  const anterior = sitio.json.published_deploy?.id;
+  console.log(`deploy anterior: ${anterior}. Para volver: npx netlify-cli api restoreSiteDeploy --data '{"site_id":"${destinoSitio.id}","deploy_id":"${anterior}"}'`);
   const r = spawnSync('npx', ['--yes', 'netlify-cli', 'deploy', '--prod', '--no-build', '--dir', 'sitio',
-    '--site', destinoSitio.id, '--message', `demo ${sha}`], { cwd: destino, stdio: 'inherit' });
+    '--site', destinoSitio.id, '--message', `${p.nombre} ${sha}`], { cwd: destino, stdio: 'inherit' });
   if (r.status !== 0) throw new Error(`el deploy de Netlify salió con ${r.status}`);
   console.log(`publicado: ${p.host} = ${sha} + manifiesto. Siguiente: node scripts/demo.mjs comprobar --sha ${sha}`);
 }
@@ -622,13 +704,13 @@ async function publicar({ sha, salida, permitirAnterior }) {
 const NO_LISTADOS = (rel) => rel.startsWith('.') || rel.includes('/.') || ['_headers', '_redirects', 'netlify.toml'].includes(rel);
 const ruta = (rel) => rel.toLowerCase();
 
-export async function comprobar({ sha }) {
-  const p = perfilDe('demo');
+export async function comprobar({ sha, perfil = COPIA_VIGENTE }) {
+  const p = perfilDe(perfil);
   const lineas = [];
   const verde = (t) => lineas.push(`VERDE ${t}`);
   const rojo = (t) => lineas.push(`ROJO  ${t}`);
   for (const x of p.pendientes) rojo(`PENDIENTE ${x}`);
-  if (!p.tienda.clave) rojo('PENDIENTE tienda.clave es null: la demo no tiene chat');
+  if (!p.tienda.clave && !esReal(p)) rojo('PENDIENTE tienda.clave es null: la demo no tiene chat');
 
   const objetivo = sha || resolverSha(REF_RAMA);
   const listar = async (id) => {
@@ -697,9 +779,9 @@ export async function comprobar({ sha }) {
     const conCookie = (ruta) => pedir(`${p.host}${ruta}`, { headers: { cookie } });
     const raiz = await conCookie('/');
     const html = await raiz.text();
-    const okRaiz = raiz.status === 200 && /noindex/.test(raiz.headers.get('x-robots-tag') || '') && html.includes(CLASE_FRANJA)
+    const okRaiz = raiz.status === 200 && /noindex/.test(raiz.headers.get('x-robots-tag') || '') && html.includes(CLASE_FRANJA) === p.marcaDemo
       && !html.includes(GA4_PRODUCCION) && (p.ga4 ? html.includes(p.ga4) : !html.includes('googletagmanager.com/gtag'));
-    if (okRaiz) verde(`C3 demo / con cookie: 200, X-Robots-Tag, franja, ${p.ga4 ? `GA4 ${p.ga4}` : 'sin GA4'}`);
+    if (okRaiz) verde(`C3 demo / con cookie: 200, X-Robots-Tag, ${p.marcaDemo ? 'franja' : 'sin franja'}, ${p.ga4 ? `GA4 ${p.ga4}` : 'sin GA4'}`);
     else rojo(`C3 demo / con cookie: ${raiz.status}, X-Robots-Tag=${raiz.headers.get('x-robots-tag')}, franja=${html.includes(CLASE_FRANJA)}, GA4 prod=${html.includes(GA4_PRODUCCION)}`);
     const sitemap = await conCookie('/sitemap.xml');
     const robots = await conCookie('/robots.txt');
@@ -710,6 +792,7 @@ export async function comprobar({ sha }) {
     const v = await conCookie('/version-demo.json');
     if (v.status === 200) {
       version = await v.json();
+      if (version.perfil !== p.nombre) rojo(`C3 demo version-demo.json: perfil ${version.perfil}, se esperaba ${p.nombre}`);
       if (version.sha === objetivo) verde(`C3 demo version-demo.json: sha ${version.sha}`);
       else rojo(`C3 demo version-demo.json: sha ${version.sha}, se esperaba ${objetivo} (demo atrasada)`);
     } else rojo(`C3 demo version-demo.json: ${v.status}`);
@@ -729,8 +812,9 @@ export async function comprobar({ sha }) {
     else rojo(`C2 demo ≠ producción + manifiesto: ${deMas.length} sin declarar (${deMas.slice(0, 5).join(', ')}), ${deMenos.length} declaradas sin cambio (${deMenos.slice(0, 5).join(', ')})`);
   } else rojo('C2 demo = producción + manifiesto: no se pudo comparar (falta producción o version-demo.json)');
 
+  if (esReal(p)) lineas.push(...await comprobarPrecios(p));
   // C4: el catálogo de la demo de Apacheta.
-  try {
+  else try {
     const cat = await fetch(`${p.tienda.sitio}/api/publico/${p.tienda.empresa}/catalogo?idioma=es`, { headers: { origin: p.host }, redirect: 'manual' });
     const acao = cat.headers.get('access-control-allow-origin');
     const json = cat.status === 200 ? await cat.json().catch(() => null) : null;
@@ -744,6 +828,35 @@ export async function comprobar({ sha }) {
   return lineas;
 }
 
+/**
+ * C4 de la copia con precios reales: lo que la copia sirve en su dirección es
+ * el catálogo de Apacheta en este momento, precio por precio, en los tres
+ * idiomas. Los dos pedidos pueden caer a un lado y otro de un cambio (Apacheta
+ * deja guardar la respuesta 60 s): ante una diferencia se repite una vez.
+ */
+export async function comprobarPrecios(p, { pedir = fetch, llave = leerLlave(p), esperar = 65000 } = {}) {
+  if (!llave) return [`ROJO  C4 precios: no hay llave en el Llavero (${p.llave.servicio})`];
+  const entrada = await pedir(`${p.host}/?llave=${encodeURIComponent(llave)}`, { redirect: 'manual' });
+  const cookie = (entrada.headers.get('set-cookie') || '').split(';')[0];
+  const lineas = [];
+  for (const idioma of ['es', 'en', 'pt']) {
+    const mirar = async () => {
+      const [copia, vivo] = await Promise.all([
+        pedir(urlDelCatalogo(p.host, p, idioma), { headers: { cookie }, redirect: 'manual' }).then(leerJson),
+        pedir(urlDelCatalogo(p.tienda.sitio, p, idioma), { redirect: 'manual' }).then(leerJson),
+      ]);
+      const mal = [...problemasDelCatalogo(p, vivo).map((x) => `Apacheta ${x}`), ...problemasDelCatalogo(p, copia).map((x) => `la copia ${x}`)];
+      if (!mal.length) mal.push(...preciosDistintos(copia.json, vivo.json).map((k) => `${k} no dice lo mismo que Apacheta`));
+      return { mal, n: vivo.json?.servicios?.length, version: vivo.json?.tarifario?.version };
+    };
+    let r = await mirar();
+    if (r.mal.length && esperar) { await new Promise((ok) => { setTimeout(ok, esperar); }); r = await mirar(); }
+    lineas.push(r.mal.length ? `ROJO  C4 precios ${idioma}: ${r.mal.slice(0, 5).join('; ')}`
+      : `VERDE C4 precios ${idioma}: los ${r.n} servicios de la copia = Apacheta en vivo (${p.tienda.empresa}, tarifario ${r.version})`);
+  }
+  return lineas;
+}
+
 // ---------------------------------------------------------------------------
 // Línea de comandos
 // ---------------------------------------------------------------------------
@@ -752,7 +865,10 @@ const opciones = (args) => {
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--sha') o.sha = args[++i];
     else if (args[i] === '--salida') o.salida = args[++i] && path.resolve(args[i]);
-    else if (args[i] === '--permitir-anterior') o.permitirAnterior = true;
+    else if (args[i] === '--perfil') {
+      o.perfil = args[++i];
+      if (!['demo', 'foursa'].includes(o.perfil)) throw new Error(`--perfil: demo o foursa, no «${o.perfil}»`);
+    } else if (args[i] === '--permitir-anterior') o.permitirAnterior = true;
     else throw new Error(`opción desconocida: ${args[i]}`);
   }
   return o;
@@ -763,9 +879,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const o = opciones(resto);
     if (orden === 'armar') {
-      const version = await armar(o);
+      const p = perfilDe(o.perfil || COPIA_VIGENTE);
+      const version = await armar({ ...o, perfil: p });
       const origen = await origenPara(o.sha, o.salida);
-      const problemas = verificarSalida({ salida: o.salida, origen, perfil: perfilDe('demo') });
+      const problemas = verificarSalida({ salida: o.salida, origen, perfil: p });
       for (const r of version.manifiesto) console.log(`${r.id}: ${r.cambiados.length} cambiados, ${r.agregados.length} agregados, ${r.quitados.length} quitados`);
       for (const x of version.pendientes) console.log(`PENDIENTE ${x}`);
       for (const x of problemas) console.log(`ROJO ${x}`);
@@ -775,9 +892,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     else if (orden === 'comprobar') {
       const lineas = await comprobar(o);
       process.exitCode = lineas.some((l) => l.startsWith('ROJO')) ? 1 : 0;
+    } else if (orden === 'precios') {
+      const lineas = await comprobarPrecios(perfilDe('foursa'));
+      for (const l of lineas) console.log(l);
+      process.exitCode = lineas.some((l) => l.startsWith('ROJO')) ? 1 : 0;
     } else if (orden === 'llave-nueva') await llaveNueva();
     else {
-      console.error('uso: node scripts/demo.mjs <armar|publicar|comprobar|llave-nueva> [--sha <sha40>] [--salida <carpeta nueva>] [--permitir-anterior]');
+      console.error('uso: node scripts/demo.mjs <armar|publicar|comprobar|precios|llave-nueva> [--perfil demo|foursa] [--sha <sha40>] [--salida <carpeta nueva>] [--permitir-anterior]');
       process.exitCode = 64;
     }
   } catch (e) {

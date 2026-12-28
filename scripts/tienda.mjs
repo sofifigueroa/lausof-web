@@ -107,12 +107,18 @@ export function leerPerfil(perfil, enlaces = null) {
   if (clave !== null && !/^[A-Za-z0-9_-]{8,128}$/.test(clave)) throw new Error('perfil.tienda.clave: la clave pública del sitio');
   const elecciones = eleccionesDe(perfil);
   const sitio = t.sitio ? origen(t.sitio, 'sitio') : null;
+  const consultar = t.consultar || [];
+  for (const c of consultar) if (!(c in SERVICIOS)) throw new Error(`perfil.tienda.consultar: «${c}» no está en tienda-mapa.mjs`);
   return {
     activa: true,
     nombre: perfil.nombre || null,
     host: perfil.host ? origen(perfil.host, 'host') : null,
     sitio,
-    cancelar: cancelarDe(enlaces, sitio),
+    cancelar: t.arrepentimiento === false ? null : cancelarDe(enlaces, sitio),
+    consultar,
+    preciosReales: t.preciosReales === true,
+    catalogoPropio: t.catalogoPropio === true,
+    volver: t.volver !== false,
     app: t.app ? origen(t.app, 'app') : null,
     empresa: t.empresa,
     clave,
@@ -120,8 +126,9 @@ export function leerPerfil(perfil, enlaces = null) {
     porPersona: porPersonaEn(elecciones, perfil),
     // Fuera de producción el chip «PRECIOS DE PRUEBA» va en el HTML, invisible,
     // para que el título guarde su alto; js/tienda.js lo muestra sólo con un
-    // catálogo "demo": true y el visto del host. Producción nunca lo lleva.
-    chipDemo: perfil.nombre !== 'produccion',
+    // catálogo "demo": true y el visto del host. Producción nunca lo lleva, ni
+    // una copia con precios reales.
+    chipDemo: perfil.nombre !== 'produccion' && t.preciosReales !== true,
   };
 }
 
@@ -276,9 +283,9 @@ function sinScript({ idioma, wa }) {
 /** El chip «PRECIOS DE PRUEBA» del título, invisible hasta que el catálogo dice "demo": true (sólo fuera de producción). */
 const chipTitulo = (idioma, chipDemo) => (chipDemo ? ` <span class="tienda-chip" data-tienda-chip>${escapar(texto(idioma, 'demo.chip.bloque'))}</span>` : '');
 
-function seccionBloque({ idioma, kicker, titulo: h2, servicios, indice, wa, chipDemo }) {
+function seccionBloque({ idioma, kicker, titulo: h2, servicios, indice, wa, chipDemo, consultar = [] }) {
   const id = indice === 0 ? 'precios' : `precios-${indice + 1}`;
-  const conPrecio = servicios.some((s) => SERVICIOS[s.clave].unidad !== null);
+  const conPrecio = servicios.some((s) => SERVICIOS[s.clave].unidad !== null && !consultar.includes(s.clave));
   // El bloque principal lleva título, contador y renglón final; el
   // secundario (la 4x4 mensual para empresas) es sólo su tarjeta, bajo la
   // sección que la presenta, y sigue al contador del principal.
@@ -367,13 +374,18 @@ const cargaDespuesDelLoad = (urls) => {
 };
 
 /** Lo que js/tienda.js necesita de cada servicio del mapa. */
-const entradaDe = ({ clave, tramos }) => ({ clave, nombre: SERVICIOS[clave].nombre, unidad: SERVICIOS[clave].unidad, tramos: tramos || null });
+const entradaDe = ({ clave, tramos }, consultar = []) => ({
+  clave, nombre: SERVICIOS[clave].nombre, unidad: SERVICIOS[clave].unidad, tramos: tramos || null, ...(consultar.includes(clave) ? { consultar: true } : {}),
+});
 
 /** El contenido de cada zona de una página con un perfil activo. Puro. */
 export function contenidos(html, archivo, p) {
   const idioma = idiomaDe(archivo);
   const c = {};
-  const o = ofertaDe(archivo);
+  let o = ofertaDe(archivo);
+  // Una página cuyos servicios se consultan todos no promete precio ni reserva:
+  // sin línea ni botón en el encabezado y con la barra de hoy.
+  if (o && p.consultar.length && o.bloques[0].servicios.every((s) => p.consultar.includes(s.clave))) o = { ...o, tipo: 'presupuesto', cabeza: null, barra: false };
   const conVitrina = p.sitio && p.elecciones.idiomas.includes(idioma);
   const esHub = HUB.paginas[idioma] === archivo;
   const usaEstilos = p.sitio || (p.app && p.clave);
@@ -391,6 +403,10 @@ export function contenidos(html, archivo, p) {
     sitio: p.sitio, empresa: p.empresa, idioma, desde: rutaDe(archivo), wa,
     chat: Boolean(p.app && p.clave),
     porPersona: p.porPersona,
+    // Sólo si el perfil las usa: la salida de la demo no cambia.
+    ...(p.preciosReales ? { preciosReales: true } : {}),
+    ...(p.catalogoPropio ? { catalogoPropio: true } : {}),
+    ...(p.volver ? {} : { volver: false }),
     textos: textosDePagina(idioma, p.elecciones),
     bloques: [], cabeza: null, hub: null,
   };
@@ -405,24 +421,24 @@ export function contenidos(html, archivo, p) {
     bloques.forEach((b, i) => {
       if (!b.servicios.length) return;
       c[i === 0 ? 'bloque' : `bloque-${i + 1}`] = seccionBloque({
-        idioma, kicker: i === 0 ? kicker : texto(idioma, 'tienda.bloque.kicker_presupuesto'), titulo: i === 0 ? titulo : null, servicios: b.servicios, indice: i, wa, chipDemo: p.chipDemo,
+        idioma, kicker: i === 0 ? kicker : texto(idioma, 'tienda.bloque.kicker_presupuesto'), titulo: i === 0 ? titulo : null, servicios: b.servicios, indice: i, wa, chipDemo: p.chipDemo, consultar: p.consultar,
       });
     });
-    const cabeza = o.cabeza && !soloPresupuesto ? entradaDe({ clave: o.cabeza, tramos: o.cabezaTramos }) : null;
+    const cabeza = o.cabeza && !soloPresupuesto ? entradaDe({ clave: o.cabeza, tramos: o.cabezaTramos }, p.consultar) : null;
     if (cabeza) {
       // No es una región viva: el único anuncio es el del bloque (3c §6).
       c.cabeza = '<p class="tienda-cabeza" data-tienda-cabeza></p>';
       c.ir = `<a class="btn btn-reservar" href="#precios" data-tienda-ir>${escapar(texto(idioma, 'tienda.cabeza.boton'))}</a>`;
     }
     if (o.barra && !soloPresupuesto) c.barra = barraNueva(html, archivo, idioma, p.elecciones);
-    base.bloques = bloques.map((b) => ({ servicios: b.servicios.map(entradaDe) }));
+    base.bloques = bloques.map((b) => ({ servicios: b.servicios.map((s) => entradaDe(s, p.consultar)) }));
     base.cabeza = cabeza;
   }
   if (esHub && conVitrina) {
     c.destinos = `${escapar(texto(idioma, 'tienda.hub.titulo'))}${chipTitulo(idioma, p.chipDemo)}`;
     c['hub-controles'] = `\n      ${controles({ idioma, sufijo: 'destinos' })}${vivo(idioma)}`;
     c.hub = HUB.circuitos.map((clave) => `<div class="tienda-hub" data-tienda-hub="${clave}"></div>`);
-    base.hub = HUB.circuitos.map((clave) => entradaDe({ clave }));
+    base.hub = HUB.circuitos.map((clave) => entradaDe({ clave }, p.consultar));
   }
   if ((o || esHub) && conVitrina) {
     scripts.push(`<script type="application/json" id="tienda-config">${jsonEnHTML(base)}</script>`);

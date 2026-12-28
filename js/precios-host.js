@@ -2,8 +2,10 @@
 
    El catálogo de Apacheta dice si sus precios son de prueba ("demo": true).
    Un precio de prueba nunca se muestra en www.lausof.com, y un precio real
-   nunca se muestra en la demo. Si el catálogo y el host no coinciden, la
-   vitrina no dibuja montos: muestra el camino «a cotizar» y lo deja anotado en
+   nunca se muestra en la demo. Una copia que declara precios reales
+   (`preciosReales: true` en su configuración, scripts/entorno.mjs) es al
+   revés: sólo acepta un catálogo real. www.lausof.com no mira esa marca. Si el
+   catálogo y el host no coinciden, la vitrina no dibuja montos: muestra el camino «a cotizar» y lo deja anotado en
    la consola para QA (3b-diseno-entorno.md §2, G10).
 
    La vitrina (js/tienda.js) llama a window.LausofPrecios.puedeMostrarPrecios
@@ -20,7 +22,8 @@
     var catalogoDemo = opciones && opciones.catalogoDemo;
     if (typeof catalogoDemo !== 'boolean') return false;
     var esProduccion = HOSTS_PRODUCCION.indexOf(host) !== -1;
-    return esProduccion ? catalogoDemo === false : catalogoDemo === true;
+    var reales = esProduccion || opciones.preciosReales === true;
+    return catalogoDemo === !reales;
   }
 
   var api = { puedeMostrarPrecios: puedeMostrarPrecios, HOSTS_PRODUCCION: HOSTS_PRODUCCION.slice() };

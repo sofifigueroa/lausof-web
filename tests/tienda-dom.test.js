@@ -65,8 +65,10 @@ async function abrir(archivo, { cat = catalogo(), antes, host = 'lausof-demo-uvh
   win.console.warn = () => {};
   win.LausofPrecios = preciosHost;
   const pedidos = [];
-  win.fetch = async (url) => {
+  const opcionesPedido = [];
+  win.fetch = async (url, opciones) => {
     pedidos.push(url);
+    opcionesPedido.push(opciones);
     if (!cat) throw new Error('sin red');
     return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(cat)) };
   };
@@ -77,7 +79,7 @@ async function abrir(archivo, { cat = catalogo(), antes, host = 'lausof-demo-uvh
   const $$ = (sel) => [...doc.querySelectorAll(sel)];
   const campo = () => $('#personas-precios') || $('#personas-destinos');
   return {
-    dom, win, doc, r, vitrina, pedidos, $, $$,
+    dom, win, doc, r, vitrina, pedidos, opcionesPedido, $, $$,
     campo,
     menos: () => campo().closest('[data-tienda-controles]').querySelector('[data-tienda-menos]'),
     mas: () => campo().closest('[data-tienda-controles]').querySelector('[data-tienda-mas-uno]'),
@@ -473,4 +475,61 @@ test('chat con contexto: el hub lleva cada destino y sus personas; sin contador 
   const sin = await abrir('traslado-salta-cafayate.html', { perfil: perfilDemo({ clave: null }) });
   sin.tipear('25'); sin.salir();
   assert.strictEqual(sin.doc.body.innerHTML.match(/data-asistente-(?!servicios=)/g), null);
+});
+
+/* ---- la copia con las reservas de producción de Foursa (28/12/2026) ------- */
+
+const abrirFoursa = async (archivo, cambiar = () => {}) => {
+  const { PERFILES } = await import('../scripts/entorno.mjs');
+  const perfil = structuredClone(PERFILES.foursa);
+  const cat = catalogo();
+  cat.demo = false;
+  for (const s of cat.servicios) s.reservar = `${perfil.tienda.sitio}/foursa/reservar?servicio=${s.clave}&idioma=es`;
+  cambiar(cat, perfil);
+  return abrir(archivo, { cat, perfil });
+};
+
+test('foursa: precios y «Reservar» del catálogo que llega por la misma dirección, sin `desde` ni chat', async () => {
+  const p = await abrirFoursa('traslado-salta-cafayate.html');
+  assert.strictEqual(p.pedidos[0], '/api/publico/foursa/catalogo?idioma=es');
+  assert.strictEqual(p.opcionesPedido[0].credentials, 'same-origin', 'la puerta pide la cookie');
+  const botones = p.$$('[data-tienda-accion]');
+  assert.deepStrictEqual(botones.map((a) => a.textContent), Array(3).fill('Reservar'));
+  for (const a of botones) {
+    const u = new URL(a.href);
+    assert.strictEqual(u.origin + u.pathname, 'https://getapacheta.com/foursa/reservar');
+    assert.deepStrictEqual([...u.searchParams.keys()], ['servicio', 'idioma', 'pasajeros']);
+  }
+  assert.strictEqual(p.$$('.tienda-total').length, 4, 'el del encabezado y las tres tarjetas');
+  assert.strictEqual(p.$$('[data-asistente-abrir], .tienda-chat, .tienda-chip').length, 0);
+  assert.doesNotMatch(p.$('#precios').textContent, /chat|prueba/i);
+  // Control en rojo: un catálogo de prueba no muestra ni un monto.
+  const prueba = await abrirFoursa('traslado-salta-cafayate.html', (cat) => { cat.demo = true; });
+  assert.strictEqual(prueba.$$('.tienda-total').length, 0);
+});
+
+test('foursa: un servicio a consultar va sin precio ni «Reservar», con WhatsApp, y la página no promete precios', async () => {
+  for (const archivo of ['traslado-salta-san-pedro-de-atacama.html', 'viajes-internacionales.html']) {
+    const p = await abrirFoursa(archivo, (cat) => { cat.servicios = cat.servicios.filter((s) => s.clave !== 'uyuni_ida'); });
+    const botones = p.$$('[data-tienda-accion]');
+    assert.deepStrictEqual(botones.map((a) => a.textContent), Array(2).fill('Consultar por WhatsApp'), archivo);
+    assert.ok(botones.every((a) => new URL(a.href).host === 'wa.me'), archivo);
+    assert.strictEqual(p.$$('.tienda-total, [data-tienda-ir], [data-tienda-barra], [data-tienda-controles], .btn-reservar').length, 0, archivo);
+    assert.strictEqual(p.$('[data-tienda-kicker]').textContent, 'Presupuesto', archivo);
+  }
+  // Control en rojo: sin la lista, los mismos servicios muestran precio y compra.
+  const sin = await abrirFoursa('traslado-salta-san-pedro-de-atacama.html', (cat, perfil) => { perfil.tienda.consultar = []; });
+  assert.deepStrictEqual(sin.$$('[data-tienda-accion]').map((a) => a.textContent), ['Reservar', 'Reservar']);
+});
+
+test('una página sin ningún servicio en el catálogo no deja un botón que lleve a un bloque oculto', async () => {
+  const p = await abrirFoursa('traslado-salta-cafayate.html', (cat) => { cat.servicios = cat.servicios.filter((s) => s.clave === 'aeropuerto'); });
+  assert.strictEqual(p.$('#precios').hidden, true);
+  assert.strictEqual(p.$$('[data-tienda-ir], [data-tienda-barra]').length, 0);
+});
+
+test('el tren: la línea que remite al chat sólo va donde hay chat', async () => {
+  const info = (p) => p.$('[data-tienda-info]').textContent;
+  assert.match(info(await abrir('traslado-tren-a-las-nubes.html')), /se puede coordinar en el chat/);
+  assert.doesNotMatch(info(await abrirFoursa('traslado-tren-a-las-nubes.html')), /chat/);
 });

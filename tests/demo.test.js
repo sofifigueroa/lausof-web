@@ -74,7 +74,8 @@ test('G6–G9: el armado real pasa todas las guardias de la salida', async () =>
   assert.deepStrictEqual(problemas, []);
   const version = JSON.parse(fs.readFileSync(path.join(salida, 'sitio', 'version-demo.json'), 'utf8'));
   assert.strictEqual(version.sha, SHA);
-  assert.deepStrictEqual(version.manifiesto.map((r) => r.id), ['O4', 'O12', 'O6', 'O1', 'O2', 'O3', 'O11', 'O13', 'O5', 'O7', 'O10']);
+  assert.deepStrictEqual(version.manifiesto.map((r) => r.id), ['O4', 'O12', 'O6', 'O1', 'O2', 'O3', 'O11', 'O13', 'O5', 'O7', 'O14', 'O10']);
+  assert.deepStrictEqual(version.manifiesto.find((r) => r.id === 'O14').cambiados, [], 'la demo no reenvía ningún catálogo');
 });
 
 test('O4: el «Botón de arrepentimiento» del pie va a enlaces.cancelar del catálogo, que lee armar; sin él, sin enlace y un pendiente', async () => {
@@ -249,6 +250,100 @@ test('G13: la demo sube sólo la lista de permitidos de producción más version
   const pagina = await armarDesde(base.origen, { despues: (s) => fs.writeFileSync(path.join(s, 'revision.html'), '<p>x</p>') });
   assert.deepStrictEqual(pagina.problemas.filter((x) => x.startsWith('G13')),
     ['G13 revision.html: página que no está en sitemap.xml ni en PAGINAS_FUERA_DEL_SITEMAP']);
+});
+
+// ---------------------------------------------------------------------------
+// La copia con las reservas de producción de Foursa (perfil `foursa`, 28/12/2026).
+// ---------------------------------------------------------------------------
+const perfilFoursa = async (cambiar = () => {}) => {
+  const p = structuredClone((await entorno).PERFILES.foursa);
+  cambiar(p);
+  return p;
+};
+
+test('foursa: el armado pasa las guardias, sin nada que diga «prueba», y la vitrina de lausof.com sigue apagada', async () => {
+  await armadoBase();
+  const e = await entorno;
+  assert.strictEqual(e.PERFILES.produccion.tienda.activa, false, 'lausof.com no enciende la vitrina');
+  assert.strictEqual(e.COPIA_VIGENTE, 'foursa');
+  assert.deepStrictEqual(e.PERFILES.foursa.netlify, e.PERFILES.demo.netlify, 'el mismo sitio de la copia, nunca el de producción');
+  const { salida, problemas } = await armarDesde(base.origen, { perfil: await perfilFoursa(), enlaces: { cancelar: `${e.APACHETA.produccion.sitio}/foursa/cancelar` } });
+  assert.deepStrictEqual(problemas, []);
+  const html = (rel) => fs.readFileSync(path.join(salida, 'sitio', rel), 'utf8');
+  for (const rel of ['index.html', 'turismo.html', 'traslado-salta-cafayate.html', 'en/salta-to-cafayate-transfer.html', 'pt/traslado-salta-cafayate.html']) {
+    assert.doesNotMatch(html(rel), /demo-franja|\[Demo\]|data-tienda-chip>|googletagmanager\.com\/gtag|boton\.js|pie-arrepentimiento/, rel);
+    assert.match(html(rel), /<meta name="robots" content="noindex, nofollow">/, rel);
+  }
+  assert.strictEqual(html('_redirects').split('\n')[0], '/api/publico/foursa/catalogo  https://getapacheta.com/api/publico/foursa/catalogo  200');
+  // Sin chat, la respuesta del precio que remite al chat no va: queda la de hoy.
+  const respuesta = (h) => h.match(/<summary>¿Cuánto cuesta\?<\/summary>\s*<p>([\s\S]*?)<\/p>/)[1];
+  assert.strictEqual(respuesta(html('traslado-salta-cafayate.html')), respuesta(fs.readFileSync(path.join(raiz, 'traslado-salta-cafayate.html'), 'utf8')));
+  // Ningún monto escrito en lo servido: los precios se leen en vivo.
+  assert.doesNotMatch(html('traslado-salta-cafayate.html'), /ARS\s*[\d.]{4,}/);
+});
+
+test('foursa: G6 y G7 rehúsan otra empresa, otro host, la marca de prueba, sin noindex, sin puerta y otro reenvío', async () => {
+  await armadoBase();
+  const d = await demo;
+  const e = await entorno;
+  const con = async (opciones) => (await armarDesde(base.origen, { perfil: await perfilFoursa(), ...opciones })).problemas;
+  const tiene = (problemas, texto) => assert.ok(problemas.some((p) => p.startsWith(texto)), `${texto}\n---\n${problemas.slice(0, 8).join('\n')}`);
+  // Otra empresa y otros hosts, en el perfil y en lo que la página lee.
+  const otra = await con({ perfil: await perfilFoursa((p) => { p.tienda.empresa = 'lausof'; }) });
+  tiene(otra, 'G7 perfil foursa: tienda.empresa es «lausof»');
+  tiene(otra, 'G7 traslado-salta-cafayate.html: la vitrina lee lausof');
+  tiene(otra, 'G7 _redirects: el único reenvío es el del catálogo de foursa');
+  for (const campo of ['app', 'sitio']) {
+    tiene(await con({ perfil: await perfilFoursa((p) => { p.tienda[campo] = e.APACHETA.demo[campo]; }) }), `G7 perfil foursa: tienda.${campo} es`);
+  }
+  tiene(await con({ despues: (s) => editar(s, 'turismo.html', (h) => h.replace('</main>', `<i>${e.APACHETA.demo.sitio}</i></main>`)) }), 'G7 turismo.html: nombra un host de la demo');
+  // Producción sin declarar precios reales cae en las guardias de la demo, que la rehúsan como hoy.
+  tiene(await con({ perfil: await perfilFoursa((p) => { delete p.tienda.preciosReales; }) }), 'G7 perfil demo: app/sitio tienen que ser');
+  tiene(await con({ despues: (s) => editar(s, 'turismo.html', (h) => h.replace('"preciosReales":true,', '')) }), 'G7 turismo.html: la vitrina no declara precios reales');
+  // La marca de prueba sobre precios reales.
+  tiene(await con({ perfil: await perfilFoursa((p) => { p.marcaDemo = true; }) }), 'G6 index.html: dice que los precios son de prueba y son reales');
+  // Sin noindex: la página, y la cabecera.
+  tiene(await con({ manifiesto: d.MANIFIESTO.filter((x) => x.id !== 'O2') }), 'G6 index.html: sin <meta name="robots" content="noindex, nofollow">');
+  tiene(await con({ despues: (s) => editar(s, '_headers', (h) => h.replace('  X-Robots-Tag: noindex, nofollow\n', '')) }), 'G6 _headers: sin X-Robots-Tag');
+  // Sin la puerta de la llave.
+  tiene(await con({ despues: (s) => fs.rmSync(path.join(s, '..', 'netlify', 'edge-functions', 'llave.js')) }), 'G6 netlify/edge-functions/llave.js: falta la puerta');
+  // Un reenvío de más.
+  tiene(await con({ despues: (s) => editar(s, '_redirects', (r) => `/api/* https://getapacheta.com/api/:splat 200\n${r}`) }), 'G7 _redirects: el único reenvío');
+});
+
+test('C4: el catálogo tiene que ser el que el perfil declara', async () => {
+  const { problemasDelCatalogo } = await demo;
+  const { PERFILES } = await entorno;
+  const bien = { status: 200, json: { ok: true, demo: false, empresa: { slug: 'foursa' }, servicios: [{ clave: 'a' }] } };
+  const cambiado = (x) => ({ ...bien, json: { ...bien.json, ...x } });
+  assert.deepStrictEqual(problemasDelCatalogo(PERFILES.foursa, bien), []);
+  assert.deepStrictEqual(problemasDelCatalogo(PERFILES.foursa, cambiado({ demo: true })), ['"demo" es true y el perfil foursa pide false']);
+  assert.strictEqual(problemasDelCatalogo(PERFILES.foursa, cambiado({ demo: undefined })).length, 1);
+  assert.deepStrictEqual(problemasDelCatalogo(PERFILES.foursa, cambiado({ empresa: { slug: 'lausof' } })), ['es de la empresa «lausof» y el perfil pide «foursa»']);
+  assert.strictEqual(problemasDelCatalogo(PERFILES.foursa, cambiado({ servicios: [] })).length, 1);
+  assert.strictEqual(problemasDelCatalogo(PERFILES.foursa, { status: 401, json: null }).length, 1);
+  // La demo sigue pidiendo un catálogo de prueba.
+  assert.strictEqual(problemasDelCatalogo(PERFILES.demo, cambiado({ empresa: { slug: 'lausof' } })).length, 1);
+  assert.deepStrictEqual(problemasDelCatalogo(PERFILES.demo, cambiado({ demo: true, empresa: { slug: 'lausof' } })), []);
+});
+
+test('comprobarPrecios: verde si la copia sirve lo mismo que Apacheta; rojo con un precio viejo, un servicio de menos o sin llave', async () => {
+  const { comprobarPrecios } = await demo;
+  const p = await perfilFoursa();
+  const cat = (total) => ({ ok: true, demo: false, empresa: { slug: 'foursa' }, tarifario: { version: 'x' }, servicios: [{ clave: 'a', nombre: 'A', precio: { total }, reservar: null }, { clave: 'b', nombre: 'B', precio: null, reservar: null }] });
+  const correr = (copia, vivo, llaveDada = 'k') => comprobarPrecios(p, {
+    llave: llaveDada, esperar: 0,
+    pedir: async (url, { headers } = {}) => {
+      if (url.includes('?llave=')) return new Response(null, { status: 302, headers: { 'set-cookie': 'c=1; Path=/' } });
+      if (!url.startsWith(p.host)) return Response.json(vivo);
+      return headers.cookie === 'c=1' ? Response.json(copia) : new Response('', { status: 401 });
+    },
+  });
+  assert.deepStrictEqual((await correr(cat('101'), cat('101'))).map((l) => l.slice(0, 5)), ['VERDE', 'VERDE', 'VERDE']);
+  assert.match((await correr(cat('100'), cat('101')))[0], /^ROJO .*a no dice lo mismo que Apacheta/);
+  const menos = cat('101'); menos.servicios.pop();
+  assert.match((await correr(menos, cat('101')))[0], /^ROJO .*b no dice lo mismo que Apacheta/);
+  assert.match((await correr(cat('101'), cat('101'), null))[0], /^ROJO /);
 });
 
 // ---------------------------------------------------------------------------

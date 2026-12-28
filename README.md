@@ -845,6 +845,17 @@ Diseño, textos y contratos en `~/lausof/web/demo-reservas-2026-11-06/` (3a, rev
 - **Mirarla en local** sobre una copia (nunca sobre el repo; rehúsa una carpeta con `.git`): `node scripts/tienda.mjs --raiz <copia> --sitio http://127.0.0.1:<puerto>`, con un catálogo de prueba servido en `<puerto>/api/publico/lausof/catalogo` con CORS (el de los tests: `tests/tienda-catalogo-demo.json`, con tramos; guarda `monedas` y `aprox` a propósito, para que la guardia «sólo pesos» pruebe que se ignoran).
 - **Tests:** `tests/tienda.test.js` (el generador y el núcleo puro, sin red ni navegador) y `tests/tienda-dom.test.js` (el contador, la región viva y lo guardado, en jsdom con un reloj propio). jsdom es la única dependencia del repo, sólo de desarrollo: `pnpm install` una vez por árbol (el gate de la caja lo instala solo).
 
+## La copia con las reservas de producción de Foursa (28/12/2026)
+
+El sitio de la copia (`lausof-demo-uvhgjf`, el mismo de la demo, con su llave y su noindex) muestra uno de dos perfiles de `scripts/entorno.mjs`: `demo` (la demo de Apacheta, precios de prueba) o `foursa` (la página pública de Foursa en Apacheta de producción, precios reales). Lo que sale sin decir nada es `COPIA_VIGENTE`, hoy `foursa`: las órdenes de siempre (`demo.mjs publicar` y `comprobar`, detrás de cada deploy) publican y miran esa. www.lausof.com no cambia: `produccion.tienda.activa` sigue en `false`.
+
+- **Precios en vivo, sin rearmar.** La vitrina pide `/api/publico/foursa/catalogo` a la dirección de la copia y Netlify lo trae de Apacheta en ese momento (O14, una línea de `_redirects`); Apacheta deja guardar la respuesta 60 segundos. Así no hace falta estar en la lista de sitios de la empresa. **Comprobar que son los mismos:** `node scripts/demo.mjs precios` (tres líneas VERDE, precio por precio, es/en/pt).
+- **Volver a la demo:** `COPIA_VIGENTE = 'demo'` (o `--perfil demo` una vez) y publicar. **Volver al deploy anterior sin publicar:** la orden `restoreSiteDeploy` que `publicar` imprime antes de subir.
+- **Apagado, cada cosa con su renglón en `PERFILES.foursa.tienda`:** `clave` (chat), `volver` (el `desde` de «Reservar»; pide el origen de la copia en la lista de la empresa), `arrepentimiento` (el enlace del pie), `consultar` (servicios sin precio ni compra, con «Consultar por WhatsApp»).
+- **Sin chat no se lo nombra:** la respuesta de «¿Cuánto cuesta?» queda como en producción (O11 no corre) y la tarjeta del tren no lleva su línea.
+- **Guardias.** La demo conserva todas las suyas. Con `preciosReales`, G7 sólo acepta la empresa `foursa` y los dos hosts de producción de Apacheta (escritos en `DESTINO_REAL`, no leídos del perfil) y un solo reenvío; G6 pide noindex y puerta, y rehúsa la franja, «[Demo]» y el chip de prueba, que serían falsos; `js/precios-host.js` (G10) y C4 rehúsan un catálogo `"demo": true`. Un rojo por cada una en `tests/demo.test.js`, `tests/entorno.test.js` y `tests/tienda-dom.test.js`.
+- El repo es público: ningún precio real entra en un commit, un test ni un fixture.
+
 ## Cabeceras de seguridad
 
 El bloque `/*` de `_headers` manda en todas las páginas `X-Content-Type-Options:

@@ -83,6 +83,35 @@ export const PERFILES = {
   },
 };
 
+// La copia de lausof.com sobre las reservas de PRODUCCIÓN de Foursa (Lautaro,
+// 28/12/2026): el mismo sitio de Netlify, la misma puerta y el mismo noindex
+// que la demo, con el catálogo real. Lo que la distingue de la demo son estos
+// valores; las guardias de scripts/demo.mjs (G6, G7, C4) y js/precios-host.js
+// (G10) exigen cada uno. Encender algo es cambiar un renglón.
+PERFILES.foursa = {
+  ...PERFILES.demo,
+  nombre: 'foursa',
+  marcaDemo: false,          // sin franja «precios de prueba · no se cobra» ni «[Demo]»: serían falsas
+  tienda: {
+    activa: true,
+    ...APACHETA.produccion,
+    empresa: 'foursa',
+    preciosReales: true,     // el catálogo tiene que decir "demo": false; uno de prueba no muestra montos
+    catalogoPropio: true,    // el navegador pide el catálogo a esta misma dirección y Netlify lo trae en vivo (O14)
+    clave: null,             // chat: apagado. Encender = la clave pública del sitio en Apacheta
+    volver: false,           // «Reservar» no manda `desde`. Encender = true, con el origen en la lista de Foursa
+    arrepentimiento: false,  // pie sin «Botón de arrepentimiento» hasta que su página exista. Encender = true
+    // Sin precio ni «Reservar», con «Consultar por WhatsApp». Encender uno = sacarlo de la lista.
+    consultar: ['spa_ida', 'spa_ida_vuelta', 'uyuni_ida'],
+    elecciones: { porPersona: 'nunca' },
+  },
+  pendientes: [],
+};
+
+// Lo que el sitio de la copia muestra hoy: scripts/demo.mjs lo usa si no se le
+// pasa --perfil. Volver a la demo es poner 'demo' acá (o --perfil demo una vez).
+export const COPIA_VIGENTE = 'foursa';
+
 export const perfil = (nombre) => {
   const p = PERFILES[nombre];
   if (!p) throw new Error(`perfil desconocido: ${nombre} (hay: ${Object.keys(PERFILES).join(', ')})`);

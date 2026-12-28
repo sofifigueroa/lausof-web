@@ -88,10 +88,12 @@
    */
   function buscar(catalogo, entrada) {
     const servicios = catalogo && Array.isArray(catalogo.servicios) ? catalogo.servicios.filter((s) => s && typeof s === 'object') : [];
-    return servicios.find((s) => s.clave && s.clave === entrada.clave)
-      || servicios.find((s) => s.id && s.id === entrada.clave)
-      || (entrada.nombre ? servicios.find((s) => typeof s.nombre === 'string' && normalizar(s.nombre) === normalizar(entrada.nombre)) : null)
+    const s = servicios.find((x) => x.clave && x.clave === entrada.clave)
+      || servicios.find((x) => x.id && x.id === entrada.clave)
+      || (entrada.nombre ? servicios.find((x) => typeof x.nombre === 'string' && normalizar(x.nombre) === normalizar(entrada.nombre)) : null)
       || null;
+    // `consultar` (perfil.tienda.consultar): el servicio se ofrece sin precio y sin compra, por WhatsApp.
+    return s && entrada.consultar ? { ...s, precio: null, reservar: null } : s;
   }
 
   /**
@@ -163,6 +165,7 @@
    * de esta página (R8). null si el catálogo no manda una: Web nunca arma la
    * dirección de compra (Apacheta, 18/11: `reservar` llega en null mientras la
    * compra no exista; armada con la clave terminaba en su pantalla de ingreso).
+   * Sin `desde` si el sitio no está en la lista de la empresa (`volver: false`).
    */
   function urlReservar(servicio, ctx, { pasajeros = null } = {}) {
     if (!servicio || typeof servicio.reservar !== 'string') return null;
@@ -173,7 +176,7 @@
     } catch { return null; }
     if (pasajeros) url.searchParams.set('pasajeros', String(pasajeros));
     url.searchParams.set('idioma', ctx.idioma);
-    url.searchParams.set('desde', `${ctx.origen}${ctx.desde}`);
+    if (ctx.volver) url.searchParams.set('desde', `${ctx.origen}${ctx.desde}`);
     return url.toString();
   }
 
@@ -273,7 +276,8 @@
   function infoDe(ctx, entrada, x) {
     const partes = [t(ctx, 'tienda.card.vehiculo_info', { vehiculo: escapar(x.vehiculo) })];
     if (entrada.unidad === 'por_dia') partes.push(t(ctx, 'tienda.card.unidad.por_dia', { km: x.km }));
-    else if (entrada.unidad && entrada.unidad !== 'traslado') partes.push(t(ctx, `tienda.card.unidad.${entrada.unidad}`));
+    // La línea del tren remite al chat: sin chat no va (el nombre del servicio ya dice «pasaje aparte»).
+    else if (entrada.unidad && entrada.unidad !== 'traslado' && (entrada.unidad !== 'tren' || ctx.chat)) partes.push(t(ctx, `tienda.card.unidad.${entrada.unidad}`));
     return partes.join(' ');
   }
 
@@ -290,6 +294,9 @@
       tipo: voz ? 'presupuesto' : 'sin_precio', zona, info: '', voz, montos: 0,
       accion: accionDe(servicio, ctx, n, t(ctx, 'tienda.card.presupuesto'), 'btn btn-presupuesto'),
     });
+    if (!servicio.precio && entrada.consultar) {
+      return { ...presupuesto(`<p class="tienda-sin-precio">${t(ctx, 'tienda.card.sin_precio')}</p>`, null), accion: accionDe(servicio, ctx, n, t(ctx, 'tienda.estado.error_wa'), 'btn btn-presupuesto') };
+    }
     if (!servicio.precio) return presupuesto(`<p class="tienda-sin-precio">${t(ctx, 'tienda.card.sin_precio')}</p>`, null);
     const tramos = ctx.mostrarPrecios ? tramosDe(servicio, entrada) : [];
     if (!tramos.length) {
@@ -444,6 +451,7 @@
       desde: config.desde,
       wa: config.wa,
       chat: config.chat === true,
+      volver: config.volver !== false,
       textos: config.textos,
       leyenda: leyenda || LEYENDA_DEL_NETO,
       porPersona: config.porPersona === true,
@@ -480,11 +488,13 @@
   }
 
   async function leerCatalogo(win, config) {
-    const url = `${config.sitio}/api/publico/${encodeURIComponent(config.empresa)}/catalogo?idioma=${encodeURIComponent(config.idioma)}`;
+    // `catalogoPropio`: la misma dirección de la página, que lo trae en vivo de Apacheta (la puerta pide su cookie).
+    const propio = config.catalogoPropio === true;
+    const url = `${propio ? '' : config.sitio}/api/publico/${encodeURIComponent(config.empresa)}/catalogo?idioma=${encodeURIComponent(config.idioma)}`;
     const corte = typeof win.AbortController === 'function' ? new win.AbortController() : null;
     const reloj = corte ? win.setTimeout(() => corte.abort(), TIEMPO_MAXIMO_MS) : null;
     try {
-      const r = await win.fetch(url, { credentials: 'omit', mode: 'cors', signal: corte ? corte.signal : undefined });
+      const r = await win.fetch(url, { credentials: propio ? 'same-origin' : 'omit', mode: 'cors', signal: corte ? corte.signal : undefined });
       if (!r.ok) throw new Error(`catálogo ${r.status}`);
       const json = await r.json();
       if (!catalogoValido(json)) throw new Error('catálogo con otra forma');
@@ -531,7 +541,7 @@
     if (catalogo) {
       const host = win.LausofPrecios;
       mostrar = Boolean(host && typeof host.puedeMostrarPrecios === 'function'
-        && host.puedeMostrarPrecios({ host: win.location.host, catalogoDemo: catalogo.demo }));
+        && host.puedeMostrarPrecios({ host: win.location.host, catalogoDemo: catalogo.demo, preciosReales: config.preciosReales === true }));
       if (!mostrar) registrar(win, 'el catálogo y el sitio no son del mismo entorno (o falta js/precios-host.js)');
     }
     const ctx = contexto(config, catalogo, mostrar, win.location.origin);
@@ -561,7 +571,14 @@
         const hecho = bloque(catalogo, b.servicios, estado.n, ctx);
         // Un bloque que no se dibuja también termina de cargar: sin esto quedaba
         // aria-busy para siempre (la 4x4 mensual, ausente del catálogo).
-        if (!hecho) { seccion.hidden = true; zona.removeAttribute('aria-busy'); continue; }
+        if (!hecho) {
+          seccion.hidden = true;
+          zona.removeAttribute('aria-busy');
+          // El botón del encabezado lleva a este bloque: sin bloque, no va.
+          const alBloque = i === 0 && doc.querySelector('[data-tienda-ir]');
+          if (alBloque) alBloque.remove();
+          continue;
+        }
         zona.innerHTML = hecho.html;
         // R12 b: las opciones rápidas del chat siguen los servicios de este bloque, en su orden.
         if (i === 0 && hecho.ids.length) seccion.setAttribute('data-asistente-servicios', hecho.ids.join(','));

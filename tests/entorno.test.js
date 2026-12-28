@@ -188,6 +188,13 @@ const tablaG10 = (fn) => {
     [{ host: 'localhost:8080', catalogoDemo: false }, false],
     [{ host: 'www.lausof.com', catalogoDemo: undefined }, false],
     [{ host: 'www.lausof.com.evil.example', catalogoDemo: false }, false],
+    // La copia que declara precios reales: sólo un catálogo real. En www la marca no cambia nada.
+    [{ host: 'lausof-demo-uvhgjf.netlify.app', catalogoDemo: false, preciosReales: true }, true],
+    [{ host: 'lausof-demo-uvhgjf.netlify.app', catalogoDemo: true, preciosReales: true }, false],
+    [{ host: 'lausof-demo-uvhgjf.netlify.app', catalogoDemo: undefined, preciosReales: true }, false],
+    [{ host: 'lausof-demo-uvhgjf.netlify.app', catalogoDemo: false, preciosReales: 'true' }, false],
+    [{ host: 'www.lausof.com', catalogoDemo: true, preciosReales: false }, false],
+    [{ host: 'www.lausof.com', catalogoDemo: false, preciosReales: false }, true],
   ];
   return casos.filter(([entrada, esperado]) => fn(entrada) !== esperado).map(([entrada]) => JSON.stringify(entrada));
 };
