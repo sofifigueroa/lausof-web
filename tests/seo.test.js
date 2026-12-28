@@ -180,7 +180,7 @@ test('las og:image son JPEG dedicadas con dimensiones declaradas', () => {
   for (const [nombre, contenido] of [['index.html', index], ['flota-en-venta.html', flota]]) {
     const imagen = contenido.match(/<meta property="og:image" content="([^"]+)">/);
     assert.ok(imagen, `no hay og:image en ${nombre}`);
-    assert.match(imagen[1], /^https:\/\/www\.lausof\.com\/assets\/og-[a-z-]+\.jpg$/,
+    assert.match(imagen[1], /^https:\/\/www\.lausof\.com\/assets\/og-[a-z-]+(?:-v\d+)?\.jpg$/,
       `la og:image de ${nombre} no es un recorte JPEG dedicado: ${imagen[1]}`);
     assert.ok(contenido.includes('<meta property="og:image:width" content="1200">'),
       `falta og:image:width en ${nombre}`);
