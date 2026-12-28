@@ -55,6 +55,7 @@ import {
   esPublico, exportar, podar, problemasDeLaExportacion, problemasDeLaListaEnVivo, SONDAS,
 } from './publicacion.mjs';
 import { AVISOS, conZonas, problemasDeZonas } from './privacidad.mjs';
+import { FRESCO_MS, IDIOMAS, ORIGEN as ORIGEN_CATALOGO, RUTA as RUTA_CATALOGO, sinMontos } from '../demo/catalogo.mjs';
 
 export const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const RAMA = 'rediseno-agosto-2026';
@@ -132,11 +133,9 @@ export const zonaTienda = (html) => [...html.matchAll(/<!-- GENERADO:TIENDA[^>]*
 export const DESTINO_REAL = Object.freeze({ empresa: 'foursa', ...APACHETA.produccion });
 export const esReal = (perfil) => perfil.tienda.preciosReales === true;
 
-/** El único reenvío que la copia agrega (O14): su catálogo, traído en vivo por Netlify. */
-export const reenvioDelCatalogo = (perfil) => {
-  const ruta = `/api/publico/${perfil.tienda.empresa}/catalogo`;
-  return `${ruta}  ${perfil.tienda.sitio}${ruta}  200\n`;
-};
+// El deploy de la demo que estaba publicado antes de la copia de Foursa: a ese
+// se vuelve, aunque la copia se haya publicado varias veces desde entonces.
+export const DEPLOY_DE_LA_DEMO = '6b3256a6ca0a63f7bccc815d';
 
 const PREGUNTA_PRECIO = /(<summary>(?:¿Cuánto cuesta\?|How much does it cost\?|Quanto custa\?)<\/summary>\s*<p>)([\s\S]*?)(<\/p>)/;
 
@@ -276,13 +275,6 @@ export const MANIFIESTO = [
       });
     },
   },
-  {
-    id: 'O14', tipo: 'valor', condicional: (perfil) => !perfil.tienda.catalogoPropio,
-    que: '_redirects: el catálogo de la empresa en la misma dirección de la copia, traído en vivo de Apacheta',
-    aplicar(c) {
-      if (c.perfil.tienda.catalogoPropio) c.editar('_redirects', (r) => `${reenvioDelCatalogo(c.perfil)}${r}`);
-    },
-  },
 ];
 
 // Fuera de sitio/: O8 y O9.
@@ -297,6 +289,27 @@ export const NETLIFY_TOML = `# Sólo la demo (scripts/demo.mjs armar, O8). Produ
   excludedPath = ["/assets/*", "/robots.txt"]
 `;
 
+// Con el catálogo propio, su función corre después de la puerta: Netlify sigue
+// el orden de este archivo, y la puerta sin llave responde ella.
+export const netlifyToml = (perfil) => (perfil.tienda.catalogoPropio ? `${NETLIFY_TOML}
+[[edge_functions]]
+  function = "catalogo"
+  path = "${RUTA_CATALOGO}"
+` : NETLIFY_TOML);
+
+// La función que Netlify corre: demo/catalogo.mjs con el almacén de Netlify y la lista de respaldo.
+export const FUNCION_CATALOGO = `import { responder } from '../catalogo.mjs';
+import base from '../catalogo-base.mjs';
+
+export default async (request) => {
+  let almacen = null; // sin almacén responde igual, leyendo cada vez
+  try { almacen = await caches.open('catalogo-copia'); } catch {}
+  return responder(request, { base, almacen });
+};
+`;
+const baseEnModulo = (base) => `export default ${JSON.stringify(base)};\n`;
+const leerBase = (salida) => JSON.parse(leer(salida, 'netlify/catalogo-base.mjs').replace(/^export default /, '').replace(/;\n$/, ''));
+
 const huellaArchivo = (raiz, rel) => crypto.createHash('sha1').update(fs.readFileSync(path.join(raiz, rel))).digest('hex');
 
 // Aplica el manifiesto sobre <salida>/sitio (que ya tiene el árbol del sha) y
@@ -305,7 +318,7 @@ const huellaArchivo = (raiz, rel) => crypto.createHash('sha1').update(fs.readFil
 // mecanismo (demo/textos.mjs, demo/marca.css, demo/llave.mjs). Publicar exige
 // HEAD = sha, así que son las del mismo sha; el contenido (páginas, vitrina,
 // demo/sitio/**) sale siempre del árbol del sha.
-export async function aplicarManifiesto({ salida, perfil, sha, ahora = new Date(), manifiesto = MANIFIESTO, fuentes = RAIZ, enlaces = null }) {
+export async function aplicarManifiesto({ salida, perfil, sha, ahora = new Date(), manifiesto = MANIFIESTO, fuentes = RAIZ, enlaces = null, base = null }) {
   const sitio = path.join(salida, 'sitio');
   const clave = claveIndexNow(sitio);
   const textos = await import(pathToFileURL(path.join(fuentes, 'demo', 'textos.mjs')).href);
@@ -329,8 +342,16 @@ export async function aplicarManifiesto({ salida, perfil, sha, ahora = new Date(
     registro.push(r);
   }
   // O8 y O9: la configuración de Netlify y la puerta, al lado de sitio/.
-  escribir(salida, 'netlify.toml', NETLIFY_TOML);
+  escribir(salida, 'netlify.toml', netlifyToml(perfil));
   escribir(salida, 'netlify/edge-functions/llave.js', leer(fuentes, 'demo/llave.mjs'));
+  // O14: el catálogo de la copia, detrás de la puerta. `base` es lo que Apacheta
+  // sirve al armar, en los tres idiomas; se escribe sin un solo monto.
+  if (perfil.tienda.catalogoPropio) {
+    if (!base) throw new Error('O14: falta el catálogo de Apacheta en los tres idiomas para la lista de respaldo');
+    escribir(salida, 'netlify/edge-functions/catalogo.js', FUNCION_CATALOGO);
+    escribir(salida, 'netlify/catalogo.mjs', leer(fuentes, 'demo/catalogo.mjs'));
+    escribir(salida, 'netlify/catalogo-base.mjs', baseEnModulo(Object.fromEntries(IDIOMAS.map((i) => [i, sinMontos(base[i])]))));
+  }
   // O10: qué sha es y qué cambió, para QA y para comprobar.
   registro.push({ id: 'O10', cambiados: [], agregados: ['version-demo.json'], quitados: [] });
   const version = { sha, perfil: perfil.nombre, armado: ahora.toISOString(), manifiesto: registro, pendientes };
@@ -387,14 +408,14 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
   if (/^Disallow:\s*\/\s*$/mi.test(robots)) mal('G6 robots.txt: Disallow: / esconde el noindex');
   if (!/^Allow: \/$/m.test(robots)) mal('G6 robots.txt: sin Allow: /');
   for (const rel of servidos) if (leer(sitio, rel).includes(GA4_PRODUCCION)) mal(`G6 ${rel}: lleva el GA4 de producción`);
-  if (!existe(salida, 'netlify.toml') || leer(salida, 'netlify.toml') !== NETLIFY_TOML) mal('G6 netlify.toml: falta o no es el de O8');
+  if (!existe(salida, 'netlify.toml') || leer(salida, 'netlify.toml') !== netlifyToml(perfil)) mal('G6 netlify.toml: falta o no es el de O8');
   if (!existe(salida, 'netlify/edge-functions/llave.js')) mal('G6 netlify/edge-functions/llave.js: falta la puerta (O9)');
   else if (leer(salida, 'netlify/edge-functions/llave.js') !== leer(fuentes, 'demo/llave.mjs')) mal('G6 llave.js no es copia de demo/llave.mjs');
   if (existe(sitio, 'netlify') || existe(sitio, 'netlify.toml')) mal('G6 sitio/: netlify/ o netlify.toml dentro de lo publicado');
 
   // G7: la demo nunca apunta a la Apacheta de producción, y la copia con precios
-  // reales sólo apunta a Foursa en producción: esa empresa, esos dos hosts, y
-  // ningún reenvío más que el de su catálogo.
+  // reales sólo apunta a Foursa en producción: esa empresa y esos dos hosts,
+  // con una función que lee una sola dirección, y ningún reenvío.
   if (real) {
     for (const [campo, valor] of Object.entries(DESTINO_REAL)) {
       if (perfil.tienda[campo] !== valor) mal(`G7 perfil ${perfil.nombre}: tienda.${campo} es «${perfil.tienda[campo]}» y sólo puede ser «${valor}»`);
@@ -408,8 +429,22 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
       if (t.empresa !== DESTINO_REAL.empresa || t.sitio !== DESTINO_REAL.sitio) mal(`G7 ${rel}: la vitrina lee ${t.empresa} en ${t.sitio}`);
       if (t.preciosReales !== true) mal(`G7 ${rel}: la vitrina no declara precios reales (aceptaría un catálogo de prueba)`);
     }
-    const reenvios = leer(sitio, '_redirects').split('\n').filter((l) => /^[^#]*\s200!?\s*$/.test(l));
-    if (reenvios.length !== 1 || `${reenvios[0]}\n` !== reenvioDelCatalogo({ tienda: DESTINO_REAL })) mal(`G7 _redirects: el único reenvío es el del catálogo de ${DESTINO_REAL.empresa} (hay: ${reenvios.join(' | ') || 'ninguno'})`);
+    if (/^[^#\n]*\s200!?\s*$/m.test(leer(sitio, '_redirects'))) mal('G7 _redirects: la copia no lleva ningún reenvío');
+    if (ORIGEN_CATALOGO !== `${DESTINO_REAL.sitio}/api/publico/${DESTINO_REAL.empresa}/catalogo`) mal(`G7 demo/catalogo.mjs: lee ${ORIGEN_CATALOGO}`);
+    const funcion = (rel, texto) => { if (!existe(salida, rel) || leer(salida, rel) !== texto) mal(`G7 ${rel}: falta o no es el del repo`); };
+    funcion('netlify/edge-functions/catalogo.js', FUNCION_CATALOGO);
+    funcion('netlify/catalogo.mjs', leer(fuentes, 'demo/catalogo.mjs'));
+    const funciones = existe(salida, 'netlify/edge-functions') ? fs.readdirSync(path.join(salida, 'netlify/edge-functions')).sort().join() : '';
+    if (funciones !== 'catalogo.js,llave.js') mal(`G7 netlify/edge-functions: tiene «${funciones}» y sólo van la puerta y el catálogo`);
+    if (!existe(salida, 'netlify/catalogo-base.mjs')) mal('G7 netlify/catalogo-base.mjs: falta la lista de respaldo');
+    else {
+      const base = leerBase(salida);
+      for (const i of IDIOMAS) {
+        const problemas = problemasDelCatalogo(perfil, { status: 200, json: base[i] });
+        if (problemas.length) mal(`G7 catalogo-base.mjs ${i}: ${problemas.join('; ')}`);
+        else if (JSON.stringify(base[i]) !== JSON.stringify(sinMontos(base[i]))) mal(`G7 catalogo-base.mjs ${i}: la lista de respaldo lleva montos`);
+      }
+    }
   } else if (perfil.tienda.app !== APACHETA.demo.app || perfil.tienda.sitio !== APACHETA.demo.sitio) {
     mal(`G7 perfil demo: app/sitio tienen que ser ${APACHETA.demo.app} y ${APACHETA.demo.sitio}`);
   }
@@ -572,8 +607,22 @@ export async function armar({ sha, salida, permitirAnterior = false, perfil = pe
   if (completo !== sha) throw new Error(`--sha tiene que ser el sha de 40 caracteres (${sha} → ${completo})`);
   const rama = shaEnRama(sha, { permitirAnterior });
   if (!rama.ok) throw new Error(rama.motivo);
+  // Con precios reales, lo que se publica depende de lo que Apacheta sirve ahora: si no es ese catálogo, no se arma.
+  const base = perfil.tienda.catalogoPropio ? await catalogosEnVivo(perfil) : null;
   await extraer(sha, path.join(salida, 'sitio'));
-  return aplicarManifiesto({ salida, perfil, sha, enlaces: await enlacesDelCatalogo(perfil) });
+  return aplicarManifiesto({ salida, perfil, sha, base, enlaces: base ? base.es.enlaces || {} : await enlacesDelCatalogo(perfil) });
+}
+
+/** El catálogo de Apacheta en los tres idiomas, ya revisado (C4). Corta si alguno no es el del perfil. */
+export async function catalogosEnVivo(perfil, pedir = fetch) {
+  const base = {};
+  for (const idioma of IDIOMAS) {
+    const r = await leerJson(await pedir(urlDelCatalogo(perfil.tienda.sitio, perfil, idioma), { redirect: 'manual', signal: AbortSignal.timeout(10000) }));
+    const problemas = problemasDelCatalogo(perfil, r);
+    if (problemas.length) throw new Error(`C4 catálogo de ${perfil.tienda.empresa} (${idioma}): ${problemas.join('; ')}`);
+    base[idioma] = r.json;
+  }
+  return base;
 }
 
 /**
@@ -674,18 +723,12 @@ async function publicar({ sha, salida, permitirAnterior, perfil = COPIA_VIGENTE 
   const version = await armar({ sha, salida: destino, permitirAnterior, perfil: p });
   const origen = await origenPara(sha, destino);
   const problemas = verificarSalida({ salida: destino, origen, perfil: p });
-  // Con precios reales, lo publicado depende de lo que Apacheta sirve ahora: se mira antes de subir.
-  if (esReal(p)) {
-    const vivo = await leerJson(await fetch(urlDelCatalogo(p.tienda.sitio, p, 'es'), { redirect: 'manual' }));
-    problemas.push(...problemasDelCatalogo(p, vivo).map((x) => `C4 catálogo de ${p.tienda.empresa}: ${x}`));
-  }
   const motivos = motivosParaNoPublicar({ sitio: destinoSitio, limpio, head, sha, enRama: rama.ok, problemas });
   for (const x of problemas) console.error(`ROJO ${x}`);
   if (motivos.length) throw new Error(`no se publica:\n  - ${motivos.join('\n  - ')}`);
   for (const x of version.pendientes) console.log(`PENDIENTE ${x}`);
   console.log(`armado en ${destino} con el perfil ${p.nombre}; deploy al sitio ${destinoSitio.nombre} (${destinoSitio.id})`);
-  const anterior = sitio.json.published_deploy?.id;
-  console.log(`deploy anterior: ${anterior}. Para volver: npx netlify-cli api restoreSiteDeploy --data '{"site_id":"${destinoSitio.id}","deploy_id":"${anterior}"}'`);
+  console.log(`deploy anterior: ${sitio.json.published_deploy?.id}. Para volver a la demo: npx netlify-cli api restoreSiteDeploy --data '{"site_id":"${destinoSitio.id}","deploy_id":"${DEPLOY_DE_LA_DEMO}"}'`);
   const r = spawnSync('npx', ['--yes', 'netlify-cli', 'deploy', '--prod', '--no-build', '--dir', 'sitio',
     '--site', destinoSitio.id, '--message', `${p.nombre} ${sha}`], { cwd: destino, stdio: 'inherit' });
   if (r.status !== 0) throw new Error(`el deploy de Netlify salió con ${r.status}`);
@@ -831,30 +874,29 @@ export async function comprobar({ sha, perfil = COPIA_VIGENTE }) {
 /**
  * C4 de la copia con precios reales: lo que la copia sirve en su dirección es
  * el catálogo de Apacheta en este momento, precio por precio, en los tres
- * idiomas. Los dos pedidos pueden caer a un lado y otro de un cambio (Apacheta
- * deja guardar la respuesta 60 s): ante una diferencia se repite una vez.
+ * idiomas. La copia guarda cada respuesta 5 minutos (demo/catalogo.mjs): ante
+ * una diferencia se espera a que venza y se mira una vez más.
  */
-export async function comprobarPrecios(p, { pedir = fetch, llave = leerLlave(p), esperar = 65000 } = {}) {
+export async function comprobarPrecios(p, { pedir = fetch, llave = leerLlave(p), esperar = FRESCO_MS + 60000 } = {}) {
   if (!llave) return [`ROJO  C4 precios: no hay llave en el Llavero (${p.llave.servicio})`];
   const entrada = await pedir(`${p.host}/?llave=${encodeURIComponent(llave)}`, { redirect: 'manual' });
   const cookie = (entrada.headers.get('set-cookie') || '').split(';')[0];
-  const lineas = [];
-  for (const idioma of ['es', 'en', 'pt']) {
-    const mirar = async () => {
-      const [copia, vivo] = await Promise.all([
-        pedir(urlDelCatalogo(p.host, p, idioma), { headers: { cookie }, redirect: 'manual' }).then(leerJson),
-        pedir(urlDelCatalogo(p.tienda.sitio, p, idioma), { redirect: 'manual' }).then(leerJson),
-      ]);
-      const mal = [...problemasDelCatalogo(p, vivo).map((x) => `Apacheta ${x}`), ...problemasDelCatalogo(p, copia).map((x) => `la copia ${x}`)];
-      if (!mal.length) mal.push(...preciosDistintos(copia.json, vivo.json).map((k) => `${k} no dice lo mismo que Apacheta`));
-      return { mal, n: vivo.json?.servicios?.length, version: vivo.json?.tarifario?.version };
-    };
-    let r = await mirar();
-    if (r.mal.length && esperar) { await new Promise((ok) => { setTimeout(ok, esperar); }); r = await mirar(); }
-    lineas.push(r.mal.length ? `ROJO  C4 precios ${idioma}: ${r.mal.slice(0, 5).join('; ')}`
-      : `VERDE C4 precios ${idioma}: los ${r.n} servicios de la copia = Apacheta en vivo (${p.tienda.empresa}, tarifario ${r.version})`);
+  const mirar = async (idioma) => {
+    const [copia, vivo] = await Promise.all([
+      pedir(urlDelCatalogo(p.host, p, idioma), { headers: { cookie }, redirect: 'manual' }).then(leerJson),
+      pedir(urlDelCatalogo(p.tienda.sitio, p, idioma), { redirect: 'manual' }).then(leerJson),
+    ]);
+    const mal = [...problemasDelCatalogo(p, vivo).map((x) => `Apacheta ${x}`), ...problemasDelCatalogo(p, copia).map((x) => `la copia ${x}`)];
+    if (!mal.length) mal.push(...preciosDistintos(copia.json, vivo.json).map((k) => `${k} no dice lo mismo que Apacheta`));
+    return { idioma, mal, n: vivo.json?.servicios?.length, version: vivo.json?.tarifario?.version };
+  };
+  let vistos = await Promise.all(IDIOMAS.map(mirar));
+  if (esperar && vistos.some((r) => r.mal.length)) {
+    await new Promise((ok) => { setTimeout(ok, esperar); });
+    vistos = await Promise.all(vistos.map((r) => (r.mal.length ? mirar(r.idioma) : r)));
   }
-  return lineas;
+  return vistos.map((r) => (r.mal.length ? `ROJO  C4 precios ${r.idioma}: ${r.mal.slice(0, 5).join('; ')}`
+    : `VERDE C4 precios ${r.idioma}: los ${r.n} servicios de la copia = Apacheta en vivo (${p.tienda.empresa}, tarifario ${r.version})`));
 }
 
 // ---------------------------------------------------------------------------

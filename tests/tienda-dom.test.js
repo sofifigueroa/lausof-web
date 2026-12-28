@@ -459,7 +459,7 @@ test('chat con contexto: con compra, el botón no lleva nada del chat y «o arma
 test('chat con contexto: el hub lleva cada destino y sus personas; sin contador visible, sin personas; sin chat, ningún atributo', async () => {
   const hub = await abrir('turismo.html');
   const botones = () => hub.$$('[data-tienda-hub]:not([hidden]) [data-tienda-accion]');
-  assert.deepStrictEqual(botones().map((a) => a.getAttribute('data-asistente-servicio')), ['cafayate', 'cachi', 'quebrada', 'salinas_purma', 'iruya_1d', 'sac_viaducto']);
+  assert.deepStrictEqual(botones().map((a) => a.getAttribute('data-asistente-servicio')), ['cafayate', 'cachi', 'quebrada', 'salinas_purma', 'iruya_2d', 'sac_viaducto']);
   hub.clic(hub.mas());
   assert.ok(botones().every((a) => a.getAttribute('data-asistente-pasajeros') === '3' && a.getAttribute('data-asistente-idioma') === 'es'));
   // Un catálogo de producción en la demo: sin montos ni contador, así que sin personas elegidas.
@@ -532,4 +532,38 @@ test('el tren: la línea que remite al chat sólo va donde hay chat', async () =
   const info = (p) => p.$('[data-tienda-info]').textContent;
   assert.match(info(await abrir('traslado-tren-a-las-nubes.html')), /se puede coordinar en el chat/);
   assert.doesNotMatch(info(await abrirFoursa('traslado-tren-a-las-nubes.html')), /chat/);
+});
+
+test('foursa: con la lista de respaldo (sin montos) cada tarjeta queda con «Reservar», también en turismo; San Pedro sigue a consultar', async () => {
+  const { sinMontos } = await import('../demo/catalogo.mjs');
+  const respaldo = (cat) => { Object.assign(cat, sinMontos({ ...cat, empresa: { slug: 'foursa', nombre: 'Foursa' } })); };
+  for (const [archivo, n] of [['turismo.html', 6], ['traslado-salta-cafayate.html', 3]]) {
+    const p = await abrirFoursa(archivo, respaldo);
+    const botones = p.$$('[data-tienda-accion]');
+    assert.deepStrictEqual(botones.map((a) => a.textContent), Array(n).fill('Reservar'), archivo);
+    assert.ok(botones.every((a) => a.href.startsWith('https://getapacheta.com/foursa/reservar?servicio=')), archivo);
+    assert.strictEqual(p.$$('.tienda-total, .tienda-error').filter((e) => !e.closest('noscript')).length, 0, archivo);
+  }
+  const sp = await abrirFoursa('traslado-salta-san-pedro-de-atacama.html', respaldo);
+  assert.deepStrictEqual(sp.$$('[data-tienda-accion]').map((a) => a.textContent), Array(2).fill('Consultar por WhatsApp'));
+});
+
+test('Iruya: la tarjeta que dice «En dos días» ofrece y reserva «Iruya en 2 días», en los tres idiomas', async () => {
+  const dice = { 'turismo.html': 'En dos días', 'en/tours-and-transfers.html': null, 'pt/passeios-e-traslados.html': null };
+  for (const [archivo, texto] of Object.entries(dice)) {
+    // El catálogo vivo trae las dos salidas con otras claves: se cruza por el nombre.
+    const p = await abrirFoursa(archivo, (cat, perfil) => {
+      const dos = cat.servicios.find((s) => s.clave === 'iruya_2d');
+      dos.clave = 'iruya_en_2_dias_noche_en_iruya';
+      const uno = structuredClone(dos);
+      uno.clave = 'iruya_en_el_dia';
+      uno.nombre = 'Iruya en el día';
+      for (const s of [dos, uno]) s.reservar = `${perfil.tienda.sitio}/foursa/reservar?servicio=${s.clave}&idioma=es`;
+      cat.servicios.unshift(uno);
+    });
+    const zona = p.$('[data-tienda-hub="iruya_2d"]');
+    assert.strictEqual(new URL(zona.querySelector('[data-tienda-accion]').href).searchParams.get('servicio'), 'iruya_en_2_dias_noche_en_iruya', archivo);
+    assert.ok(zona.querySelector('.tienda-total'), archivo);
+    if (texto) assert.ok(zona.closest('article').textContent.includes(texto), archivo);
+  }
 });

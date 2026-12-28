@@ -1,0 +1,169 @@
+// El catálogo de la copia con las reservas de Foursa (demo/catalogo.mjs): una
+// lectura sirve a todos 5 minutos y ninguna falla de Apacheta deja las tarjetas
+// vacías. Con reloj, almacén y respuestas propios: sin red y sin esperas.
+// Los montos son sintéticos.
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+
+const modulo = import('../demo/catalogo.mjs');
+const MIN = 60 * 1000;
+const HORA = 60 * MIN;
+
+const bueno = (total = '101', huella = 'a') => ({
+  ok: true, demo: false, empresa: { slug: 'foursa', nombre: 'Foursa', logo: 'x' }, tarifario: { version: 'prueba', huella }, textos: { neto: 'n' }, enlaces: { cancelar: null },
+  servicios: [
+    { id: '1', clave: 'a', nombre: 'A', descripcion: null, precio: { desde: total, tramos: [{ pasajeros_min: 1, total }] }, reservar: 'https://getapacheta.com/foursa/reservar?servicio=a' },
+    { id: '2', clave: 'b', nombre: 'B', descripcion: null, precio: null, reservar: null },
+  ],
+});
+const responde = (cuerpo, status = 200) => async () => Response.json(cuerpo, { status });
+
+/** Una copia con su reloj y su almacén; `apacheta` es lo que contesta el servidor de Apacheta. */
+async function copia({ almacenRoto = false } = {}) {
+  const { responder, sinMontos } = await modulo;
+  const entradas = new Map();
+  const c = {
+    t: Date.parse('2026-12-28T12:00:00Z'),
+    pedidos: [],
+    apacheta: responde(bueno()),
+    entradas,
+    // Como la Cache API: una entrada vencida (max-age) no se devuelve.
+    almacen: {
+      async match(clave) {
+        if (almacenRoto) throw new Error('sin almacén');
+        const e = entradas.get(clave);
+        return e && c.t < e.vence ? new Response(e.texto) : undefined;
+      },
+      async put(clave, r) {
+        if (almacenRoto) throw new Error('sin almacén');
+        const [, s] = r.headers.get('cache-control').match(/^max-age=(\d+)$/);
+        entradas.set(clave, { texto: await r.text(), vence: c.t + Number(s) * 1000 });
+      },
+    },
+    base: Object.fromEntries(['es', 'en', 'pt'].map((i) => [i, sinMontos(bueno())])),
+    async pedir(url, opciones) { c.pedidos.push({ url, opciones }); return c.apacheta(url, opciones); },
+    async abrir(ruta = '/api/publico/foursa/catalogo?idioma=es', init) {
+      const r = await responder(new Request(`https://copia.example${ruta}`, init), { base: c.base, almacen: c.almacen, pedir: c.pedir, ahora: () => c.t });
+      const texto = await r.text();
+      return { status: r.status, estado: r.headers.get('x-catalogo'), cabeceras: r.headers, json: texto ? JSON.parse(texto) : null };
+    },
+  };
+  return c;
+}
+const total = (r) => r.json.servicios[0].precio.tramos[0]?.total;
+
+test('una lectura sirve a todos durante 5 minutos; después se vuelve a leer', async () => {
+  const c = await copia();
+  assert.strictEqual((await c.abrir()).estado, 'vivo');
+  c.apacheta = responde(bueno('102', 'b'));
+  for (let i = 0; i < 100; i += 1) {
+    c.t += 2900; // 100 aperturas en 4 min 50 s
+    const r = await c.abrir();
+    assert.deepStrictEqual([r.estado, total(r)], ['guardado', '101']);
+  }
+  assert.strictEqual(c.pedidos.length, 1, 'cien aperturas, una lectura');
+  c.t += 15000;
+  const r = await c.abrir();
+  assert.deepStrictEqual([r.estado, total(r), c.pedidos.length], ['vivo', '102', 2]);
+});
+
+test('dos horas de oficina, 20 aperturas por minuto en los tres idiomas: nunca más de 60 lecturas en 10 minutos, tampoco con Apacheta caída', async () => {
+  for (const apacheta of [responde(bueno()), responde({}, 429)]) {
+    const c = await copia();
+    c.apacheta = apacheta;
+    const horas = [];
+    c.pedir = async (url) => { horas.push(c.t); return c.apacheta(url); };
+    for (let i = 0; i < 2400; i += 1) { c.t += 3000; await c.abrir(`/api/publico/foursa/catalogo?idioma=${['es', 'en', 'pt'][i % 3]}`); }
+    const peor = Math.max(...horas.map((h) => horas.filter((x) => x >= h && x < h + 10 * MIN).length));
+    assert.ok(peor <= 18, `${peor} lecturas en 10 minutos`);
+  }
+});
+
+test('ninguna falla pisa lo último bueno: 429, 500, demora, texto que no es JSON, catálogo de prueba, otra empresa, vacío o sin versión', async () => {
+  const fallas = {
+    429: responde(bueno('999'), 429), // con un catálogo entero en el cuerpo: manda el estado
+    500: responde(bueno('999'), 500),
+    redireccion: async () => new Response(null, { status: 307, headers: { location: '/ingresar' } }),
+    demora: async () => { throw new DOMException('tarde', 'TimeoutError'); },
+    'no es JSON': async () => new Response('<html>'),
+    prueba: responde({ ...bueno('999'), demo: true }),
+    'otra empresa': responde({ ...bueno('999'), empresa: { slug: 'lausof' } }),
+    vacio: responde({ ...bueno(), servicios: [] }),
+    'sin version': responde({ ...bueno('999'), tarifario: null }),
+  };
+  for (const [nombre, falla] of Object.entries(fallas)) {
+    const c = await copia();
+    await c.abrir();
+    c.apacheta = falla;
+    c.t += 6 * MIN;
+    let r = await c.abrir();
+    assert.deepStrictEqual([r.status, r.estado, total(r)], [200, 'anterior', '101'], nombre);
+    // En los 2 minutos que siguen no se vuelve a pedir.
+    c.t += MIN;
+    r = await c.abrir();
+    assert.deepStrictEqual([r.estado, total(r), c.pedidos.length], ['anterior', '101', 2], nombre);
+    // Cuando Apacheta vuelve, su respuesta es la que vale.
+    c.apacheta = responde(bueno('103', 'c'));
+    c.t += 2 * MIN;
+    r = await c.abrir();
+    assert.deepStrictEqual([r.estado, total(r)], ['vivo', '103'], nombre);
+  }
+});
+
+test('lo último bueno deja de mostrar montos a las 24 horas, o si ya se vio otra versión de los precios', async () => {
+  const c = await copia();
+  await c.abrir();
+  c.apacheta = responde({}, 500);
+  c.t += 24 * HORA - MIN;
+  assert.strictEqual((await c.abrir()).estado, 'anterior');
+  c.t += 2 * MIN;
+  let r = await c.abrir();
+  assert.deepStrictEqual([r.estado, total(r), r.json.servicios[0].reservar], ['respaldo', undefined, 'https://getapacheta.com/foursa/reservar?servicio=a']);
+  // El inglés leyó la lista nueva; el castellano falla y lo suyo es de la anterior.
+  const d = await copia();
+  await d.abrir();
+  d.t += 6 * MIN;
+  d.apacheta = async (url) => (url.endsWith('=en') ? Response.json(bueno('202', 'b')) : Response.json({}, { status: 500 }));
+  await d.abrir('/api/publico/foursa/catalogo?idioma=en');
+  r = await d.abrir();
+  assert.deepStrictEqual([r.estado, total(r), r.json.servicios[0].reservar], ['sin-montos', undefined, 'https://getapacheta.com/foursa/reservar?servicio=a']);
+});
+
+test('sin nada guardado y con Apacheta caída: la lista del armado, con «Reservar» y sin montos; nunca vacía ni un error', async () => {
+  const c = await copia();
+  c.apacheta = responde({}, 429);
+  const r = await c.abrir();
+  assert.deepStrictEqual([r.status, r.estado], [200, 'respaldo']);
+  assert.deepStrictEqual(r.json.servicios.map((s) => [s.nombre, s.precio, s.reservar]), [['A', { tramos: [] }, 'https://getapacheta.com/foursa/reservar?servicio=a'], ['B', null, null]]);
+  assert.doesNotMatch(JSON.stringify(r.json), /101/);
+});
+
+test('sin almacén: cada apertura lee en vivo, y si falla va el respaldo', async () => {
+  const c = await copia({ almacenRoto: true });
+  assert.strictEqual((await c.abrir()).estado, 'vivo');
+  c.apacheta = responde({}, 500);
+  assert.strictEqual((await c.abrir()).estado, 'respaldo');
+});
+
+test('una sola dirección, sólo GET, sólo es, en o pt, y nada del visitante viaja a Apacheta', async () => {
+  const c = await copia();
+  const ruta = '/api/publico/foursa/catalogo';
+  assert.strictEqual((await c.abrir(`${ruta}?idioma=es`, { method: 'POST' })).status, 405);
+  for (const mala of [ruta, `${ruta}?idioma=fr`, `${ruta}?idioma=es&idioma=en`, `${ruta}?idioma=es&url=https://x.example`, '/api/publico/lausof/catalogo?idioma=es', `${ruta}/../reservar?idioma=es`]) {
+    assert.strictEqual((await c.abrir(mala)).status, 400, mala);
+  }
+  assert.strictEqual(c.pedidos.length, 0);
+  const r = await c.abrir(`${ruta}?idioma=pt`, { headers: { cookie: 'lausof_demo=secreta', authorization: 'x', 'x-forwarded-for': '1.2.3.4' } });
+  assert.strictEqual(r.estado, 'vivo');
+  assert.strictEqual(c.pedidos[0].url, 'https://getapacheta.com/api/publico/foursa/catalogo?idioma=pt');
+  assert.deepStrictEqual(c.pedidos[0].opciones.headers, { accept: 'application/json' });
+  assert.match(r.cabeceras.get('x-robots-tag'), /noindex/);
+});
+
+test('sin la llave, la puerta contesta 401 antes de llegar al catálogo', async () => {
+  const { decidir } = await import('../demo/llave.mjs');
+  const r = await decidir(new Request('https://copia.example/api/publico/foursa/catalogo?idioma=es'), { llave: 'f'.repeat(64) });
+  assert.strictEqual(r.status, 401);
+});

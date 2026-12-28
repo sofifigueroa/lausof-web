@@ -1335,7 +1335,7 @@
   },
   {
    "id": "00000000-0000-4000-8000-000000000015",
-   "nombre": "Iruya en el día",
+   "nombre": "Iruya en 2 días (noche en Iruya)",
    "descripcion": null,
    "precio": {
     "desde": "1601000.00",
@@ -1419,7 +1419,7 @@
     "pasajeros_defecto": 2
    },
    "reservar": null,
-   "clave": "iruya_1d"
+   "clave": "iruya_2d"
   },
   {
    "id": "00000000-0000-4000-8000-000000000016",

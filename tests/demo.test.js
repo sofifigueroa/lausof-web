@@ -48,12 +48,18 @@ const copiarArbol = (cambiar) => {
 
 // armar sin git: copia el origen a <salida>/sitio y aplica el manifiesto.
 // `enlaces`: los del catálogo, que armar lee de la red (acá, sin red: null salvo que el test los dé).
-const armarDesde = async (origen, { perfil, manifiesto, despues, enlaces = null } = {}) => {
+// `base`: lo que Apacheta sirve al armar la copia de Foursa (acá, el catálogo sintético de los tests).
+const catalogoFoursa = () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'tienda-catalogo-demo.json'), 'utf8'));
+  return { ...cat, demo: false, empresa: { slug: 'foursa', nombre: 'Foursa' }, tarifario: { version: 'prueba', huella: 'a' } };
+};
+const baseFoursa = () => ({ es: catalogoFoursa(), en: catalogoFoursa(), pt: catalogoFoursa() });
+const armarDesde = async (origen, { perfil, manifiesto, despues, enlaces = null, base: respaldo = baseFoursa() } = {}) => {
   const d = await demo;
   const salida = path.join(temporal, `salida-${contador += 1}`);
   fs.cpSync(origen, path.join(salida, 'sitio'), { recursive: true });
   const p = perfil || (await entorno).PERFILES.demo;
-  await d.aplicarManifiesto({ salida, perfil: p, sha: SHA, ahora: new Date('2026-11-06T12:00:00Z'), manifiesto, enlaces });
+  await d.aplicarManifiesto({ salida, perfil: p, sha: SHA, ahora: new Date('2026-11-06T12:00:00Z'), manifiesto, enlaces, base: respaldo });
   if (despues) despues(path.join(salida, 'sitio'));
   return { salida, problemas: d.verificarSalida({ salida, origen, perfil: p, manifiesto }) };
 };
@@ -74,8 +80,9 @@ test('G6–G9: el armado real pasa todas las guardias de la salida', async () =>
   assert.deepStrictEqual(problemas, []);
   const version = JSON.parse(fs.readFileSync(path.join(salida, 'sitio', 'version-demo.json'), 'utf8'));
   assert.strictEqual(version.sha, SHA);
-  assert.deepStrictEqual(version.manifiesto.map((r) => r.id), ['O4', 'O12', 'O6', 'O1', 'O2', 'O3', 'O11', 'O13', 'O5', 'O7', 'O14', 'O10']);
-  assert.deepStrictEqual(version.manifiesto.find((r) => r.id === 'O14').cambiados, [], 'la demo no reenvía ningún catálogo');
+  assert.deepStrictEqual(version.manifiesto.map((r) => r.id), ['O4', 'O12', 'O6', 'O1', 'O2', 'O3', 'O11', 'O13', 'O5', 'O7', 'O10']);
+  assert.deepStrictEqual(fs.readdirSync(path.join(salida, 'netlify')), ['edge-functions'], 'la demo lleva sólo su puerta');
+  assert.deepStrictEqual(fs.readdirSync(path.join(salida, 'netlify', 'edge-functions')), ['llave.js']);
 });
 
 test('O4: el «Botón de arrepentimiento» del pie va a enlaces.cancelar del catálogo, que lee armar; sin él, sin enlace y un pendiente', async () => {
@@ -274,7 +281,21 @@ test('foursa: el armado pasa las guardias, sin nada que diga «prueba», y la vi
     assert.doesNotMatch(html(rel), /demo-franja|\[Demo\]|data-tienda-chip>|googletagmanager\.com\/gtag|boton\.js|pie-arrepentimiento/, rel);
     assert.match(html(rel), /<meta name="robots" content="noindex, nofollow">/, rel);
   }
-  assert.strictEqual(html('_redirects').split('\n')[0], '/api/publico/foursa/catalogo  https://getapacheta.com/api/publico/foursa/catalogo  200');
+  // El catálogo: una función detrás de la puerta (Netlify corre las dos en el orden del archivo) y su respaldo sin montos.
+  const alLado = (rel) => fs.readFileSync(path.join(salida, rel), 'utf8');
+  assert.deepStrictEqual([...alLado('netlify.toml').matchAll(/function = "(\w+)"\n {2}path = "([^"]+)"/g)].map((m) => m.slice(1)), [['llave', '/*'], ['catalogo', '/api/publico/foursa/catalogo']]);
+  const respaldo = (await import(pathToFileURL(path.join(salida, 'netlify', 'catalogo-base.mjs')).href)).default;
+  assert.deepStrictEqual(Object.keys(respaldo), ['es', 'en', 'pt']);
+  assert.deepStrictEqual([...new Set(respaldo.es.servicios.map((s) => JSON.stringify(s.precio)))].sort(), ['null', '{"tramos":[]}']);
+  assert.doesNotMatch(alLado('netlify/catalogo-base.mjs'), /ARS|\d{4,}\.\d\d/);
+  // La función tal como se sube, con Apacheta caída y sin almacén (Node no tiene `caches`): responde la lista de respaldo.
+  const { default: funcion } = await import(pathToFileURL(path.join(salida, 'netlify', 'edge-functions', 'catalogo.js')).href);
+  const deVerdad = globalThis.fetch;
+  globalThis.fetch = async () => new Response(null, { status: 429 });
+  try {
+    const r = await funcion(new Request('https://copia.example/api/publico/foursa/catalogo?idioma=en'));
+    assert.deepStrictEqual([r.status, r.headers.get('x-catalogo'), await r.json()], [200, 'respaldo', respaldo.en]);
+  } finally { globalThis.fetch = deVerdad; }
   // Sin chat, la respuesta del precio que remite al chat no va: queda la de hoy.
   const respuesta = (h) => h.match(/<summary>¿Cuánto cuesta\?<\/summary>\s*<p>([\s\S]*?)<\/p>/)[1];
   assert.strictEqual(respuesta(html('traslado-salta-cafayate.html')), respuesta(fs.readFileSync(path.join(raiz, 'traslado-salta-cafayate.html'), 'utf8')));
@@ -292,7 +313,7 @@ test('foursa: G6 y G7 rehúsan otra empresa, otro host, la marca de prueba, sin 
   const otra = await con({ perfil: await perfilFoursa((p) => { p.tienda.empresa = 'lausof'; }) });
   tiene(otra, 'G7 perfil foursa: tienda.empresa es «lausof»');
   tiene(otra, 'G7 traslado-salta-cafayate.html: la vitrina lee lausof');
-  tiene(otra, 'G7 _redirects: el único reenvío es el del catálogo de foursa');
+  tiene(otra, 'G7 catalogo-base.mjs es: es de la empresa «foursa» y el perfil pide «lausof»');
   for (const campo of ['app', 'sitio']) {
     tiene(await con({ perfil: await perfilFoursa((p) => { p.tienda[campo] = e.APACHETA.demo[campo]; }) }), `G7 perfil foursa: tienda.${campo} es`);
   }
@@ -307,8 +328,15 @@ test('foursa: G6 y G7 rehúsan otra empresa, otro host, la marca de prueba, sin 
   tiene(await con({ despues: (s) => editar(s, '_headers', (h) => h.replace('  X-Robots-Tag: noindex, nofollow\n', '')) }), 'G6 _headers: sin X-Robots-Tag');
   // Sin la puerta de la llave.
   tiene(await con({ despues: (s) => fs.rmSync(path.join(s, '..', 'netlify', 'edge-functions', 'llave.js')) }), 'G6 netlify/edge-functions/llave.js: falta la puerta');
-  // Un reenvío de más.
-  tiene(await con({ despues: (s) => editar(s, '_redirects', (r) => `/api/* https://getapacheta.com/api/:splat 200\n${r}`) }), 'G7 _redirects: el único reenvío');
+  // Un reenvío, otra función, la del catálogo cambiada o ausente, y un respaldo con montos o de prueba.
+  tiene(await con({ despues: (s) => editar(s, '_redirects', (r) => `/api/* https://getapacheta.com/api/:splat 200\n${r}`) }), 'G7 _redirects: la copia no lleva ningún reenvío');
+  const alLado = (s, rel) => path.join(s, '..', 'netlify', rel);
+  tiene(await con({ despues: (s) => fs.writeFileSync(alLado(s, 'edge-functions/otra.js'), 'x') }), 'G7 netlify/edge-functions: tiene «catalogo.js,llave.js,otra.js»');
+  tiene(await con({ despues: (s) => fs.appendFileSync(alLado(s, 'catalogo.mjs'), '// x') }), 'G7 netlify/catalogo.mjs: falta o no es el del repo');
+  tiene(await con({ despues: (s) => fs.rmSync(alLado(s, 'edge-functions/catalogo.js')) }), 'G7 netlify/edge-functions/catalogo.js: falta');
+  tiene(await con({ despues: (s) => fs.rmSync(alLado(s, 'catalogo-base.mjs')) }), 'G7 netlify/catalogo-base.mjs: falta la lista');
+  tiene(await con({ despues: (s) => fs.writeFileSync(alLado(s, 'catalogo-base.mjs'), `export default ${JSON.stringify(baseFoursa())};\n`) }), 'G7 catalogo-base.mjs es: la lista de respaldo lleva montos');
+  await assert.rejects(con({ base: null }), /O14: falta el catálogo/);
 });
 
 test('C4: el catálogo tiene que ser el que el perfil declara', async () => {
@@ -344,6 +372,18 @@ test('comprobarPrecios: verde si la copia sirve lo mismo que Apacheta; rojo con 
   const menos = cat('101'); menos.servicios.pop();
   assert.match((await correr(menos, cat('101')))[0], /^ROJO .*b no dice lo mismo que Apacheta/);
   assert.match((await correr(cat('101'), cat('101'), null))[0], /^ROJO /);
+});
+
+test('catalogosEnVivo: los tres idiomas, y corta el armado con un catálogo de prueba, de otra empresa o sin respuesta', async () => {
+  const { catalogosEnVivo } = await demo;
+  const p = await perfilFoursa();
+  const pedidos = [];
+  const sirve = (cambio, status = 200) => async (url) => { pedidos.push(url); return Response.json({ ...catalogoFoursa(), ...cambio }, { status }); };
+  assert.deepStrictEqual(Object.keys(await catalogosEnVivo(p, sirve({}))), ['es', 'en', 'pt']);
+  assert.deepStrictEqual(pedidos, ['es', 'en', 'pt'].map((i) => `https://getapacheta.com/api/publico/foursa/catalogo?idioma=${i}`));
+  await assert.rejects(catalogosEnVivo(p, sirve({ demo: true })), /"demo" es true/);
+  await assert.rejects(catalogosEnVivo(p, sirve({ empresa: { slug: 'lausof' } })), /es de la empresa «lausof»/);
+  await assert.rejects(catalogosEnVivo(p, sirve({}, 429)), /responde 429/);
 });
 
 // ---------------------------------------------------------------------------

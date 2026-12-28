@@ -820,7 +820,7 @@ test('el mapa cruza el catálogo por clave, por id o por el nombre de la semilla
   assert.strictEqual(t.buscar(cat, { clave: 'cafayate', nombre: 'Cafayate (Quebrada de las Conchas)' }).id, 'u1');
   assert.strictEqual(t.buscar(cat, { clave: 'cachi', nombre: 'Cachi (Cuesta del Obispo y Los Cardones)' }).id, 'u2');
   assert.strictEqual(t.buscar(cat, { clave: 'tr_cachi', nombre: null }).id, 'tr_cachi');
-  assert.strictEqual(t.buscar(cat, { clave: 'iruya_1d', nombre: 'Iruya en el día' }), null);
+  assert.strictEqual(t.buscar(cat, { clave: 'iruya_2d', nombre: 'Iruya en 2 días (noche en Iruya)' }), null);
 });
 
 test('el hub: «Destinos» en la demo, en los tres idiomas; producción conserva su título', async () => {

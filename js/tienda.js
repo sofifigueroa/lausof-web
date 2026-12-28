@@ -488,7 +488,7 @@
   }
 
   async function leerCatalogo(win, config) {
-    // `catalogoPropio`: la misma dirección de la página, que lo trae en vivo de Apacheta (la puerta pide su cookie).
+    // `catalogoPropio`: lo contesta el servidor de esta misma página (la puerta pide su cookie).
     const propio = config.catalogoPropio === true;
     const url = `${propio ? '' : config.sitio}/api/publico/${encodeURIComponent(config.empresa)}/catalogo?idioma=${encodeURIComponent(config.idioma)}`;
     const corte = typeof win.AbortController === 'function' ? new win.AbortController() : null;

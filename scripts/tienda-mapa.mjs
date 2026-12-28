@@ -32,7 +32,7 @@ export const SERVICIOS = Object.freeze({
   salinas_purma: S('excursion', 'Salinas Grandes por Purmamarca y Cuesta de Lipán'),
   salinas_sac: S('excursion', 'Vuelta a las Nubes (S. A. de los Cobres – Salinas Grandes – Purmamarca)'),
   sac_viaducto: S('excursion', 'San Antonio de los Cobres y Viaducto La Polvorilla'),
-  iruya_1d: S('excursion', 'Iruya en el día'),
+  iruya_2d: S('varios_dias', 'Iruya en 2 días (noche en Iruya)'),
   tren_combo: S('tren', 'Tren a las Nubes «Solo Tren» + traslado privado (pasaje aparte)'),
   salta_jujuy: S('traslado', 'Salta – San Salvador de Jujuy (un tramo)'),
   aeropuerto: S('traslado', 'Aeropuerto – centro de Salta (un tramo)'),
@@ -140,7 +140,7 @@ export const PAGINAS = Object.freeze({
 // «Reservar»; un solo contador «Personas» bajo la bajada las mueve a todas (3c §3).
 export const HUB = Object.freeze({
   paginas: { es: 'turismo.html', en: 'en/tours-and-transfers.html', pt: 'pt/passeios-e-traslados.html' },
-  circuitos: ['cafayate', 'cachi', 'quebrada', 'salinas_purma', 'iruya_1d', 'sac_viaducto'],
+  circuitos: ['cafayate', 'cachi', 'quebrada', 'salinas_purma', 'iruya_2d', 'sac_viaducto'], // Iruya: la tarjeta dice «En dos días»
 });
 
 /** Idioma de un archivo del sitio por su carpeta. */

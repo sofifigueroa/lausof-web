@@ -97,7 +97,7 @@ PERFILES.foursa = {
     ...APACHETA.produccion,
     empresa: 'foursa',
     preciosReales: true,     // el catálogo tiene que decir "demo": false; uno de prueba no muestra montos
-    catalogoPropio: true,    // el navegador pide el catálogo a esta misma dirección y Netlify lo trae en vivo (O14)
+    catalogoPropio: true,    // el navegador pide el catálogo a esta misma dirección y lo contesta demo/catalogo.mjs
     clave: null,             // chat: apagado. Encender = la clave pública del sitio en Apacheta
     volver: false,           // «Reservar» no manda `desde`. Encender = true, con el origen en la lista de Foursa
     arrepentimiento: false,  // pie sin «Botón de arrepentimiento» hasta que su página exista. Encender = true
