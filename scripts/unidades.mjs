@@ -149,7 +149,7 @@ export const UNIDADES = [
        vitrina de LAUSOF el 19/12. */
     url: 'https://auto.mercadolibre.com.ar/MLA-2409391113-volkswagen-amarok-30-cd-tdi-258cv-v6-highline-4x4-at-_JM',
     estado: 'publicada',
-    foto: 'amarok-v6-2023.webp',
+    foto: 'amarok-v6-2023-v2.webp',
     ficha: ['2023', '185.000 km', 'Diésel', 'Automática', 'Único dueño'],
     resumen: 'Amortiguación reforzada y neumáticos AT nuevos con 2.000 km, incluida la rueda de auxilio. Motor en óptimas condiciones y services hechos cada 10.000 km.'
   },
@@ -179,7 +179,7 @@ export const UNIDADES = [
        ficha pública y en la vitrina de Raúl el 23/12. */
     url: 'https://auto.mercadolibre.com.ar/MLA-4307995470-mercedes-benz-sprinter-21-515-combi-4325-150cv-191-_JM',
     estado: 'publicada',
-    foto: 'sprinter-2019.webp',
+    foto: 'sprinter-2019-v2.webp',
     ficha: ['2019', '480.000 km', '19+1 pasajeros', 'Diésel', 'Único dueño'],
     resumen: 'Unidad habilitada CNRT, con mantenimiento hecho en nuestro taller. Se puede ver y probar.'
   },

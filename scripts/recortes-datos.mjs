@@ -15,7 +15,7 @@ export const FIJOS = {
 
 export const RECORTES = [
   {
-    "foto": "/assets/cargas-5-flota.webp",
+    "foto": "/assets/cargas-5-flota-v2.webp",
     "natural": [
       834,
       698
@@ -179,7 +179,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/mineria-personal.webp",
+    "foto": "/assets/mineria-personal-v2.webp",
     "natural": [
       1280,
       720
@@ -262,7 +262,7 @@ export const RECORTES = [
 export const FUERA = [
   {
     "pagina": "logistica-minera.html",
-    "foto": "/assets/mineria-personal.webp",
+    "foto": "/assets/mineria-personal-v2.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
@@ -287,7 +287,7 @@ export const FUERA = [
   },
   {
     "pagina": "en/mining-logistics.html",
-    "foto": "/assets/mineria-personal.webp",
+    "foto": "/assets/mineria-personal-v2.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
