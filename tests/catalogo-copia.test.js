@@ -154,6 +154,19 @@ test('«Reservar» sale siempre con la dirección de la tabla: en vivo, guardado
   assert.deepStrictEqual(reservar(await c.abrir('/api/publico/foursa/catalogo?idioma=en')), ['respaldo', tabla, null]);
 });
 
+test('un `null` entre los servicios se saltea, en vivo y sin montos; una lista sólo de `null` no pisa la buena', async () => {
+  const { sinMontos } = await modulo;
+  const conNulo = (json) => ({ ...json, servicios: [null, ...json.servicios] });
+  const c = await copia();
+  c.apacheta = responde(conNulo(bueno()));
+  const nombres = (r) => [r.estado, ...r.json.servicios.map((s) => s.nombre)];
+  assert.deepStrictEqual(nombres(await c.abrir()), ['vivo', 'A', 'B']);
+  c.t += 6 * MIN;
+  c.apacheta = responde({ ...bueno(), servicios: [null] });
+  assert.deepStrictEqual(nombres(await c.abrir()), ['anterior', 'A', 'B']);
+  assert.deepStrictEqual(sinMontos(conNulo(bueno())).servicios.map((s) => s.nombre), ['A', 'B']);
+});
+
 test('sin almacén: cada apertura lee en vivo, y si falla va el respaldo', async () => {
   const c = await copia({ almacenRoto: true });
   assert.strictEqual((await c.abrir()).estado, 'vivo');

@@ -129,7 +129,7 @@ PERFILES.foursa = {
     preciosReales: true,     // el catálogo tiene que decir "demo": false; uno de prueba no muestra montos
     catalogoPropio: true,    // el navegador pide el catálogo a esta misma dirección y lo contesta demo/catalogo.mjs
     clave: null,             // chat: apagado. Encender = la clave pública del sitio en Apacheta
-    volver: true,            // «Reservar» manda `desde` (la página a la que se vuelve). Pide el origen de la copia en la lista de sitios de Foursa
+    volver: true,            // «Reservar» manda `desde` (la página a la que se vuelve). Pide el origen de la copia en la lista de sitios de la empresa de las reservas
     // Los precios son de `empresa`; las reservas las recibe esta otra, de demostración. El único lugar con sus direcciones.
     reservas: {
       empresa: EMPRESA_DE_RESERVAS,

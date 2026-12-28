@@ -42,7 +42,7 @@ const versionDe = (json) => {
 /** ¿Es el catálogo real de esta empresa, con su versión de precios? */
 export const esBueno = (json) => Boolean(json && json.ok === true && json.demo === false
   && json.empresa && json.empresa.slug === EMPRESA
-  && Array.isArray(json.servicios) && json.servicios.length && versionDe(json));
+  && Array.isArray(json.servicios) && json.servicios.some(Boolean) && versionDe(json));
 
 /** El mismo catálogo sin un solo monto: nombres y «Reservar». Es también la lista de respaldo del armado. */
 export const sinMontos = (json) => ({
@@ -50,14 +50,14 @@ export const sinMontos = (json) => ({
   demo: false,
   empresa: { slug: json.empresa.slug, nombre: json.empresa.nombre },
   textos: json.textos || {},
-  servicios: json.servicios.map((s) => ({
+  servicios: json.servicios.filter(Boolean).map((s) => ({
     id: s.id, clave: s.clave, nombre: s.nombre, descripcion: s.descripcion || null, precio: s.precio ? { tramos: [] } : null, reservar: s.reservar || null,
   })),
 });
 
 /** Cada «Reservar» va a la dirección de la tabla (reservas.direcciones del perfil); sin dirección, sin compra: nunca a la empresa de los precios. */
 export const conDirecciones = (json, direcciones) => ({
-  ...json, servicios: json.servicios.map((s) => ({ ...s, reservar: (s.precio && direcciones[s.clave]) || null })),
+  ...json, servicios: json.servicios.filter(Boolean).map((s) => ({ ...s, reservar: (s.precio && direcciones[s.clave]) || null })),
 });
 
 const CABECERAS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=60', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow' };
