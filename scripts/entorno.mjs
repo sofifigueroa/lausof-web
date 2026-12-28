@@ -137,7 +137,7 @@ PERFILES.foursa = {
       // clave del servicio → dirección de «Reservar»
       direcciones: Object.fromEntries(SERVICIOS_CON_RESERVA.map((clave) => [clave, `${APACHETA.produccion.sitio}/${EMPRESA_DE_RESERVAS}/reservar?servicio=${clave}&idioma=es`])),
     },
-    arrepentimiento: '',     // «Botón de arrepentimiento» del pie: la dirección en la empresa de las reservas. Vacío = el pie no lo lleva
+    arrepentimiento: `${APACHETA.produccion.sitio}/${EMPRESA_DE_RESERVAS}/cancelar`, // «Botón de arrepentimiento» del pie: la dirección en la empresa de las reservas. Vacío = el pie no lo lleva
     // Sin precio ni «Reservar», con «Consultar por WhatsApp». Encender uno = sacarlo de la lista.
     consultar: ['spa_ida', 'spa_ida_vuelta', 'uyuni_ida'],
     elecciones: { porPersona: 'nunca' },

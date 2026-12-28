@@ -365,6 +365,7 @@ test('foursa: la tabla del repo tiene los 25 servicios, cada uno a su dirección
   const { reservas } = PERFILES.foursa.tienda;
   const tabla = Object.entries(reservas.direcciones);
   assert.strictEqual(tabla.length, 25);
+  assert.strictEqual(PERFILES.foursa.tienda.arrepentimiento, 'https://getapacheta.com/transportes-alto-toro/cancelar');
   for (const [clave, v] of tabla) assert.strictEqual(new URL(v).searchParams.get('servicio'), clave);
   assert.deepStrictEqual(problemasDeReservas(PERFILES.foursa, { servicios: tabla.map(([clave, reservar]) => ({ clave, precio: {}, reservar })) }), []);
 });
