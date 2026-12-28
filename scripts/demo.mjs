@@ -55,7 +55,7 @@ import {
   esPublico, exportar, podar, problemasDeLaExportacion, problemasDeLaListaEnVivo, SONDAS,
 } from './publicacion.mjs';
 import { AVISOS, conZonas, problemasDeZonas } from './privacidad.mjs';
-import { FRESCO_MS, IDIOMAS, ORIGEN as ORIGEN_CATALOGO, RUTA as RUTA_CATALOGO, sinMontos } from '../demo/catalogo.mjs';
+import { FRESCO_MS, IDIOMAS, ORIGEN as ORIGEN_CATALOGO, RUTA as RUTA_CATALOGO, conDirecciones, sinMontos } from '../demo/catalogo.mjs';
 
 export const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const RAMA = 'rediseno-agosto-2026';
@@ -149,8 +149,11 @@ export const MANIFIESTO = [
       if (typeof generarTienda !== 'function') throw new Error('O4: scripts/tienda.mjs no exporta generarTienda');
       const antes = new Map(archivosDe(c.sitio).map((rel) => [rel, huellaArchivo(c.sitio, rel)]));
       // `enlaces` del catálogo (el «Botón de arrepentimiento» del pie): los lee armar, el generador no usa la red.
-      if (c.enlaces === null) c.pendiente('O4: sin los enlaces del catálogo de Apacheta: el pie sale sin «Botón de arrepentimiento»');
-      else if (!c.enlaces.cancelar) c.pendiente('O4: el catálogo de Apacheta no manda enlaces.cancelar: el pie sale sin «Botón de arrepentimiento»');
+      if (c.perfil.tienda.arrepentimiento === '') c.pendiente('O4: `arrepentimiento` está vacío en el perfil: el pie sale sin «Botón de arrepentimiento»');
+      else if (!c.perfil.tienda.arrepentimiento) {
+        if (c.enlaces === null) c.pendiente('O4: sin los enlaces del catálogo de Apacheta: el pie sale sin «Botón de arrepentimiento»');
+        else if (!c.enlaces.cancelar) c.pendiente('O4: el catálogo de Apacheta no manda enlaces.cancelar: el pie sale sin «Botón de arrepentimiento»');
+      }
       await generarTienda({ raiz: c.sitio, perfil: c.perfil, enlaces: c.enlaces });
       for (const rel of archivosDe(c.sitio)) {
         if (!antes.has(rel)) c.agregado(rel);
@@ -297,14 +300,16 @@ export const netlifyToml = (perfil) => (perfil.tienda.catalogoPropio ? `${NETLIF
   path = "${RUTA_CATALOGO}"
 ` : NETLIFY_TOML);
 
-// La función que Netlify corre: demo/catalogo.mjs con el almacén de Netlify y la lista de respaldo.
-export const FUNCION_CATALOGO = `import { responder } from '../catalogo.mjs';
+// La función que Netlify corre: demo/catalogo.mjs con el almacén de Netlify, la lista de respaldo y las direcciones de «Reservar».
+export const funcionCatalogo = (perfil) => `import { responder } from '../catalogo.mjs';
 import base from '../catalogo-base.mjs';
+
+const direcciones = ${JSON.stringify(perfil.tienda.reservas.direcciones)};
 
 export default async (request) => {
   let almacen = null; // sin almacén responde igual, leyendo cada vez
   try { almacen = await caches.open('catalogo-copia'); } catch {}
-  return responder(request, { base, almacen });
+  return responder(request, { base, direcciones, almacen });
 };
 `;
 const baseEnModulo = (base) => `export default ${JSON.stringify(base)};\n`;
@@ -348,9 +353,9 @@ export async function aplicarManifiesto({ salida, perfil, sha, ahora = new Date(
   // sirve al armar, en los tres idiomas; se escribe sin un solo monto.
   if (perfil.tienda.catalogoPropio) {
     if (!base) throw new Error('O14: falta el catálogo de Apacheta en los tres idiomas para la lista de respaldo');
-    escribir(salida, 'netlify/edge-functions/catalogo.js', FUNCION_CATALOGO);
+    escribir(salida, 'netlify/edge-functions/catalogo.js', funcionCatalogo(perfil));
     escribir(salida, 'netlify/catalogo.mjs', leer(fuentes, 'demo/catalogo.mjs'));
-    escribir(salida, 'netlify/catalogo-base.mjs', baseEnModulo(Object.fromEntries(IDIOMAS.map((i) => [i, sinMontos(base[i])]))));
+    escribir(salida, 'netlify/catalogo-base.mjs', baseEnModulo(Object.fromEntries(IDIOMAS.map((i) => [i, sinMontos(conDirecciones(base[i], perfil.tienda.reservas.direcciones))]))));
   }
   // O10: qué sha es y qué cambió, para QA y para comprobar.
   registro.push({ id: 'O10', cambiados: [], agregados: ['version-demo.json'], quitados: [] });
@@ -423,6 +428,7 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
     for (const rel of servidos) {
       const texto = leer(sitio, rel);
       if (Object.values(APACHETA.demo).some((h) => texto.includes(new URL(h).host))) mal(`G7 ${rel}: nombra un host de la demo de Apacheta`);
+      if (texto.includes(`${DESTINO_REAL.sitio}/${DESTINO_REAL.empresa}/`)) mal(`G7 ${rel}: manda a ${DESTINO_REAL.empresa}, que no recibe las reservas de la copia`);
       const config = (texto.match(/<script type="application\/json" id="tienda-config">([\s\S]*?)<\/script>/) || [])[1];
       if (!config) continue;
       const t = JSON.parse(config);
@@ -432,7 +438,7 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
     if (/^[^#\n]*\s200!?\s*$/m.test(leer(sitio, '_redirects'))) mal('G7 _redirects: la copia no lleva ningún reenvío');
     if (ORIGEN_CATALOGO !== `${DESTINO_REAL.sitio}/api/publico/${DESTINO_REAL.empresa}/catalogo`) mal(`G7 demo/catalogo.mjs: lee ${ORIGEN_CATALOGO}`);
     const funcion = (rel, texto) => { if (!existe(salida, rel) || leer(salida, rel) !== texto) mal(`G7 ${rel}: falta o no es el del repo`); };
-    funcion('netlify/edge-functions/catalogo.js', FUNCION_CATALOGO);
+    funcion('netlify/edge-functions/catalogo.js', funcionCatalogo(perfil));
     funcion('netlify/catalogo.mjs', leer(fuentes, 'demo/catalogo.mjs'));
     const funciones = existe(salida, 'netlify/edge-functions') ? fs.readdirSync(path.join(salida, 'netlify/edge-functions')).sort().join() : '';
     if (funciones !== 'catalogo.js,llave.js') mal(`G7 netlify/edge-functions: tiene «${funciones}» y sólo van la puerta y el catálogo`);
@@ -443,6 +449,7 @@ export function verificarSalida({ salida, origen, perfil, manifiesto = MANIFIEST
         const problemas = problemasDelCatalogo(perfil, { status: 200, json: base[i] });
         if (problemas.length) mal(`G7 catalogo-base.mjs ${i}: ${problemas.join('; ')}`);
         else if (JSON.stringify(base[i]) !== JSON.stringify(sinMontos(base[i]))) mal(`G7 catalogo-base.mjs ${i}: la lista de respaldo lleva montos`);
+        else for (const x of problemasDeReservas(perfil, base[i])) mal(`G7 reservas ${i}: ${x}`);
       }
     }
   } else if (perfil.tienda.app !== APACHETA.demo.app || perfil.tienda.sitio !== APACHETA.demo.sitio) {
@@ -521,6 +528,20 @@ export function problemasDelCatalogo(perfil, { status, json }) {
 }
 
 /** Lo que un precio publicado dice, servicio por servicio: con qué se compara la copia contra Apacheta en vivo. */
+/**
+ * Las reservas de la copia van todas a `reservas.empresa`, nunca a la de los
+ * precios: qué servicio con precio no tiene dirección y cuál sale de esa empresa.
+ */
+export function problemasDeReservas({ tienda: { sitio, empresa, reservas, arrepentimiento } }, json) {
+  if (!/^[a-z0-9-]+$/.test(reservas.empresa) || reservas.empresa === empresa) return [`reservas.empresa es «${reservas.empresa}»: falta la empresa que recibe las reservas`];
+  const adentro = (v) => { try { const u = new URL(v); return u.origin === sitio && u.pathname.startsWith(`/${reservas.empresa}/`); } catch { return false; } };
+  return [
+    ...json.servicios.filter((s) => s.precio && !reservas.direcciones[s.clave]).map((s) => `${s.clave} tiene precio y no tiene dirección`),
+    ...[...Object.entries(reservas.direcciones), ...json.servicios.filter((s) => s.reservar).map((s) => [s.clave, s.reservar]), ...(arrepentimiento ? [['arrepentimiento', arrepentimiento]] : [])]
+      .filter(([, v]) => !adentro(v)).map(([k, v]) => `${k} va a ${v}, fuera de ${sitio}/${reservas.empresa}/`),
+  ];
+}
+
 export const preciosDe = (json) => new Map(json.servicios.map((s) => [s.clave || s.id, JSON.stringify([s.nombre, s.precio, s.reservar])]));
 
 /** Los servicios que no dicen lo mismo en los dos catálogos. */
@@ -887,16 +908,26 @@ export async function comprobarPrecios(p, { pedir = fetch, llave = leerLlave(p),
       pedir(urlDelCatalogo(p.tienda.sitio, p, idioma), { redirect: 'manual' }).then(leerJson),
     ]);
     const mal = [...problemasDelCatalogo(p, vivo).map((x) => `Apacheta ${x}`), ...problemasDelCatalogo(p, copia).map((x) => `la copia ${x}`)];
-    if (!mal.length) mal.push(...preciosDistintos(copia.json, vivo.json).map((k) => `${k} no dice lo mismo que Apacheta`));
-    return { idioma, mal, n: vivo.json?.servicios?.length, version: vivo.json?.tarifario?.version };
+    // Lo mismo que Apacheta, salvo adónde va cada «Reservar».
+    const esperado = mal.length ? null : conDirecciones(vivo.json, reservas.direcciones);
+    if (esperado) mal.push(...preciosDistintos(copia.json, esperado).map((k) => `${k} no dice lo mismo que Apacheta`));
+    return { idioma, mal, esperado, n: vivo.json?.servicios?.length, version: vivo.json?.tarifario?.version };
   };
+  const { reservas } = p.tienda;
   let vistos = await Promise.all(IDIOMAS.map(mirar));
   if (esperar && vistos.some((r) => r.mal.length)) {
     await new Promise((ok) => { setTimeout(ok, esperar); });
     vistos = await Promise.all(vistos.map((r) => (r.mal.length ? mirar(r.idioma) : r)));
   }
-  return vistos.map((r) => (r.mal.length ? `ROJO  C4 precios ${r.idioma}: ${r.mal.slice(0, 5).join('; ')}`
-    : `VERDE C4 precios ${r.idioma}: los ${r.n} servicios de la copia = Apacheta en vivo (${p.tienda.empresa}, tarifario ${r.version})`));
+  // La empresa que recibe las reservas: los mismos servicios y precios, y la dirección que ella misma da a cada uno.
+  const suyo = reservas.catalogo ? (await leerJson(await pedir(reservas.catalogo, { redirect: 'manual' }))).json : null;
+  const { esperado } = vistos[0];
+  const difieren = !reservas.catalogo ? ['falta la dirección de su catálogo'] : suyo?.empresa?.slug !== reservas.empresa || !Array.isArray(suyo.servicios) ? ['no responde su catálogo']
+    : !esperado ? ['no hay con qué comparar'] : preciosDistintos(suyo, esperado);
+  const deReservas = difieren.length ? `ROJO  C4 reservas (${reservas.empresa || 'sin empresa'}): ${difieren.slice(0, 5).join('; ')}`
+    : `VERDE C4 reservas: los ${suyo.servicios.length} servicios de ${reservas.empresa} = los de ${p.tienda.empresa}, con sus direcciones`;
+  return [...vistos.map((r) => (r.mal.length ? `ROJO  C4 precios ${r.idioma}: ${r.mal.slice(0, 5).join('; ')}`
+    : `VERDE C4 precios ${r.idioma}: los ${r.n} servicios de la copia = Apacheta en vivo (${p.tienda.empresa}, tarifario ${r.version})`)), deReservas];
 }
 
 // ---------------------------------------------------------------------------

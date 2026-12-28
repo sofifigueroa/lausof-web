@@ -55,8 +55,13 @@ export const sinMontos = (json) => ({
   })),
 });
 
+/** Cada «Reservar» va a la dirección de la tabla (reservas.direcciones del perfil); sin dirección, sin compra: nunca a la empresa de los precios. */
+export const conDirecciones = (json, direcciones) => ({
+  ...json, servicios: json.servicios.map((s) => ({ ...s, reservar: (s.precio && direcciones[s.clave]) || null })),
+});
+
 const CABECERAS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=60', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow' };
-const respuesta = (json, estado, leido) => new Response(JSON.stringify(json), {
+const armarRespuesta = (json, estado, leido) => new Response(JSON.stringify(json), {
   status: 200, headers: { ...CABECERAS, 'X-Catalogo': estado, ...(leido ? { 'X-Catalogo-Leido': new Date(leido).toISOString() } : {}) },
 });
 const rechazo = (status, extra = {}) => new Response(null, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', ...extra } });
@@ -86,7 +91,8 @@ async function pedirVivo(idioma, pedir) {
   } catch { return null; }
 }
 
-export async function responder(request, { base, almacen, pedir = fetch, ahora = Date.now }) {
+export async function responder(request, { base, direcciones, almacen, pedir = fetch, ahora = Date.now }) {
+  const respuesta = (json, ...resto) => armarRespuesta(conDirecciones(json, direcciones), ...resto);
   if (request.method !== 'GET') return rechazo(405, { Allow: 'GET' });
   const url = new URL(request.url);
   const idioma = url.searchParams.get('idioma');

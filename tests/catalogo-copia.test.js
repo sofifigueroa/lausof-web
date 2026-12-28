@@ -23,6 +23,7 @@ const responde = (cuerpo, status = 200) => async () => Response.json(cuerpo, { s
 /** Una copia con su reloj y su almacén; `apacheta` es lo que contesta el servidor de Apacheta. */
 async function copia({ almacenRoto = false } = {}) {
   const { responder, sinMontos } = await modulo;
+  const direcciones = { a: 'https://getapacheta.com/inventada/reservar?servicio=a' };
   const entradas = new Map();
   const c = {
     t: Date.parse('2026-12-28T12:00:00Z'),
@@ -45,7 +46,7 @@ async function copia({ almacenRoto = false } = {}) {
     base: Object.fromEntries(['es', 'en', 'pt'].map((i) => [i, sinMontos(bueno())])),
     async pedir(url, opciones) { c.pedidos.push({ url, opciones }); return c.apacheta(url, opciones); },
     async abrir(ruta = '/api/publico/foursa/catalogo?idioma=es', init) {
-      const r = await responder(new Request(`https://copia.example${ruta}`, init), { base: c.base, almacen: c.almacen, pedir: c.pedir, ahora: () => c.t });
+      const r = await responder(new Request(`https://copia.example${ruta}`, init), { base: c.base, direcciones, almacen: c.almacen, pedir: c.pedir, ahora: () => c.t });
       const texto = await r.text();
       return { status: r.status, estado: r.headers.get('x-catalogo'), cabeceras: r.headers, json: texto ? JSON.parse(texto) : null };
     },
@@ -120,7 +121,7 @@ test('lo último bueno deja de mostrar montos a las 24 horas, o si ya se vio otr
   assert.strictEqual((await c.abrir()).estado, 'anterior');
   c.t += 2 * MIN;
   let r = await c.abrir();
-  assert.deepStrictEqual([r.estado, total(r), r.json.servicios[0].reservar], ['respaldo', undefined, 'https://getapacheta.com/foursa/reservar?servicio=a']);
+  assert.deepStrictEqual([r.estado, total(r), r.json.servicios[0].reservar], ['respaldo', undefined, 'https://getapacheta.com/inventada/reservar?servicio=a']);
   // El inglés leyó la lista nueva; el castellano falla y lo suyo es de la anterior.
   const d = await copia();
   await d.abrir();
@@ -128,7 +129,7 @@ test('lo último bueno deja de mostrar montos a las 24 horas, o si ya se vio otr
   d.apacheta = async (url) => (url.endsWith('=en') ? Response.json(bueno('202', 'b')) : Response.json({}, { status: 500 }));
   await d.abrir('/api/publico/foursa/catalogo?idioma=en');
   r = await d.abrir();
-  assert.deepStrictEqual([r.estado, total(r), r.json.servicios[0].reservar], ['sin-montos', undefined, 'https://getapacheta.com/foursa/reservar?servicio=a']);
+  assert.deepStrictEqual([r.estado, total(r), r.json.servicios[0].reservar], ['sin-montos', undefined, 'https://getapacheta.com/inventada/reservar?servicio=a']);
 });
 
 test('sin nada guardado y con Apacheta caída: la lista del armado, con «Reservar» y sin montos; nunca vacía ni un error', async () => {
@@ -136,8 +137,21 @@ test('sin nada guardado y con Apacheta caída: la lista del armado, con «Reserv
   c.apacheta = responde({}, 429);
   const r = await c.abrir();
   assert.deepStrictEqual([r.status, r.estado], [200, 'respaldo']);
-  assert.deepStrictEqual(r.json.servicios.map((s) => [s.nombre, s.precio, s.reservar]), [['A', { tramos: [] }, 'https://getapacheta.com/foursa/reservar?servicio=a'], ['B', null, null]]);
+  assert.deepStrictEqual(r.json.servicios.map((s) => [s.nombre, s.precio, s.reservar]), [['A', { tramos: [] }, 'https://getapacheta.com/inventada/reservar?servicio=a'], ['B', null, null]]);
   assert.doesNotMatch(JSON.stringify(r.json), /101/);
+});
+
+test('«Reservar» sale siempre con la dirección de la tabla: en vivo, guardado y de respaldo; un servicio que no está queda sin compra, nunca en Foursa', async () => {
+  const c = await copia();
+  const nuevo = bueno();
+  nuevo.servicios.push({ ...nuevo.servicios[0], id: '3', clave: 'c', nombre: 'C', reservar: 'https://getapacheta.com/foursa/reservar?servicio=c' });
+  c.apacheta = responde(nuevo);
+  const reservar = (r) => [r.estado, ...r.json.servicios.map((s) => s.reservar)];
+  const tabla = 'https://getapacheta.com/inventada/reservar?servicio=a';
+  assert.deepStrictEqual(reservar(await c.abrir()), ['vivo', tabla, null, null]);
+  assert.deepStrictEqual(reservar(await c.abrir()), ['guardado', tabla, null, null]);
+  c.apacheta = responde({}, 500);
+  assert.deepStrictEqual(reservar(await c.abrir('/api/publico/foursa/catalogo?idioma=en')), ['respaldo', tabla, null]);
 });
 
 test('sin almacén: cada apertura lee en vivo, y si falla va el respaldo', async () => {

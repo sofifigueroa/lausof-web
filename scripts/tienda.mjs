@@ -82,6 +82,8 @@ function origen(url, nombre) {
  * si es una dirección del mismo origen que SITIO; si no, null y el pie no
  * lleva el enlace. Web nunca la arma (Apacheta, 18/11: null mientras la página
  * no exista; `{sitio}/{empresa}/cancelar` terminaba en su pantalla de ingreso).
+ * Un perfil puede traerla escrita (`arrepentimiento: '<dirección>'`), cuando
+ * Apacheta la confirmó: vale la misma regla del origen.
  */
 function cancelarDe(enlaces, sitio) {
   const v = enlaces && enlaces.cancelar;
@@ -114,7 +116,7 @@ export function leerPerfil(perfil, enlaces = null) {
     nombre: perfil.nombre || null,
     host: perfil.host ? origen(perfil.host, 'host') : null,
     sitio,
-    cancelar: t.arrepentimiento === false ? null : cancelarDe(enlaces, sitio),
+    cancelar: t.arrepentimiento === false ? null : cancelarDe(typeof t.arrepentimiento === 'string' ? { cancelar: t.arrepentimiento } : enlaces, sitio),
     consultar,
     preciosReales: t.preciosReales === true,
     catalogoPropio: t.catalogoPropio === true,

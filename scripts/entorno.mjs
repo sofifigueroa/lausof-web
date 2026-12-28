@@ -88,6 +88,36 @@ export const PERFILES = {
 // que la demo, con el catálogo real. Lo que la distingue de la demo son estos
 // valores; las guardias de scripts/demo.mjs (G6, G7, C4) y js/precios-host.js
 // (G10) exigen cada uno. Encender algo es cambiar un renglón.
+// La empresa de demostración que recibe las reservas de la copia, y sus servicios: la
+// misma clave que en el catálogo de Foursa (`demo.mjs precios` compara los dos).
+const EMPRESA_DE_RESERVAS = 'transportes-alto-toro';
+const SERVICIOS_CON_RESERVA = [
+  'aeropuerto_centro_de_salta_un_tramo',
+  'cachi_cuesta_del_obispo_y_los_cardones',
+  'cafayate_quebrada_de_las_conchas',
+  'city_tour_salta_y_san_lorenzo',
+  'iruya_en_2_dias_noche_en_iruya',
+  'iruya_en_el_dia',
+  'quebrada_de_humahuaca_purmamarca_tilcara',
+  'quebrada_de_humahuaca_serranias_del_horn',
+  'salinas_grandes_por_purmamarca_y_cuesta',
+  'salta_cachi_un_tramo',
+  'salta_cafayate_un_tramo',
+  'salta_humahuaca_un_tramo',
+  'salta_purmamarca_un_tramo',
+  'salta_san_pedro_de_atacama_ida_y_vuelta',
+  'salta_san_pedro_de_atacama_solo_ida',
+  'salta_san_salvador_de_jujuy_un_tramo',
+  'salta_tilcara_un_tramo',
+  'san_antonio_de_los_cobres_y_viaducto_la',
+  'tren_a_las_nubes_solo_tren_traslado_priv',
+  'valles_en_3_dias_cachi_molinos_angastaco',
+  'vehiculo_con_chofer_a_disposicion_4_h_ha',
+  'vehiculo_con_chofer_a_disposicion_dia_ha',
+  'vuelta_a_las_nubes_s_a_de_los_cobres_sal',
+  'vuelta_a_los_valles_calchaquies_noche_en',
+  'vuelta_a_los_valles_en_1_dia_cachi_ruta',
+];
 PERFILES.foursa = {
   ...PERFILES.demo,
   nombre: 'foursa',
@@ -100,7 +130,14 @@ PERFILES.foursa = {
     catalogoPropio: true,    // el navegador pide el catálogo a esta misma dirección y lo contesta demo/catalogo.mjs
     clave: null,             // chat: apagado. Encender = la clave pública del sitio en Apacheta
     volver: true,            // «Reservar» manda `desde` (la página a la que se vuelve). Pide el origen de la copia en la lista de sitios de Foursa
-    arrepentimiento: false,  // pie sin «Botón de arrepentimiento» hasta que su página exista. Encender = true
+    // Los precios son de `empresa`; las reservas las recibe esta otra, de demostración. El único lugar con sus direcciones.
+    reservas: {
+      empresa: EMPRESA_DE_RESERVAS,
+      catalogo: `${APACHETA.produccion.sitio}/api/publico/${EMPRESA_DE_RESERVAS}/catalogo?idioma=es`,
+      // clave del servicio → dirección de «Reservar»
+      direcciones: Object.fromEntries(SERVICIOS_CON_RESERVA.map((clave) => [clave, `${APACHETA.produccion.sitio}/${EMPRESA_DE_RESERVAS}/reservar?servicio=${clave}&idioma=es`])),
+    },
+    arrepentimiento: '',     // «Botón de arrepentimiento» del pie: la dirección en la empresa de las reservas. Vacío = el pie no lo lleva
     // Sin precio ni «Reservar», con «Consultar por WhatsApp». Encender uno = sacarlo de la lista.
     consultar: ['spa_ida', 'spa_ida_vuelta', 'uyuni_ida'],
     elecciones: { porPersona: 'nunca' },

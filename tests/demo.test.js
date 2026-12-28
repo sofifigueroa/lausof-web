@@ -262,8 +262,16 @@ test('G13: la demo sube sólo la lista de permitidos de producción más version
 // ---------------------------------------------------------------------------
 // La copia con las reservas de producción de Foursa (perfil `foursa`, 28/12/2026).
 // ---------------------------------------------------------------------------
+// Con direcciones inventadas: las de verdad están sólo en scripts/entorno.mjs.
+const RESERVAS = 'https://getapacheta.com/empresa-inventada';
 const perfilFoursa = async (cambiar = () => {}) => {
   const p = structuredClone((await entorno).PERFILES.foursa);
+  p.tienda.arrepentimiento = '';
+  p.tienda.reservas = {
+    empresa: 'empresa-inventada',
+    catalogo: 'https://getapacheta.com/api/publico/empresa-inventada/catalogo?idioma=es',
+    direcciones: Object.fromEntries(catalogoFoursa().servicios.filter((s) => s.precio).map((s) => [s.clave, `${RESERVAS}/reservar?servicio=${s.clave}`])),
+  };
   cambiar(p);
   return p;
 };
@@ -274,11 +282,11 @@ test('foursa: el armado pasa las guardias, sin nada que diga «prueba», y la vi
   assert.strictEqual(e.PERFILES.produccion.tienda.activa, false, 'lausof.com no enciende la vitrina');
   assert.strictEqual(e.COPIA_VIGENTE, 'foursa');
   assert.deepStrictEqual(e.PERFILES.foursa.netlify, e.PERFILES.demo.netlify, 'el mismo sitio de la copia, nunca el de producción');
-  const { salida, problemas } = await armarDesde(base.origen, { perfil: await perfilFoursa(), enlaces: { cancelar: `${e.APACHETA.produccion.sitio}/foursa/cancelar` } });
+  const { salida, problemas } = await armarDesde(base.origen, { perfil: await perfilFoursa(), enlaces: { cancelar: null } });
   assert.deepStrictEqual(problemas, []);
   const html = (rel) => fs.readFileSync(path.join(salida, 'sitio', rel), 'utf8');
   for (const rel of ['index.html', 'turismo.html', 'traslado-salta-cafayate.html', 'en/salta-to-cafayate-transfer.html', 'pt/traslado-salta-cafayate.html']) {
-    assert.doesNotMatch(html(rel), /demo-franja|\[Demo\]|data-tienda-chip>|googletagmanager\.com\/gtag|boton\.js|pie-arrepentimiento/, rel);
+    assert.doesNotMatch(html(rel), /demo-franja|\[Demo\]|data-tienda-chip>|googletagmanager\.com\/gtag|boton\.js/, rel);
     assert.match(html(rel), /<meta name="robots" content="noindex, nofollow">/, rel);
   }
   // El catálogo: una función detrás de la puerta (Netlify corre las dos en el orden del archivo) y su respaldo sin montos.
@@ -301,6 +309,64 @@ test('foursa: el armado pasa las guardias, sin nada que diga «prueba», y la vi
   assert.strictEqual(respuesta(html('traslado-salta-cafayate.html')), respuesta(fs.readFileSync(path.join(raiz, 'traslado-salta-cafayate.html'), 'utf8')));
   // Ningún monto escrito en lo servido: los precios se leen en vivo.
   assert.doesNotMatch(html('traslado-salta-cafayate.html'), /ARS\s*[\d.]{4,}/);
+});
+
+test('foursa: con su dirección en el perfil, el pie de cada página lleva el «Botón de arrepentimiento»; vacía, ninguna, y producción nunca', async () => {
+  await armadoBase();
+  const { idiomaDe } = await import('../scripts/tienda-mapa.mjs');
+  const texto = { es: 'Botón de arrepentimiento', en: 'Botón de arrepentimiento (withdraw from a purchase)', pt: 'Botón de arrepentimiento (desistir da compra)' };
+  const paginasDe = (s) => fs.readdirSync(path.join(s, 'sitio'), { recursive: true }).filter((rel) => rel.endsWith('.html'));
+  const enlaceDe = (s, rel) => fs.readFileSync(path.join(s, 'sitio', rel), 'utf8').match(/<div class="wrap legal">[\s\S]*?<\/div>/)?.[0].match(/<a class="pie-arrepentimiento"[\s\S]*?<\/a>/g) || [];
+  for (const enlaces of [null, { cancelar: null }]) {
+    const { salida, problemas } = await armarDesde(base.origen, { perfil: await perfilFoursa((p) => { p.tienda.arrepentimiento = `${RESERVAS}/cancelar`; }), enlaces });
+    assert.deepStrictEqual(problemas, []);
+    const paginas = paginasDe(salida);
+    assert.ok(paginas.length > 50, `${paginas.length} páginas`);
+    for (const rel of paginas) {
+      assert.deepStrictEqual(enlaceDe(salida, rel), [`<a class="pie-arrepentimiento" href="${RESERVAS}/cancelar">${texto[idiomaDe(rel)]}</a>`], rel);
+    }
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(salida, 'sitio', 'version-demo.json'), 'utf8')).pendientes.filter((x) => x.startsWith('O4:')), []);
+  }
+  // Vacío (aunque el catálogo de Foursa mande la suya) o fuera de Apacheta: el pie no lo lleva.
+  for (const arrepentimiento of ['', 'https://otro.example/x/cancelar']) {
+    const { salida } = await armarDesde(base.origen, { perfil: await perfilFoursa((p) => { p.tienda.arrepentimiento = arrepentimiento; }), enlaces: { cancelar: 'https://getapacheta.com/foursa/cancelar' } });
+    assert.deepStrictEqual(paginasDe(salida).flatMap((rel) => enlaceDe(salida, rel)), []);
+  }
+  for (const rel of fs.readdirSync(base.origen, { recursive: true }).filter((x) => x.endsWith('.html'))) {
+    assert.doesNotMatch(fs.readFileSync(path.join(base.origen, rel), 'utf8'), /pie-arrepentimiento/, `producción: ${rel}`);
+  }
+});
+
+test('foursa: cada «Reservar» va a la empresa de las reservas; G7 no deja armar sin su dirección, con una de afuera o con algo que mande a Foursa', async () => {
+  await armadoBase();
+  const con = async (cambiar, despues) => (await armarDesde(base.origen, { perfil: await perfilFoursa(cambiar), despues })).problemas;
+  const tiene = (problemas, texto) => assert.ok(problemas.some((x) => x.includes(texto)), `${texto}\n${problemas.join('\n')}`);
+  const { salida, problemas } = await armarDesde(base.origen, { perfil: await perfilFoursa() });
+  assert.deepStrictEqual(problemas, []);
+  // La lista de respaldo ya lleva las direcciones de la tabla, y ninguna de Foursa.
+  const respaldo = (await import(pathToFileURL(path.join(salida, 'netlify', 'catalogo-base.mjs')).href)).default;
+  for (const i of ['es', 'en', 'pt']) for (const s of respaldo[i].servicios) assert.strictEqual(s.reservar, s.precio ? `${RESERVAS}/reservar?servicio=${s.clave}` : null, s.clave);
+
+  tiene(await con((p) => { delete p.tienda.reservas.direcciones.cachi; }), 'G7 reservas es: cachi tiene precio y no tiene dirección');
+  for (const mala of ['https://otro.example/empresa-inventada/reservar', 'https://getapacheta.com/otra/reservar', 'https://getapacheta.com/foursa/reservar?servicio=cachi', 'https://getapacheta.com/empresa-inventada/../foursa/reservar', 'nada']) {
+    tiene(await con((p) => { p.tienda.reservas.direcciones.cachi = mala; }), `G7 reservas es: cachi va a ${mala}, fuera de ${RESERVAS}/`);
+  }
+  tiene(await con((p) => { p.tienda.arrepentimiento = 'https://getapacheta.com/foursa/cancelar'; }), 'G7 reservas es: arrepentimiento va a');
+  // Sin empresa o con la de los precios.
+  for (const empresa of ['', 'foursa']) tiene(await con((p) => { p.tienda.reservas.empresa = empresa; }), 'falta la empresa que recibe las reservas');
+  // Una página que manda a Foursa, y una función con otras direcciones que las del perfil.
+  tiene(await con(undefined, (s) => editar(s, 'turismo.html', (h) => h.replace('</main>', '<a href="https://getapacheta.com/foursa/reservar">Reservar</a></main>'))), 'G7 turismo.html: manda a foursa');
+  tiene(await con(undefined, (s) => { const f = path.join(s, '..', 'netlify', 'edge-functions', 'catalogo.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replaceAll('empresa-inventada', 'foursa')); }), 'G7 netlify/edge-functions/catalogo.js: falta o no es');
+});
+
+test('foursa: la tabla del repo tiene los 25 servicios, cada uno a su dirección en la empresa de demostración', async () => {
+  const { problemasDeReservas } = await demo;
+  const { PERFILES } = await entorno;
+  const { reservas } = PERFILES.foursa.tienda;
+  const tabla = Object.entries(reservas.direcciones);
+  assert.strictEqual(tabla.length, 25);
+  for (const [clave, v] of tabla) assert.strictEqual(new URL(v).searchParams.get('servicio'), clave);
+  assert.deepStrictEqual(problemasDeReservas(PERFILES.foursa, { servicios: tabla.map(([clave, reservar]) => ({ clave, precio: {}, reservar })) }), []);
 });
 
 test('foursa: G6 y G7 rehúsan otra empresa, otro host, la marca de prueba, sin noindex, sin puerta y otro reenvío', async () => {
@@ -359,19 +425,35 @@ test('comprobarPrecios: verde si la copia sirve lo mismo que Apacheta; rojo con 
   const { comprobarPrecios } = await demo;
   const p = await perfilFoursa();
   const cat = (total) => ({ ok: true, demo: false, empresa: { slug: 'foursa' }, tarifario: { version: 'x' }, servicios: [{ clave: 'a', nombre: 'A', precio: { total }, reservar: null }, { clave: 'b', nombre: 'B', precio: null, reservar: null }] });
-  const correr = (copia, vivo, llaveDada = 'k') => comprobarPrecios(p, {
+  const tabla = p.tienda.reservas.direcciones = { a: `${RESERVAS}/reservar?servicio=a` };
+  // Lo que sirve la copia y lo que da la empresa de las reservas: los precios de Foursa con las direcciones de la tabla.
+  const mapeado = (c, reservar = tabla.a) => ({ ...c, servicios: c.servicios.map((s) => ({ ...s, reservar: s.precio ? reservar : null })) });
+  const suyo = (c, reservar) => ({ ...mapeado(c, reservar), empresa: { slug: 'empresa-inventada' } });
+  const correr = (copia, vivo, llaveDada = 'k', deReservas = suyo(vivo)) => comprobarPrecios(p, {
     llave: llaveDada, esperar: 0,
     pedir: async (url, { headers } = {}) => {
       if (url.includes('?llave=')) return new Response(null, { status: 302, headers: { 'set-cookie': 'c=1; Path=/' } });
+      if (url === p.tienda.reservas.catalogo) return deReservas ? Response.json(deReservas) : new Response('', { status: 404 });
       if (!url.startsWith(p.host)) return Response.json(vivo);
       return headers.cookie === 'c=1' ? Response.json(copia) : new Response('', { status: 401 });
     },
   });
-  assert.deepStrictEqual((await correr(cat('101'), cat('101'))).map((l) => l.slice(0, 5)), ['VERDE', 'VERDE', 'VERDE']);
-  assert.match((await correr(cat('100'), cat('101')))[0], /^ROJO .*a no dice lo mismo que Apacheta/);
-  const menos = cat('101'); menos.servicios.pop();
+  assert.deepStrictEqual((await correr(mapeado(cat('101')), cat('101'))).map((l) => l.slice(0, 5)), ['VERDE', 'VERDE', 'VERDE', 'VERDE']);
+  // «Reservar» a otra dirección que la de la tabla, y la empresa de las reservas con otro precio, otra dirección, sin responder o sin catálogo.
+  assert.match((await correr(mapeado(cat('101'), 'https://getapacheta.com/foursa/reservar?servicio=a'), cat('101')))[0], /^ROJO .*a no dice lo mismo/);
+  for (const [otro, dice] of [[suyo(cat('102')), /: a$/], [suyo(cat('101'), `${RESERVAS}/reservar?servicio=b`), /: a$/], [null, /no responde su catálogo/], [cat('101'), /no responde su catálogo/]]) {
+    const lineas = await correr(mapeado(cat('101')), cat('101'), 'k', otro);
+    assert.deepStrictEqual(lineas.map((l) => l.slice(0, 5)), ['VERDE', 'VERDE', 'VERDE', 'ROJO ']);
+    assert.match(lineas[3], dice);
+  }
+  const { catalogo } = p.tienda.reservas;
+  p.tienda.reservas.catalogo = '';
+  assert.match((await correr(mapeado(cat('101')), cat('101')))[3], /^ROJO .*falta la dirección de su catálogo/);
+  p.tienda.reservas.catalogo = catalogo;
+  assert.match((await correr(mapeado(cat('100')), cat('101')))[0], /^ROJO .*a no dice lo mismo que Apacheta/);
+  const menos = mapeado(cat('101')); menos.servicios.pop();
   assert.match((await correr(menos, cat('101')))[0], /^ROJO .*b no dice lo mismo que Apacheta/);
-  assert.match((await correr(cat('101'), cat('101'), null))[0], /^ROJO /);
+  assert.match((await correr(mapeado(cat('101')), cat('101'), null))[0], /^ROJO /);
 });
 
 test('catalogosEnVivo: los tres idiomas, y corta el armado con un catálogo de prueba, de otra empresa o sin respuesta', async () => {

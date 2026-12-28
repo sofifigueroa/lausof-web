@@ -283,6 +283,7 @@ test('el catálogo no responde: el estado de error con WhatsApp, sin compra arma
 test('un catálogo de producción en la demo: ningún monto, ni contador, ni PRUEBA (precios-host.js, 3b G10)', async () => {
   const cat = catalogo();
   cat.demo = false;
+  // Con la dirección que ya le puso demo/catalogo.mjs (tests/catalogo-copia.test.js).
   const p = await abrir('traslado-salta-cafayate.html', { cat });
   assert.doesNotMatch(p.$('#precios').textContent.replace(p.$('#precios-h2 [data-tienda-chip]').textContent, ''), /ARS \d|PRUEBA/);
   assert.ok(!p.$('#precios-h2 [data-tienda-chip]').hasAttribute('data-visible'), 'el chip queda invisible');
@@ -465,6 +466,7 @@ test('chat con contexto: el hub lleva cada destino y sus personas; sin contador 
   // Un catálogo de producción en la demo: sin montos ni contador, así que sin personas elegidas.
   const cat = catalogo();
   cat.demo = false;
+  // Con la dirección que ya le puso demo/catalogo.mjs (tests/catalogo-copia.test.js).
   const sinPrecios = await abrir('traslado-salta-cafayate.html', { cat });
   assert.strictEqual(sinPrecios.$('[data-tienda-controles]').hidden, true);
   assert.deepStrictEqual(sinPrecios.$$('[data-tienda-accion]').map(contextoDe), ['cafayate', 'tr_cafayate', 'valles_2d'].map((servicio) => ({ v: '1', servicio, idioma: 'es' })));
@@ -484,7 +486,8 @@ const abrirFoursa = async (archivo, cambiar = () => {}, mas = {}) => {
   const perfil = structuredClone(PERFILES.foursa);
   const cat = catalogo();
   cat.demo = false;
-  for (const s of cat.servicios) s.reservar = `${perfil.tienda.sitio}/foursa/reservar?servicio=${s.clave}&idioma=es`;
+  // Con la dirección que ya le puso demo/catalogo.mjs (tests/catalogo-copia.test.js).
+  for (const s of cat.servicios) s.reservar = `${perfil.tienda.sitio}/empresa-inventada/reservar?servicio=${s.clave}&idioma=es`;
   cambiar(cat, perfil);
   return abrir(archivo, { cat, perfil, ...mas });
 };
@@ -497,7 +500,7 @@ test('foursa: precios y «Reservar» del catálogo que llega por la misma direcc
   assert.deepStrictEqual(botones.map((a) => a.textContent), Array(3).fill('Reservar'));
   for (const a of botones) {
     const u = new URL(a.href);
-    assert.strictEqual(u.origin + u.pathname, 'https://getapacheta.com/foursa/reservar');
+    assert.strictEqual(u.origin + u.pathname, 'https://getapacheta.com/empresa-inventada/reservar');
     assert.deepStrictEqual([...u.searchParams.keys()], ['servicio', 'idioma', 'pasajeros', 'desde']);
   }
   assert.strictEqual(p.$$('.tienda-total').length, 4, 'el del encabezado y las tres tarjetas');
@@ -551,7 +554,7 @@ test('foursa: con la lista de respaldo (sin montos) cada tarjeta queda con «Res
     const p = await abrirFoursa(archivo, respaldo);
     const botones = p.$$('[data-tienda-accion]');
     assert.deepStrictEqual(botones.map((a) => a.textContent), Array(n).fill('Reservar'), archivo);
-    assert.ok(botones.every((a) => a.href.startsWith('https://getapacheta.com/foursa/reservar?servicio=')), archivo);
+    assert.ok(botones.every((a) => a.href.startsWith('https://getapacheta.com/empresa-inventada/reservar?servicio=')), archivo);
     assert.strictEqual(p.$$('.tienda-total, .tienda-error').filter((e) => !e.closest('noscript')).length, 0, archivo);
   }
   const sp = await abrirFoursa('traslado-salta-san-pedro-de-atacama.html', respaldo);
@@ -568,7 +571,7 @@ test('Iruya: la tarjeta que dice «En dos días» ofrece y reserva «Iruya en 2 
       const uno = structuredClone(dos);
       uno.clave = 'iruya_en_el_dia';
       uno.nombre = 'Iruya en el día';
-      for (const s of [dos, uno]) s.reservar = `${perfil.tienda.sitio}/foursa/reservar?servicio=${s.clave}&idioma=es`;
+      for (const s of [dos, uno]) s.reservar = `${perfil.tienda.sitio}/empresa-inventada/reservar?servicio=${s.clave}&idioma=es`;
       cat.servicios.unshift(uno);
     });
     const zona = p.$('[data-tienda-hub="iruya_2d"]');
