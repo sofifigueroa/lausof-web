@@ -822,6 +822,17 @@ test('el bloque: el contador inerte en el HTML, la región viva vacía de precio
   assert.strictEqual((sinEstilos(cuatro).match(/data-tienda-controles/g) || []).length, 1);
 });
 
+test('mientras carga, sólo reserva la zona de precio la tarjeta de un servicio con precio publicado', async () => {
+  const esqueletos = (html) => [...html.matchAll(/<article class="card tienda-card tienda-esqueleto( tienda-esqueleto-corto)?"[\s\S]*?<\/article>/g)].map((m) => [Boolean(m[1]), m[0].includes('e-zona')]);
+  const conZona = [false, true];
+  const corto = [true, false];
+  assert.deepStrictEqual(esqueletos((await salida())['traslado-salta-cafayate.html']), [conZona, conZona, conZona]);
+  // El viaje del evento a medida, y los de la lista `consultar` del perfil.
+  assert.deepStrictEqual(esqueletos((await salida())['golf-torneos.html']), [conZona, corto]);
+  const consulta = await salida(perfilDemo({ consultar: ['spa_ida', 'spa_ida_vuelta'] }));
+  assert.deepStrictEqual(esqueletos(consulta['traslado-salta-san-pedro-de-atacama.html']), [corto, corto]);
+});
+
 test('un servicio que el catálogo no trae no dibuja tarjeta; si no queda ninguno, el bloque se oculta', async () => {
   const { config, ctx } = await ctxDe('traslado-salta-cafayate.html');
   const parcial = catalogo();
@@ -867,8 +878,10 @@ test('la leyenda del neto es gris y legible: al menos 4,5:1 sobre cada fondo (D1
   assert.match(css, /\.tienda-contador button\{width:44px;height:44px;/);
   assert.match(css, /\.tienda-contador input\{width:56px;height:44px;/);
   assert.match(css, /outline:2px solid var\(--navy\);outline-offset:2px/);
-  assert.match(css, /\.tienda-zona\{[^}]*min-height:118px/, 'la zona de precio tiene alto fijo (C10), el del esqueleto: 118 px (3e §10 Δ5)');
-  assert.match(css, /\.tienda-esqueleto \.e-zona\{height:118px\}/);
+  // La zona, el esqueleto y el hub vacío reservan el mismo alto (C10): nada se corre al llegar los precios.
+  assert.match(css, /\.tienda-zona\{[^}]*min-height:var\(--tienda-zona\)/);
+  assert.match(css, /\.tienda-esqueleto \.e-zona\{height:var\(--tienda-zona\)\}/);
+  assert.match(css, /\.tienda-hub:empty\{min-height:calc\(var\(--tienda-zona\) \+ \d+px\)\}/);
   assert.doesNotMatch(css, /tienda-moneda|tienda-chips|tienda-chip-m|tienda-chip-v|tienda-nota|tienda-aprox|data-moneda/, 'sin estilos de la moneda');
 });
 

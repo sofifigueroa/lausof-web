@@ -260,8 +260,9 @@ export function ponerZonas(html, archivo) {
 
 /* ---- el contenido de cada zona ------------------------------------------ */
 
-const esqueleto = (n) => Array.from({ length: Math.min(Math.max(n, 1), 3) }, () =>
-  '<article class="card tienda-card tienda-esqueleto" aria-hidden="true"><div class="card-body"><span class="e e-titulo"></span><span class="e"></span><span class="e e-zona"></span><span class="e e-linea"></span><span class="e e-boton"></span></div></article>').join('');
+/** Una tarjeta por servicio, hasta tres; la de un servicio sin precio publicado no reserva la zona de precio. */
+const esqueleto = (servicios, sinPrecio) => servicios.slice(0, 3).map((s) =>
+  `<article class="card tienda-card tienda-esqueleto${sinPrecio(s) ? ' tienda-esqueleto-corto' : ''}" aria-hidden="true"><div class="card-body"><span class="e e-titulo"></span><span class="e"></span>${sinPrecio(s) ? '' : '<span class="e e-zona"></span>'}<span class="e e-linea"></span><span class="e e-boton"></span></div></article>`).join('');
 
 /**
  * «Personas − 2 +», dibujado inerte hasta que el catálogo responde (3c §5,
@@ -295,7 +296,8 @@ const chipTitulo = (idioma, chipDemo) => (chipDemo ? ` <span class="tienda-chip"
 
 function seccionBloque({ idioma, kicker, titulo: h2, servicios, indice, wa, chipDemo, consultar = [] }) {
   const id = indice === 0 ? 'precios' : `precios-${indice + 1}`;
-  const conPrecio = servicios.some((s) => SERVICIOS[s.clave].unidad !== null && !consultar.includes(s.clave));
+  const sinPrecio = (s) => SERVICIOS[s.clave].unidad === null || consultar.includes(s.clave);
+  const conPrecio = !servicios.every(sinPrecio);
   // El bloque principal lleva título, contador y renglón final; el
   // secundario (la 4x4 mensual para empresas) es sólo su tarjeta, bajo la
   // sección que la presenta, y sigue al contador del principal.
@@ -311,7 +313,7 @@ function seccionBloque({ idioma, kicker, titulo: h2, servicios, indice, wa, chip
   return `
   <section class="block tienda${indice === 0 ? '' : ' tienda-secundario'}" id="${id}" ${rotulo}${conPrecio ? ' data-tienda-con-precio' : ''}>
     <div class="wrap">${cabecera}
-      <div class="cards tienda-cards" data-tienda-bloque="${indice}" aria-busy="true">${esqueleto(servicios.length)}</div>${indice === 0 ? sinScript({ idioma, wa }) : ''}${mas}
+      <div class="cards tienda-cards" data-tienda-bloque="${indice}" aria-busy="true">${esqueleto(servicios, sinPrecio)}</div>${indice === 0 ? sinScript({ idioma, wa }) : ''}${mas}
     </div>
   </section>
   `;

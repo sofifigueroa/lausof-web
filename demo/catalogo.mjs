@@ -23,8 +23,10 @@
 
    Un almacén colgado no retiene la respuesta: una lectura que tarda más de
    ALMACEN_MAXIMO_MS cuenta como vacía, y las escrituras van por `seguir`
-   (context.waitUntil de Netlify), que las termina después de responder. Lo más
-   que se tarda son tres lecturas del almacén y un pedido: 6,5 s.
+   (context.waitUntil de Netlify), que las termina después de responder: Netlify
+   sostiene la función sólo hasta que esa promesa se cumple, así que cada
+   escritura tiene su propio plazo, GUARDAR_MAXIMO_MS, y no el de las lecturas.
+   Lo más que se tarda en responder son tres lecturas y un pedido: 6,5 s.
 
    `responder` recibe el reloj, el pedido y el almacén: los tests la corren con
    Node, sin red (tests/catalogo-copia.test.js).
@@ -39,6 +41,7 @@ export const VIDA_MS = 24 * 60 * 60 * 1000;
 export const PAUSA_MS = 2 * 60 * 1000;
 export const TIEMPO_MAXIMO_MS = 5000; // con las lecturas del almacén, menos que los 8 s que espera js/tienda.js
 export const ALMACEN_MAXIMO_MS = 500;
+export const GUARDAR_MAXIMO_MS = 3000;
 
 const versionDe = (json) => {
   const t = json.tarifario;
@@ -75,16 +78,16 @@ const rechazo = (status, extra = {}) => new Response(null, { status, headers: { 
 // El almacén: tres clases de entrada en la Cache API, con direcciones que no
 // existen en el sitio. Si el almacén (o su promesa) falla o se cuelga, se sigue sin él.
 const claveDe = (nombre) => `${ORIGEN}/copia/${nombre}`;
-const conLimite = (usar) => {
+const conLimite = (ms, usar) => {
   let reloj;
-  const limite = new Promise((listo) => { reloj = setTimeout(listo, ALMACEN_MAXIMO_MS, null); });
+  const limite = new Promise((listo) => { reloj = setTimeout(listo, ms, null); });
   return Promise.race([usar().catch(() => null), limite]).finally(() => clearTimeout(reloj));
 };
-const leer = (almacen, nombre) => conLimite(async () => {
+const leer = (almacen, nombre) => conLimite(ALMACEN_MAXIMO_MS, async () => {
   const r = await (await almacen).match(claveDe(nombre));
   return r ? r.json() : null;
 });
-const guardar = (almacen, nombre, valor, ms) => conLimite(async () => {
+const guardar = (almacen, nombre, valor, ms) => conLimite(GUARDAR_MAXIMO_MS, async () => {
   await (await almacen).put(claveDe(nombre), new Response(JSON.stringify(valor), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${Math.round(ms / 1000)}` } }));
 });
 

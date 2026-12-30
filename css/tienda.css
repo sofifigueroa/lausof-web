@@ -52,10 +52,17 @@
 .tienda-contador button[aria-disabled="true"]{color:#a9b0bf;background:#f4f6fa;cursor:default}
 .tienda-contador button:focus-visible,.tienda-contador input:focus-visible{outline:2px solid var(--navy);outline-offset:2px;position:relative;z-index:1}
 
-/* La zona de precio de una tarjeta (3c §2.3): alto fijo, así un cambio de
-   tramo, la línea por persona o el presupuesto no mueven nada. Sólo pesos
-   (3e §5 A): 118 px, el alto del esqueleto (e-zona). */
-.tienda-zona{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border);padding-top:9px;min-height:118px}
+/* La zona de precio de una tarjeta (3c §2.3) reserva lo que ocupa el precio:
+   personas, total y neto, medido a 390 y 1440 px; en inglés y portugués el neto
+   va en dos renglones. El esqueleto y el hub vacío reservan lo mismo, así nada
+   se corre cuando llegan los precios. La línea por persona (elecciones.porPersona,
+   apagada en la copia de Foursa) suma su alto sólo donde se muestra. */
+:root{--tienda-zona:78px}
+:root:is(:lang(en),:lang(pt)){--tienda-zona:94px}
+.tienda-zona{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border);padding-top:9px;min-height:var(--tienda-zona)}
+/* sin precio publicado no hay montos que esperar ni línea del vehículo */
+.tienda-zona:has(.tienda-sin-precio){min-height:0}
+.card .tienda-zona:has(.tienda-sin-precio) + p.tienda-info[hidden]{display:none}
 /* sin montos no queda un hueco: el aviso de arriba dice por qué (js/tienda.js, avisarSinPrecios) */
 .tienda-zona:empty{display:none}
 .tienda-tramo{font-size:.82rem;font-weight:700;color:var(--ink-mid)}
@@ -72,10 +79,11 @@
 .tienda-error .card-body p{color:var(--ink)}
 
 /* mientras carga: el mismo alto que las tarjetas cargadas, así nada se corre */
-.tienda-esqueleto .card-body{min-height:300px}
+.tienda-esqueleto .card-body{min-height:calc(var(--tienda-zona) + 182px)}
+.tienda-esqueleto-corto .card-body{min-height:179px}
 .tienda-esqueleto .e{display:block;height:12px;border-radius:3px;background:linear-gradient(90deg,#e8ecf3,#f4f6fa,#e8ecf3)}
 .tienda-esqueleto .e-titulo{height:18px;width:60%}
-.tienda-esqueleto .e-zona{height:118px}
+.tienda-esqueleto .e-zona{height:var(--tienda-zona)}
 .tienda-esqueleto .e-linea{height:16px}
 .tienda-esqueleto .e-boton{height:46px;margin-top:auto}
 /* Sin JavaScript: ni contador ni esqueleto; el <noscript> trae el estado de error (3c §5). */
@@ -119,6 +127,8 @@ h2 .tienda-chip{font-size:.72rem;transform:translateY(-2px)}
 #circuitos .tienda-controles{margin-top:18px}
 .tienda-hub{display:flex;flex-direction:column;gap:8px}
 .tienda-hub .btn{width:100%}
+/* hasta que llegan los precios: la zona, la línea del vehículo (dos renglones), el botón y sus espacios */
+.tienda-hub:empty{min-height:calc(var(--tienda-zona) + 112px)}
 
 .tienda[hidden],.tienda-hub[hidden],.tienda-cabeza[hidden],.tienda-mas[hidden]{display:none}
 

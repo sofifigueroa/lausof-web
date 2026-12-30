@@ -43,6 +43,7 @@ async function copia({ almacenRoto = false, colgado = [] } = {}) {
       async put(clave, r) {
         if (almacenRoto) throw new Error('sin almacén');
         if (colgado.includes('guardar')) return nunca;
+        if (c.demoraAlGuardar) await new Promise((listo) => { setTimeout(listo, c.demoraAlGuardar); });
         const [, s] = r.headers.get('cache-control').match(/^max-age=(\d+)$/);
         entradas.set(clave, { texto: await r.text(), vence: c.t + Number(s) * 1000 });
       },
@@ -196,6 +197,21 @@ test('un almacén colgado no retiene la respuesta: la lectura cuenta como vacía
     assert.ok(ms < lecturas * ALMACEN_MAXIMO_MS + 400, `${colgado}, ${estado}: ${Math.round(ms)} ms`);
     await Promise.all(c.escrituras); // cada escritura colgada también se suelta: no deja la función abierta
   }));
+});
+
+test('una escritura más lenta que el plazo de lectura se sostiene hasta que queda guardada, sin demorar la respuesta', async () => {
+  const { ALMACEN_MAXIMO_MS } = await modulo;
+  const c = await copia({ colgado: ['nada'] }); // abrir() no espera las escrituras
+  c.demoraAlGuardar = 2 * ALMACEN_MAXIMO_MS;
+  const desde = performance.now();
+  assert.strictEqual((await c.abrir()).estado, 'vivo');
+  assert.ok(performance.now() - desde < ALMACEN_MAXIMO_MS, 'la respuesta no espera a la escritura');
+  assert.strictEqual(c.entradas.size, 0);
+  // Netlify corta la función cuando se cumple lo que recibió waitUntil: en ese momento ya tiene que estar todo guardado.
+  await Promise.all(c.escrituras);
+  assert.strictEqual(c.entradas.size, 3, 'el catálogo, su versión y la pausa');
+  c.demoraAlGuardar = 0;
+  assert.strictEqual((await c.abrir()).estado, 'guardado');
 });
 
 test('una sola dirección, sólo GET, sólo es, en o pt, y nada del visitante viaja a Apacheta', async () => {
