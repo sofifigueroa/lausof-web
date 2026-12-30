@@ -46,7 +46,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { PAGINAS, HUB, SERVICIOS, UNIDADES, ofertaDe, idiomaDe } from './tienda-mapa.mjs';
+import { PAGINAS, HUB, SERVICIOS, UNIDADES, UNIDADES_HEAD, ofertaDe, idiomaDe } from './tienda-mapa.mjs';
 import { TEXTOS, texto } from './tienda-textos.mjs';
 import { eleccionesDe, porPersonaEn } from './tienda-elecciones.mjs';
 import { version } from './versiones.mjs';
@@ -256,11 +256,12 @@ export function ponerZonas(html, archivo) {
     let desde = 0;
     for (const [de] of UNIDADES[archivo]) {
       const main = out.slice(out.indexOf('<main'), out.indexOf('</main>'));
-      if (main.split(de).length !== 2) throw new Error(`${archivo}: «${de}» aparece ${main.split(de).length - 1} veces en <main> (se esperaba 1)`);
-      const en = out.indexOf(de, out.indexOf('<main'));
-      if (en < desde) throw new Error(`${archivo}: «${de}» no está en el orden de UNIDADES`);
+      const veces = UNIDADES[archivo].filter(([otra]) => otra === de).length;
+      if (main.split(de).length !== veces + 1) throw new Error(`${archivo}: «${de}» aparece ${main.split(de).length - 1} veces en <main> (se esperaba ${veces})`);
+      const en = out.indexOf(de, Math.max(desde, out.indexOf('<main')));
+      if (en < 0) throw new Error(`${archivo}: «${de}» no está en el orden de UNIDADES`);
       out = `${out.slice(0, en)}${ABRE('unidad')}${de}${CIERRA}${out.slice(en + de.length)}`;
-      desde = en;
+      desde = en + ABRE('unidad').length + de.length;
     }
   }
   if (falta('pie')) {
@@ -413,6 +414,23 @@ const entradaDe = ({ clave, tramos }, consultar = []) => ({
   clave, nombre: SERVICIOS[clave].nombre, unidad: SERVICIOS[clave].unidad, tramos: tramos || null, ...(consultar.includes(clave) ? { consultar: true } : {}),
 });
 
+/**
+ * Las frases de UNIDADES_HEAD, en todo el <head>. No llevan zona: un comentario
+ * no cabe en un <title>, un atributo ni un JSON-LD. Pura.
+ */
+function conUnidadesEnHead(html, archivo) {
+  const fin = html.indexOf('</head>');
+  let head = html.slice(0, fin);
+  for (const [de, a] of UNIDADES_HEAD[archivo] || []) {
+    if (/[<>&"\\]/.test(a)) throw new Error(`${archivo}: «${a}» necesita escaparse en <head>`);
+    if (!head.includes(de)) throw new Error(`${archivo}: «${de}» no está en <head>`);
+    head = head.split(de).join(a);
+  }
+  return head + html.slice(fin);
+}
+
+const conVitrinaEn = (p, archivo) => Boolean(p.sitio && p.elecciones.idiomas.includes(idiomaDe(archivo)));
+
 /** El contenido de cada zona de una página con un perfil activo. Puro. */
 export function contenidos(html, archivo, p) {
   const idioma = idiomaDe(archivo);
@@ -421,7 +439,7 @@ export function contenidos(html, archivo, p) {
   // Una página cuyos servicios se consultan todos no promete precio ni reserva:
   // sin línea ni botón en el encabezado y con la barra de hoy.
   if (o && p.consultar.length && o.bloques[0].servicios.every((s) => p.consultar.includes(s.clave))) o = { ...o, tipo: 'presupuesto', cabeza: null, barra: false };
-  const conVitrina = p.sitio && p.elecciones.idiomas.includes(idioma);
+  const conVitrina = conVitrinaEn(p, archivo);
   const esHub = HUB.paginas[idioma] === archivo;
   const usaEstilos = p.sitio || (p.app && p.clave);
   if (usaEstilos) c.estilos = hoja();
@@ -504,11 +522,12 @@ export function transformarPagina(entrada, archivo, p) {
   const c = contenidos(html, archivo, p);
   if (!Object.keys(c).length) return entrada; // nada que poner (sin SITIO ni chat): la página queda como está
   const usados = {};
-  return html.replace(ZONA_RE, (_, nombre, dentro) => {
+  const llena = html.replace(ZONA_RE, (_, nombre, dentro) => {
     let valor = c[nombre];
     if (Array.isArray(valor)) { usados[nombre] = (usados[nombre] || 0) + 1; valor = valor[usados[nombre] - 1]; }
     return `${ABRE(nombre)}${valor || dentro}${CIERRA}`;
   });
+  return conVitrinaEn(p, archivo) ? conUnidadesEnHead(llena, archivo) : llena;
 }
 
 /** Las páginas del sitio dentro de `raiz`: la raíz, en/ y pt/. */

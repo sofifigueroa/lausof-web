@@ -856,6 +856,25 @@ test('unidadesDistintas nombra los servicios cuya unidad por personas ya no es l
   assert.deepStrictEqual(unidadesDistintas({ servicios: [{ clave: 'a', precio: { tramos: tramos(4) } }, { clave: 'b', precio: { tramos: tramos(3) } }, { clave: 'c', precio: null }] }), ['b']);
 });
 
+test('la unidad que dicen los textos cambia en <main> y en <head>, y ninguna frase de www queda en la copia', async () => {
+  const { UNIDADES, UNIDADES_HEAD } = await cargar();
+  const out = await salida();
+  const partes = (html) => { const fin = html.indexOf('</head>'); return { head: html.slice(0, fin), main: html.slice(html.indexOf('<main'), html.indexOf('</main>')) }; };
+  for (const [mapa, parte] of [[UNIDADES, 'main'], [UNIDADES_HEAD, 'head']]) {
+    for (const [archivo, pares] of Object.entries(mapa)) {
+      const antes = partes(paginas[archivo])[parte];
+      const despues = partes(out[archivo])[parte];
+      for (const [de, a] of pares) {
+        assert.ok(antes.includes(de) && !despues.includes(de), `${archivo} <${parte}>: «${de}»`);
+        assert.ok(despues.includes(a), `${archivo} <${parte}>: falta «${a}»`);
+      }
+    }
+  }
+  for (const archivo of Object.keys(UNIDADES_HEAD)) {
+    for (const [, ld] of partes(out[archivo]).head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => JSON.parse(ld), archivo);
+  }
+});
+
 test('un servicio que el catálogo no trae no dibuja tarjeta; si no queda ninguno, el bloque se oculta', async () => {
   const { config, ctx } = await ctxDe('traslado-salta-cafayate.html');
   const parcial = catalogo();
