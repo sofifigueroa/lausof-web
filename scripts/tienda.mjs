@@ -24,6 +24,8 @@
      bloque-2  la 4x4 mensual para empresas, después de su sección
      destinos  el título de los circuitos del hub: «Destinos» (D11)
      hub-controles  bajo la bajada del hub: «Personas» (3c §3)
+     hub-linea la línea de las tarjetas del hub que reservan un servicio más
+               preciso que el viaje a pedido de www (HUB.lineas)
      hub       cada tarjeta de circuito del hub de turismo
      barra     después de la barra del teléfono: WhatsApp · Reservar
      pie       fila legal del pie: «Botón de arrepentimiento», sólo si el
@@ -177,7 +179,7 @@ export function zonasDe(archivo) {
   const lista = ['estilos'];
   if (o && o.cabeza) lista.push('cabeza', 'ir');
   if (o) o.bloques.forEach((_, i) => lista.push(i === 0 ? 'bloque' : `bloque-${i + 1}`));
-  if (Object.values(HUB.paginas).includes(archivo)) lista.push('destinos', 'hub-controles', ...HUB.circuitos.map(() => 'hub'));
+  if (Object.values(HUB.paginas).includes(archivo)) lista.push('destinos', 'hub-controles', ...HUB.circuitos.flatMap((clave) => (HUB.lineas[clave] ? ['hub-linea', 'hub'] : ['hub'])));
   lista.push('pie');
   if (o && o.barra) lista.push('barra');
   lista.push('scripts');
@@ -236,6 +238,12 @@ export function ponerZonas(html, archivo) {
       const ruta = tramo.indexOf('<a class="ruta-link"');
       const en = inicio + (ruta >= 0 ? ruta : tramo.lastIndexOf('</div>'));
       out = insertarEn(out, en, `${vacia('hub')}\n            `);
+      if (!HUB.lineas[HUB.circuitos[i]]) continue;
+      // La zona envuelve la línea de hoy, que queda si la vitrina no la llena.
+      const linea = tramo.match(/<\/h3>[\s\S]*?<p>([^<]+)<\/p>/);
+      if (!linea) throw new Error(`${archivo}: la tarjeta ${HUB.circuitos[i]} no tiene su línea`);
+      const fin = inicio + linea.index + linea[0].length - '</p>'.length;
+      out = `${out.slice(0, fin - linea[1].length)}${ABRE('hub-linea')}${linea[1]}${CIERRA}${out.slice(fin)}`;
     }
   }
   if (falta('pie')) {
@@ -439,6 +447,7 @@ export function contenidos(html, archivo, p) {
   if (esHub && conVitrina) {
     c.destinos = `${escapar(texto(idioma, 'tienda.hub.titulo'))}${chipTitulo(idioma, p.chipDemo)}`;
     c['hub-controles'] = `\n      ${controles({ idioma, sufijo: 'destinos' })}${vivo(idioma)}`;
+    c['hub-linea'] = HUB.circuitos.filter((clave) => HUB.lineas[clave]).map((clave) => escapar(HUB.lineas[clave][idioma]));
     c.hub = HUB.circuitos.map((clave) => `<div class="tienda-hub" data-tienda-hub="${clave}"></div>`);
     base.hub = HUB.circuitos.map((clave) => entradaDe({ clave }, p.consultar));
   }

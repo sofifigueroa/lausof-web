@@ -11,7 +11,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { paginas, pares, paresPt } = require('./util.js');
+const { paginas, pares, paresPt, sinComentarios } = require('./util.js');
 const t = require('../js/tienda.js');
 
 const raiz = path.join(__dirname, '..');
@@ -178,6 +178,21 @@ test('el hub de turismo: cada tarjeta de circuito lleva su zona de precio, en lo
   for (const archivo of Object.values(HUB.paginas)) {
     assert.deepStrictEqual([...out[archivo].matchAll(/data-tienda-hub="([^"]+)"/g)].map((m) => m[1]), HUB.circuitos, archivo);
     assert.ok(configDe(out[archivo]), `${archivo}: sin configuración`);
+  }
+});
+
+test('el hub: la línea de cada tarjeta dice la ruta del servicio que reserva, en los tres idiomas; www conserva la suya', async () => {
+  const { HUB } = await cargar();
+  const out = await salida();
+  const linea = (html, titulo) => sinComentarios(html).match(new RegExp(`<h3>${titulo}[^<]*</h3>\\s*<p>([^<]+)</p>`))[1];
+  for (const archivo of Object.values(HUB.paginas)) {
+    const salinas = linea(out[archivo], 'Salinas Grandes');
+    assert.match(salinas, /Purmamarca .*Cuesta de Lipán/, archivo);
+    assert.doesNotMatch(salinas, /San Antonio/, archivo);
+    assert.doesNotMatch(linea(out[archivo], 'Quebrada de Humahuaca'), /Hornocal/, `${archivo}: el Hornocal es otro servicio`);
+    // www vende el viaje a pedido: las dos rutas y el Hornocal siguen en su página.
+    assert.match(linea(paginas[archivo], 'Salinas Grandes'), /San Antonio de los Cobres/, archivo);
+    assert.match(linea(paginas[archivo], 'Quebrada de Humahuaca'), /Hornocal/, archivo);
   }
 });
 

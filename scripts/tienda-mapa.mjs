@@ -141,6 +141,22 @@ export const PAGINAS = Object.freeze({
 export const HUB = Object.freeze({
   paginas: { es: 'turismo.html', en: 'en/tours-and-transfers.html', pt: 'pt/passeios-e-traslados.html' },
   circuitos: ['cafayate', 'cachi', 'quebrada', 'salinas_purma', 'iruya_2d', 'sac_viaducto'], // Iruya: la tarjeta dice «En dos días»
+  // La línea de la tarjeta donde reserva un servicio más preciso que el viaje a
+  // pedido de www (scripts/tarjetas-datos.mjs): dice lo que dice el nombre del
+  // servicio. Salinas va por Purmamarca y Cuesta de Lipán, no por San Antonio
+  // de los Cobres; el Hornocal es otro servicio de la Quebrada.
+  lineas: {
+    quebrada: {
+      es: 'El cerro de los Siete Colores y los pueblos de la Quebrada.',
+      en: 'The Cerro de los Siete Colores and the villages of the gorge.',
+      pt: 'O Cerro de los Siete Colores e os povoados da Quebrada.',
+    },
+    salinas_purma: {
+      es: 'Por Purmamarca y la Cuesta de Lipán, en unidades preparadas para la altura.',
+      en: 'Through Purmamarca and the Cuesta de Lipán, in vehicles prepared for altitude.',
+      pt: 'Por Purmamarca e pela Cuesta de Lipán, em veículos preparados para a altitude.',
+    },
+  },
 });
 
 /** Idioma de un archivo del sitio por su carpeta. */
