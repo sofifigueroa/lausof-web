@@ -415,6 +415,16 @@
     return `<article class="card tienda-card tienda-error"><div class="card-body"><p>${t(ctx, 'tienda.estado.error')}</p><a class="btn btn-wa" href="${escapar(ctx.wa)}" target="_blank" rel="noopener">${t(ctx, 'tienda.estado.error_wa')}</a></div></article>`;
   }
 
+  /**
+   * El mismo aviso donde las tarjetas siguen (el hub, o un catálogo sin
+   * montos): una línea a la vista con la salida de hoy, WhatsApp. Va en la
+   * región viva, que está desde la carga: el lector la anuncia sin mover el foco.
+   */
+  function avisarSinPrecios(vivo, ctx) {
+    vivo.className = 'tienda-mas';
+    vivo.innerHTML = `<span>${t(ctx, 'tienda.estado.error')}</span><a class="walink" href="${escapar(ctx.wa)}" target="_blank" rel="noopener">${t(ctx, 'tienda.estado.error_wa')}</a>`;
+  }
+
   /** La línea de precio del encabezado para n personas, o null si no hay monto (4-textos §1). */
   function lineaCabeza(catalogo, cabeza, n, ctx) {
     const s = buscar(catalogo, cabeza);
@@ -554,6 +564,8 @@
       n: personasIniciales(leerGuardado(win, 'sessionStorage', GUARDA_PERSONAS), primerServicio),
     };
     const grupos = []; // { tarjetas: [{ nodo, s, e }], controles }
+    // Nada se anuncia al cargar: el «Cargando precios…» se va en silencio (3c §5), salvo que no haya precios.
+    for (const v of doc.querySelectorAll('[data-tienda-vivo]')) v.textContent = '';
 
     const apagarControles = (controles) => { if (controles) controles.caja.hidden = true; };
 
@@ -566,6 +578,7 @@
       const controles = controlesDe(seccion);
       if (!catalogo) {
         zona.innerHTML = estadoError(ctx);
+        if (controles) controles.vivo.textContent = ctx.textos['tienda.estado.error'];
         apagarControles(controles);
         if (mas) mas.hidden = true;
       } else {
@@ -592,6 +605,7 @@
         const nodos = [...zona.querySelectorAll('[data-tienda-tarjeta]')];
         grupos.push({ tarjetas: servs.map(({ s, e }, k) => ({ nodo: nodos[k], s, e })), controles: hecho.conTramos ? controles : null });
         if (!hecho.conTramos) apagarControles(controles);
+        if (controles && hecho.zonas.some((z) => z.tipo === 'sin_monto') && !hecho.conTramos) avisarSinPrecios(controles.vivo, ctx);
         if (i === 0) {
           const primero = buscar(catalogo, b.servicios[0]);
           primeroConPrecio = Boolean(primero && primero.precio);
@@ -619,7 +633,10 @@
       const controles = controlesDe(seccion);
       const conTramos = ctx.mostrarPrecios && tarjetas.some(({ s, e }) => tramosDe(s, e).length > 0);
       grupos.push({ tarjetas, controles: conTramos ? controles : null });
-      if (!conTramos) apagarControles(controles);
+      if (!conTramos) {
+        apagarControles(controles);
+        avisarSinPrecios(controles.vivo, ctx);
+      }
       if (montos && ctx.chips) {
         mostrarChip(seccion && seccion.querySelector('h2'), ctx);
       }
@@ -727,8 +744,6 @@
     }
 
     pintar();
-    // Nada se anuncia al cargar: el «Cargando precios…» se va en silencio (3c §5).
-    for (const v of doc.querySelectorAll('[data-tienda-vivo]')) v.textContent = '';
 
     // La barra con «Reservar» sólo si el primer servicio de la página tiene precio (3a §6.1).
     if (!primeroConPrecio) restaurarBarra(doc);

@@ -283,7 +283,7 @@ test('el catálogo no responde: el estado de error con WhatsApp, sin compra arma
   assert.strictEqual(p.$('[data-tienda-controles]').hidden, true);
   assert.strictEqual(p.$('[data-tienda-cabeza]').hidden, true);
   assert.strictEqual(p.$('[data-tienda-ir]').textContent, 'Ver opciones y reservar');
-  assert.strictEqual(p.vivo(), '');
+  assert.strictEqual(p.vivo(), 'Los precios no se pudieron mostrar en este momento.', 'el lector también lo oye');
 });
 
 test('un catálogo de producción en la demo: ningún monto, ni contador, ni PRUEBA (precios-host.js, 3b G10)', async () => {
@@ -580,6 +580,43 @@ test('foursa: con la lista de respaldo (sin montos) cada tarjeta queda con «Res
   }
   const sp = await abrirFoursa('traslado-salta-san-pedro-de-atacama.html', respaldo);
   assert.deepStrictEqual(sp.$$('[data-tienda-accion]').map((a) => a.textContent), Array(2).fill('Consultar por WhatsApp'));
+});
+
+test('foursa: sin precios en turismo, un aviso a la vista con WhatsApp, en los tres idiomas; las tarjetas siguen y el foco no se mueve', async () => {
+  const { sinMontos } = await import('../demo/catalogo.mjs');
+  const respaldo = (cat) => { Object.assign(cat, sinMontos({ ...cat, empresa: { slug: 'foursa', nombre: 'Foursa' } })); };
+  const dice = {
+    'turismo.html': ['Los precios no se pudieron mostrar en este momento.', 'Consultar por WhatsApp'],
+    'en/tours-and-transfers.html': ["Prices couldn't be shown right now.", 'Message us on WhatsApp'],
+    'pt/passeios-e-traslados.html': ['Não foi possível mostrar os preços agora.', 'Falar pelo WhatsApp'],
+  };
+  const avisoDe = (p) => p.campo().closest('section').querySelector('[data-tienda-vivo]');
+  const revisar = (p, [mensaje, boton], caso) => {
+    const aviso = avisoDe(p);
+    assert.strictEqual(aviso.querySelector('span')?.textContent, mensaje, caso);
+    assert.strictEqual(aviso.querySelector('a').textContent, boton, caso);
+    assert.strictEqual(new URL(aviso.querySelector('a').href).host, 'wa.me', caso);
+    assert.ok(!aviso.classList.contains('tienda-sr'), `${caso}: a la vista`);
+    assert.strictEqual(aviso.getAttribute('aria-live'), 'polite', caso);
+    assert.strictEqual(p.doc.activeElement, p.doc.body, `${caso}: el foco no se mueve`);
+  };
+  for (const [archivo, textos] of Object.entries(dice)) {
+    // Ningún pedido contestado: quedan la foto, la línea y el enlace de cada tarjeta.
+    const caido = await abrirFoursa(archivo, undefined, { colgados: 2 });
+    revisar(caido, textos, `${archivo}, sin catálogo`);
+    assert.strictEqual(caido.$$('.card.circuito a.ruta-link').length, 6, archivo);
+    // La lista de respaldo: cada tarjeta conserva «Reservar».
+    const sinPrecios = await abrirFoursa(archivo, respaldo);
+    revisar(sinPrecios, textos, `${archivo}, sin montos`);
+    assert.strictEqual(sinPrecios.$$('[data-tienda-hub]:not([hidden]) [data-tienda-accion]').length, 6, archivo);
+    // Con precios no hay aviso, tampoco para un grupo que se pide a medida.
+    for (const personas of ['2', '60']) {
+      const bien = await abrirFoursa(archivo, undefined, { antes: (w) => w.sessionStorage.setItem('lausof.personas', personas) });
+      assert.strictEqual(avisoDe(bien).textContent, '', `${archivo}, ${personas} personas`);
+    }
+  }
+  // Una página de destino con la lista de respaldo lleva el mismo aviso.
+  revisar(await abrirFoursa('traslado-salta-cafayate.html', respaldo), dice['turismo.html'], 'destino');
 });
 
 test('Iruya: la tarjeta que dice «En dos días» ofrece y reserva «Iruya en 2 días», en los tres idiomas', async () => {

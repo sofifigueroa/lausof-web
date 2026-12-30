@@ -56,6 +56,8 @@
    tramo, la línea por persona o el presupuesto no mueven nada. Sólo pesos
    (3e §5 A): 118 px, el alto del esqueleto (e-zona). */
 .tienda-zona{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border);padding-top:9px;min-height:118px}
+/* sin montos no queda un hueco: el aviso de arriba dice por qué (js/tienda.js, avisarSinPrecios) */
+.tienda-zona:empty{display:none}
 .tienda-tramo{font-size:.82rem;font-weight:700;color:var(--ink-mid)}
 .tienda-total{font-size:1.45rem;font-weight:800;color:var(--ink);line-height:1.15}
 .tienda-total small{font-size:.82rem;font-weight:700;color:var(--ink-mid)}
