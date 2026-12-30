@@ -36,7 +36,7 @@ export const SERVICIOS = Object.freeze({
   tren_combo: S('tren', 'Tren a las Nubes «Solo Tren» + traslado privado (pasaje aparte)'),
   salta_jujuy: S('traslado', 'Salta – San Salvador de Jujuy (un tramo)'),
   aeropuerto: S('traslado', 'Aeropuerto – centro de Salta (un tramo)'),
-  // Con permiso de viaje por salida: el renglón dice con cuánta anticipación se reserva.
+  // Internacionales: el renglón dice con cuánta anticipación se reserva.
   spa_ida: S('internacional', 'Salta – San Pedro de Atacama, solo ida'),
   spa_ida_vuelta: S('internacional_varios_dias', 'Salta – San Pedro de Atacama, ida y vuelta con un día libre'),
   uyuni_ida: S('traslado', 'Salta – Uyuni (pueblo), solo ida; el salar con operador boliviano, aparte'),

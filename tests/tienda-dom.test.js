@@ -562,7 +562,7 @@ test('foursa: un servicio a consultar va sin precio ni «Reservar», con WhatsAp
   assert.deepStrictEqual(uyuni.$$('[data-tienda-accion]').map((a) => a.textContent), ['Consultar por WhatsApp']);
 });
 
-test('foursa: los viajes con permiso por salida muestran precio, la línea sin impuestos nacionales, «Reservar» y con cuánta anticipación, sin decir «IVA incluido», en cada página que los ofrece; sin montos, la anticipación sigue a la vista', async () => {
+test('foursa: los viajes internacionales que se reservan muestran precio, la línea sin impuestos nacionales, «Reservar» y con cuánta anticipación, sin decir «IVA incluido», en cada página que los ofrece; sin montos, la anticipación sigue a la vista', async () => {
   const { PAGINAS } = await import('../scripts/tienda-mapa.mjs');
   const { sinMontos } = await import('../demo/catalogo.mjs');
   const CLAVES = ['spa_ida', 'spa_ida_vuelta'];

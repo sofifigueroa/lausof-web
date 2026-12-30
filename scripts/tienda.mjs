@@ -278,9 +278,9 @@ export function ponerZonas(html, archivo) {
 
 /* ---- el contenido de cada zona ------------------------------------------ */
 
-// El renglón de la anticipación suma dos líneas a la tarjeta cargada: el esqueleto las reserva
+// El renglón de la anticipación alarga la tarjeta cargada: el esqueleto las reserva
 // (px del cuerpo además de la zona de precio, medidos a 390 y 1440 px).
-const ALTO_CON_ANTICIPACION = { internacional: 215, internacional_varios_dias: 236 };
+const ALTO_CON_ANTICIPACION = { internacional: 195, internacional_varios_dias: 215 };
 const altoDe = (s) => { const px = ALTO_CON_ANTICIPACION[SERVICIOS[s.clave].unidad]; return px ? ` style="min-height:calc(var(--tienda-zona) + ${px}px)"` : ''; };
 
 /**
@@ -389,7 +389,7 @@ function barraNueva(html, archivo, idioma, elecciones) {
 
 /**
  * Los textos que js/tienda.js necesita en la página, con la leyenda del neto según la elección.
- * `conPrecio`: los servicios de la página que muestran precio. Si todos piden permiso, el aviso
+ * `conPrecio`: los servicios de la página que muestran precio. Si todos son internacionales, el aviso
  * de «sin precios» también dice la anticipación: ahí la tarjeta queda con «Reservar» y sin su
  * renglón.
  */

@@ -18,11 +18,11 @@
 // (4-textos §2.1); sin migas, su <h1>. Una página puede fijarlo con `titulo`
 // en tienda-mapa.mjs (la 4x4: «4x4 con chofer»).
 
-// Los viajes que piden permiso por salida (servicios `internacional…` del mapa).
+// Con cuánta anticipación se reservan los viajes internacionales (servicios `internacional…` del mapa).
 const CON_ANTICIPACION = {
-  es: 'Se reserva con al menos 72 horas de anticipación, por el permiso de viaje internacional.',
-  en: 'Booked at least 72 hours ahead, because of the international trip permit.',
-  pt: 'A reserva é feita com pelo menos 72 horas de antecedência, por causa da autorização de viagem internacional.',
+  es: 'Se reserva con al menos 72 horas de anticipación.',
+  en: 'Booked at least 72 hours ahead.',
+  pt: 'A reserva é feita com pelo menos 72 horas de antecedência.',
 };
 
 export const TEXTOS = Object.freeze({
