@@ -278,13 +278,18 @@ export function ponerZonas(html, archivo) {
 
 /* ---- el contenido de cada zona ------------------------------------------ */
 
+// El renglón de la anticipación suma dos líneas a la tarjeta cargada: el esqueleto las reserva
+// (px del cuerpo además de la zona de precio, medidos a 390 y 1440 px).
+const ALTO_CON_ANTICIPACION = { internacional: 215, internacional_varios_dias: 236 };
+const altoDe = (s) => { const px = ALTO_CON_ANTICIPACION[SERVICIOS[s.clave].unidad]; return px ? ` style="min-height:calc(var(--tienda-zona) + ${px}px)"` : ''; };
+
 /**
  * Una tarjeta por cada una que se va a dibujar: con otra cantidad, lo de abajo
  * salta al llegar los precios. La de un servicio sin precio publicado no
  * reserva la zona de precio.
  */
 const esqueleto = (servicios, sinPrecio) => servicios.map((s) =>
-  `<article class="card tienda-card tienda-esqueleto${sinPrecio(s) ? ' tienda-esqueleto-corto' : ''}" aria-hidden="true"><div class="card-body"><span class="e e-titulo"></span><span class="e"></span>${sinPrecio(s) ? '' : '<span class="e e-zona"></span>'}<span class="e e-linea"></span><span class="e e-boton"></span></div></article>`).join('');
+  `<article class="card tienda-card tienda-esqueleto${sinPrecio(s) ? ' tienda-esqueleto-corto' : ''}" aria-hidden="true"><div class="card-body"${sinPrecio(s) ? '' : altoDe(s)}><span class="e e-titulo"></span><span class="e"></span>${sinPrecio(s) ? '' : '<span class="e e-zona"></span>'}<span class="e e-linea"></span><span class="e e-boton"></span></div></article>`).join('');
 
 /**
  * «Personas − 2 +», dibujado inerte hasta que el catálogo responde (3c §5,
@@ -382,12 +387,18 @@ function barraNueva(html, archivo, idioma, elecciones) {
   return `\n<div class="${correo ? 'wa-bar tres' : 'wa-bar'}" aria-label="${aria}" data-tienda-barra>${correo}\n  ${botonWa}\n  ${reservar}\n</div>\n`;
 }
 
-/** Los textos que js/tienda.js necesita en la página, con la leyenda del neto según la elección. */
-function textosDePagina(idioma, elecciones) {
+/**
+ * Los textos que js/tienda.js necesita en la página, con la leyenda del neto según la elección.
+ * `conPrecio`: los servicios de la página que muestran precio. Si todos piden permiso, el aviso
+ * de «sin precios» también dice la anticipación: ahí la tarjeta queda con «Reservar» y sin su
+ * renglón.
+ */
+function textosDePagina(idioma, elecciones, conPrecio = []) {
   const propios = { ...TEXTOS[idioma] };
   if (idioma !== 'es' && elecciones.netoEtiqueta === 'traduccion') propios['tienda.neto'] = propios['tienda.neto_traduccion'];
   delete propios['tienda.neto_traduccion'];
   delete propios['pie.arrepentimiento'];
+  if (conPrecio.length && conPrecio.every((s) => SERVICIOS[s.clave].unidad.startsWith('internacional'))) propios['tienda.estado.error'] += ` ${propios['tienda.card.unidad.internacional']}`;
   return propios;
 }
 
@@ -452,6 +463,7 @@ export function contenidos(html, archivo, p) {
   const chat = p.app && p.clave ? `${p.app}/asistente/${p.clave}/boton.js` : null;
 
   const wa = hrefDe(barraDe(html), 'btn-wa') || 'https://wa.me/5493875269009';
+  const conPrecio = o ? o.bloques[0].servicios.filter((s) => SERVICIOS[s.clave] && SERVICIOS[s.clave].unidad !== null && !p.consultar.includes(s.clave)) : [];
   const base = {
     sitio: p.sitio, empresa: p.empresa, idioma, desde: rutaDe(archivo), wa,
     chat: Boolean(p.app && p.clave),
@@ -460,7 +472,7 @@ export function contenidos(html, archivo, p) {
     ...(p.preciosReales ? { preciosReales: true } : {}),
     ...(p.catalogoPropio ? { catalogoPropio: true } : {}),
     ...(p.volver ? {} : { volver: false }),
-    textos: textosDePagina(idioma, p.elecciones),
+    textos: textosDePagina(idioma, p.elecciones, conPrecio),
     bloques: [], cabeza: null, hub: null,
   };
 
@@ -494,7 +506,7 @@ export function contenidos(html, archivo, p) {
     c.hub = HUB.circuitos.map((clave) => `<div class="tienda-hub" data-tienda-hub="${clave}"></div>`);
     base.hub = HUB.circuitos.map((clave) => entradaDe({ clave }, p.consultar));
   }
-  if (UNIDADES[archivo] && conVitrina) c.unidad = UNIDADES[archivo].map(([, a]) => escapar(a));
+  if (UNIDADES[archivo] && conVitrina) c.unidad = UNIDADES[archivo].map(([, a]) => escapar(a).replace(/&lt;(\/?b)&gt;/g, '<$1>')); // sólo <b> pasa como etiqueta
   if ((o || esHub) && conVitrina) {
     scripts.push(`<script type="application/json" id="tienda-config">${jsonEnHTML(base)}</script>`);
     despues.push(...VITRINA_JS());

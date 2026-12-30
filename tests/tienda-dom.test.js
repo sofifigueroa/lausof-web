@@ -544,7 +544,10 @@ test('foursa: «Reservar» lleva la página a la que se vuelve, sin la llave, en
 
 test('foursa: un servicio a consultar va sin precio ni «Reservar», con WhatsApp, y la página no promete precios', async () => {
   for (const archivo of ['traslado-salta-san-pedro-de-atacama.html', 'viajes-internacionales.html']) {
-    const p = await abrirFoursa(archivo, (cat) => { cat.servicios = cat.servicios.filter((s) => s.clave !== 'uyuni_ida'); });
+    const p = await abrirFoursa(archivo, (cat, perfil) => {
+      cat.servicios = cat.servicios.filter((s) => s.clave !== 'uyuni_ida');
+      perfil.tienda.consultar = ['spa_ida', 'spa_ida_vuelta', 'uyuni_ida'];
+    });
     const botones = p.$$('[data-tienda-accion]');
     assert.deepStrictEqual(botones.map((a) => a.textContent), Array(2).fill('Consultar por WhatsApp'), archivo);
     assert.ok(botones.every((a) => new URL(a.href).host === 'wa.me'), archivo);
@@ -554,6 +557,42 @@ test('foursa: un servicio a consultar va sin precio ni «Reservar», con WhatsAp
   // Control en rojo: sin la lista, los mismos servicios muestran precio y compra.
   const sin = await abrirFoursa('traslado-salta-san-pedro-de-atacama.html', (cat, perfil) => { perfil.tienda.consultar = []; });
   assert.deepStrictEqual(sin.$$('[data-tienda-accion]').map((a) => a.textContent), ['Reservar', 'Reservar']);
+  // Uyuni, con precio en el catálogo, sigue a consultar en el perfil vigente.
+  const uyuni = await abrirFoursa('traslado-salta-uyuni.html');
+  assert.deepStrictEqual(uyuni.$$('[data-tienda-accion]').map((a) => a.textContent), ['Consultar por WhatsApp']);
+});
+
+test('foursa: los viajes con permiso por salida muestran precio, la línea sin impuestos nacionales, «Reservar» y con cuánta anticipación, sin decir «IVA incluido», en cada página que los ofrece; sin montos, la anticipación sigue a la vista', async () => {
+  const { PAGINAS } = await import('../scripts/tienda-mapa.mjs');
+  const { sinMontos } = await import('../demo/catalogo.mjs');
+  const CLAVES = ['spa_ida', 'spa_ida_vuelta'];
+  // El neto de estos dos es su total, como en el catálogo vivo.
+  const comoVivo = (cat) => {
+    for (const s of cat.servicios) if (CLAVES.includes(s.clave)) for (const x of s.precio.tramos) x.neto_texto = x.total_texto;
+    return cat;
+  };
+  const INCLUIDO = /\bIVA\b|\bVAT\b|(impuestos?|tax(es)?|impostos?) (inclu|inclus)|inclu\w* (de )?(impuestos?|tax|impostos?)/i;
+  const lista = Object.entries(PAGINAS).filter(([, o]) => o.bloques[0].servicios.some((s) => CLAVES.includes(s.clave)))
+    .flatMap(([es, o]) => [es, o.en, o.pt].filter(Boolean));
+  assert.strictEqual(lista.length, 5);
+  for (const archivo of lista) {
+    const p = await abrirFoursa(archivo, comoVivo);
+    const tarjetas = p.$$('[data-tienda-tarjeta]').filter((a) => a.querySelector('.tienda-total'));
+    assert.deepStrictEqual(tarjetas.map((a) => new URL(a.querySelector('.btn-reservar').href).searchParams.get('servicio')), CLAVES, archivo);
+    for (const a of tarjetas) {
+      assert.match(a.querySelector('[data-tienda-info]:not([hidden])').textContent, /\b72 (horas|hours)\b/, archivo);
+      // La línea que lleva toda tarjeta: acá, el mismo monto que el total.
+      assert.match(a.querySelector('.tienda-neto').textContent, /^Precio sin impuestos nacionales\b.*: ARS/, archivo);
+      assert.ok(a.querySelector('.tienda-neto').textContent.endsWith(a.querySelector('.tienda-total').textContent.trim()), archivo);
+    }
+    p.$$('script').forEach((e) => e.remove());
+    assert.doesNotMatch(p.$('main').textContent, INCLUIDO, archivo);
+    // La lista de respaldo: quedan «Reservar» y el aviso, que dice la anticipación.
+    const respaldo = await abrirFoursa(archivo, (cat) => { Object.assign(cat, sinMontos({ ...cat, empresa: { slug: 'foursa', nombre: 'Foursa' } })); });
+    assert.strictEqual(respaldo.$$('.tienda-total').length, 0, archivo);
+    assert.strictEqual(respaldo.$$('[data-tienda-tarjeta] .btn-reservar').length, 2, archivo);
+    assert.match(respaldo.vivo(), /\b72 (horas|hours)\b/, archivo);
+  }
 });
 
 test('una página sin ningún servicio en el catálogo no deja un botón que lleve a un bloque oculto', async () => {
@@ -568,7 +607,7 @@ test('el tren: la línea que remite al chat sólo va donde hay chat', async () =
   assert.doesNotMatch(info(await abrirFoursa('traslado-tren-a-las-nubes.html')), /chat/);
 });
 
-test('foursa: con la lista de respaldo (sin montos) cada tarjeta queda con «Reservar», también en turismo; San Pedro sigue a consultar', async () => {
+test('foursa: con la lista de respaldo (sin montos) cada tarjeta queda con «Reservar», también en turismo', async () => {
   const { sinMontos } = await import('../demo/catalogo.mjs');
   const respaldo = (cat) => { Object.assign(cat, sinMontos({ ...cat, empresa: { slug: 'foursa', nombre: 'Foursa' } })); };
   for (const [archivo, n] of [['turismo.html', 6], ['traslado-salta-cafayate.html', 3]]) {
@@ -578,8 +617,6 @@ test('foursa: con la lista de respaldo (sin montos) cada tarjeta queda con «Res
     assert.ok(botones.every((a) => a.href.startsWith('https://getapacheta.com/empresa-inventada/reservar?servicio=')), archivo);
     assert.strictEqual(p.$$('.tienda-total, .tienda-error').filter((e) => !e.closest('noscript')).length, 0, archivo);
   }
-  const sp = await abrirFoursa('traslado-salta-san-pedro-de-atacama.html', respaldo);
-  assert.deepStrictEqual(sp.$$('[data-tienda-accion]').map((a) => a.textContent), Array(2).fill('Consultar por WhatsApp'));
 });
 
 test('foursa: sin precios en turismo, un aviso a la vista con WhatsApp, en los tres idiomas; las tarjetas siguen y el foco no se mueve', async () => {

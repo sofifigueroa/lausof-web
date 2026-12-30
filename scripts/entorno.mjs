@@ -141,7 +141,7 @@ PERFILES.foursa = {
     // Sin precio ni «Reservar», con «Consultar por WhatsApp». Encender uno = sacarlo de la lista,
     // pero no alcanza con que los precios coincidan: los motivos y quién da el sí están en
     // WEB-LANE-HANDOFF.md, «San Pedro de Atacama y Uyuni en la copia» (30/12/2026).
-    consultar: ['spa_ida', 'spa_ida_vuelta', 'uyuni_ida'],
+    consultar: ['uyuni_ida'],
     elecciones: { porPersona: 'nunca' },
   },
   pendientes: [],

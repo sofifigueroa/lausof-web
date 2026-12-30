@@ -36,8 +36,9 @@ export const SERVICIOS = Object.freeze({
   tren_combo: S('tren', 'Tren a las Nubes «Solo Tren» + traslado privado (pasaje aparte)'),
   salta_jujuy: S('traslado', 'Salta – San Salvador de Jujuy (un tramo)'),
   aeropuerto: S('traslado', 'Aeropuerto – centro de Salta (un tramo)'),
-  spa_ida: S('traslado', 'Salta – San Pedro de Atacama, solo ida'),
-  spa_ida_vuelta: S('varios_dias', 'Salta – San Pedro de Atacama, ida y vuelta con un día libre'),
+  // Con permiso de viaje por salida: el renglón dice con cuánta anticipación se reserva.
+  spa_ida: S('internacional', 'Salta – San Pedro de Atacama, solo ida'),
+  spa_ida_vuelta: S('internacional_varios_dias', 'Salta – San Pedro de Atacama, ida y vuelta con un día libre'),
   uyuni_ida: S('traslado', 'Salta – Uyuni (pueblo), solo ida; el salar con operador boliviano, aparte'),
   // Por día: el renglón lleva los km incluidos de la opción (4-textos §2.3, por_dia).
   charter_dia: S('por_dia', 'Vehículo con chofer a disposición (día, hasta 250 km)'),
@@ -166,7 +167,8 @@ export const HUB = Object.freeze({
 // avisa). Cada par: la frase de www y la de la vitrina. En UNIDADES, las de
 // <main>, en el orden de la página y una vez por cada vez que aparece; en
 // UNIDADES_HEAD, las de <head> (título, descripciones y JSON-LD), que cambian
-// en todos los lugares donde están.
+// en todos los lugares donde están. Los viajes internacionales llevan además acá
+// su respuesta de «¿Cuánto cuesta?» y lo que el viaje incluye.
 // Los eventos conservan su combi: son viajes de grupo, a medida.
 export const TRAMOS_DICHOS = '1-4 camioneta 4x4, 5-19 combi 19+1';
 const TRAMOS = {
@@ -197,7 +199,67 @@ const POR_GRUPO = {
   en: 'The vehicle depends on how many of you are traveling: up to 4 people, a 4x4 pickup; 5 to 19, a 19-seat minibus.',
   pt: 'O veículo depende de quantas pessoas viajam: até 4, em caminhonete 4x4; de 5 a 19, em uma van de 19+1 lugares.',
 };
+const PRECIO_EN_LA_TARJETA = {
+  es: 'El precio de cada viaje está en su tarjeta, en «Precios y reserva», más arriba en esta página. Es el total por la unidad completa, privada y con chofer, según cuántas personas viajan: hasta 4, en camioneta 4x4; de 5 a 19, en combi de 19+1 plazas. Para otro recorrido o un grupo más grande, el presupuesto se arma por WhatsApp.',
+  en: 'The price of each trip is on its card, in «Prices and booking», further up this page. It is the total for the whole private vehicle, with a driver, by how many people travel: up to 4, in a 4x4 pickup; 5 to 19, in a 19-seat minibus. For a different route or a larger group, the quote is put together on WhatsApp.',
+  pt: 'O preço de cada viagem está no seu cartão, em «Preços e reserva», mais acima nesta página. É o total pelo veículo inteiro, privativo e com motorista, conforme quantas pessoas viajam: até 4, em caminhonete 4x4; de 5 a 19, em van de 19+1 lugares. Para outro roteiro ou um grupo maior, o orçamento é montado pelo WhatsApp.',
+};
+const PERMISO = {
+  es: ['<b>Seguro de pasajeros</b> vigente', '<b>Permiso internacional</b> tramitado por nosotros'],
+  en: ['<b>Passenger insurance</b> in force', '<b>International trip permit</b> filed by us'],
+  pt: ['<b>Seguro de passageiros</b> em dia', '<b>Autorização internacional</b> providenciada por nós'],
+};
+const INCLUYE = {
+  es: (pais) => [`permiso internacional de la unidad, seguro con extensión a ${pais} y las paradas del grupo`, 'permiso internacional de la unidad y las paradas del grupo'],
+  en: (pais) => [`the vehicle's international trip permit, insurance extended to ${pais} and your stops`, "the vehicle's international trip permit and your stops"],
+  pt: (pais) => [`autorização internacional do veículo, seguro com extensão para ${pais} e paradas do grupo`, 'autorização internacional do veículo e paradas do grupo'],
+};
+const ANTICIPACION = {
+  es: (pais) => [`una semana de anticipación. La unidad viaja con su seguro con extensión a ${pais}.`, 'una semana de anticipación.'],
+  en: (pais) => [`Book at least a week ahead. The vehicle travels with its insurance extended to ${pais}.`, 'Book at least a week ahead.'],
+  pt: (pais) => [`uma semana de antecedência. O veículo viaja com seguro com extensão para ${pais}.`, 'uma semana de antecedência.'],
+};
+const VIAJES_INTERNACIONALES = {
+  'traslado-salta-san-pedro-de-atacama.html': [
+    PERMISO.es, INCLUYE.es('Chile'), ANTICIPACION.es('Chile'),
+    ['El precio depende de la fecha, de cuántos viajan, de si es solo ida o ida y vuelta y de la unidad que hace falta. Envíenos esos datos y le respondemos con la cotización.', PRECIO_EN_LA_TARJETA.es],
+  ],
+  'en/salta-to-san-pedro-de-atacama.html': [
+    PERMISO.en, INCLUYE.en('Chile'), ANTICIPACION.en('Chile'),
+    ['The price depends on the date, the number of travelers, one way or return, and the vehicle the group needs. Send us those details and we reply with a price.', PRECIO_EN_LA_TARJETA.en],
+  ],
+  'pt/traslado-salta-san-pedro-de-atacama.html': [
+    PERMISO.pt, INCLUYE.pt('o Chile'), ANTICIPACION.pt('o Chile'),
+    ['O preço depende da data, de quantas pessoas viajam, de ser só ida ou ida e volta e do veículo necessário. Mande esses dados e respondemos com o orçamento.', PRECIO_EN_LA_TARJETA.pt],
+  ],
+  'traslado-san-pedro-de-atacama-salta.html': [PERMISO.es, INCLUYE.es('Chile'), ANTICIPACION.es('Chile')],
+  'en/san-pedro-de-atacama-to-salta.html': [PERMISO.en, INCLUYE.en('Chile'), ANTICIPACION.en('Chile')],
+  'traslado-salta-uyuni.html': [PERMISO.es, INCLUYE.es('Bolivia'), ANTICIPACION.es('Bolivia')],
+  'en/salta-to-uyuni.html': [PERMISO.en, INCLUYE.en('Bolivia'), ANTICIPACION.en('Bolivia')],
+  'pt/traslado-salta-uyuni.html': [PERMISO.pt, INCLUYE.pt('a Bolívia'), ANTICIPACION.pt('a Bolívia')],
+  'traslado-uyuni-salta.html': [
+    PERMISO.es,
+    ['Chofer profesional, permiso internacional de la unidad, seguro con extensión a Bolivia, sin cambiar de vehículo', 'Chofer profesional y permiso internacional de la unidad, sin cambiar de vehículo'],
+    ANTICIPACION.es('Bolivia'),
+  ],
+  'en/uyuni-to-salta.html': [
+    PERMISO.en,
+    ["Professional driver, the vehicle's international trip permit, insurance extended to Bolivia, same vehicle all the way", "Professional driver and the vehicle's international trip permit, same vehicle all the way"],
+    ANTICIPACION.en('Bolivia'),
+  ],
+  'viajes-internacionales.html': [
+    PERMISO.es,
+    ['Chofer profesional, el permiso de viaje internacional de la unidad y el seguro con extensión al país de destino', 'Chofer profesional y el permiso de viaje internacional de la unidad'],
+    ['<b>Seguro con extensión al país de destino.</b> La unidad viaja con la cobertura que exige el permiso internacional.', '<b>El trámite lo hacemos nosotros.</b> Tramitamos el permiso de viaje internacional de la unidad y le decimos qué documentos lleva cada pasajero.'],
+  ],
+  'en/international-trips.html': [
+    PERMISO.en,
+    ["Professional driver, the vehicle's international trip permit and insurance extended to the destination country", "Professional driver and the vehicle's international trip permit"],
+    ['<b>Insurance extended to the destination country.</b> The vehicle travels with the cover the international permit requires.', "<b>We handle the paperwork.</b> We file the vehicle's international trip permit and tell you which documents each passenger needs."],
+  ],
+};
 export const UNIDADES = Object.freeze({
+  ...VIAJES_INTERNACIONALES,
   'turismo.html': [
     ['Combi o 4x4, según el grupo y el equipaje.', 'Combi o 4x4, según el grupo.'],
     ['o solo ida como traslado. Combi.', 'o solo ida como traslado. Combi o 4x4, según el grupo.'],

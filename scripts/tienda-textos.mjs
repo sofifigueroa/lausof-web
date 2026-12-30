@@ -18,6 +18,13 @@
 // (4-textos §2.1); sin migas, su <h1>. Una página puede fijarlo con `titulo`
 // en tienda-mapa.mjs (la 4x4: «4x4 con chofer»).
 
+// Los viajes que piden permiso por salida (servicios `internacional…` del mapa).
+const CON_ANTICIPACION = {
+  es: 'Se reserva con al menos 72 horas de anticipación, por el permiso de viaje internacional.',
+  en: 'Booked at least 72 hours ahead, because of the international trip permit.',
+  pt: 'A reserva é feita com pelo menos 72 horas de antecedência, por causa da autorização de viagem internacional.',
+};
+
 export const TEXTOS = Object.freeze({
   es: {
     'tienda.neto': '{leyenda}: {neto}',
@@ -36,6 +43,8 @@ export const TEXTOS = Object.freeze({
     'tienda.card.vehiculo_info': 'En {vehiculo} con chofer.',
     'tienda.card.unidad.excursion': 'Entradas y comidas aparte.',
     'tienda.card.unidad.varios_dias': 'Entradas, comidas y alojamiento de los pasajeros aparte.',
+    'tienda.card.unidad.internacional': `<b>${CON_ANTICIPACION.es}</b>`,
+    'tienda.card.unidad.internacional_varios_dias': `Entradas, comidas y alojamiento de los pasajeros aparte. <b>${CON_ANTICIPACION.es}</b>`,
     'tienda.card.unidad.tren': 'El pasaje del tren va aparte y se puede coordinar en el chat.',
     'tienda.card.unidad.por_dia': 'Hasta {km} km por día.',
     'tienda.card.reservar': 'Reservar',
@@ -87,6 +96,8 @@ export const TEXTOS = Object.freeze({
     'tienda.card.vehiculo_info': 'By {vehiculo} with a driver.',
     'tienda.card.unidad.excursion': 'Entry fees and meals not included.',
     'tienda.card.unidad.varios_dias': "Entry fees, meals and passengers' lodging not included.",
+    'tienda.card.unidad.internacional': `<b>${CON_ANTICIPACION.en}</b>`,
+    'tienda.card.unidad.internacional_varios_dias': `Entry fees, meals and passengers' lodging not included. <b>${CON_ANTICIPACION.en}</b>`,
     'tienda.card.unidad.tren': 'The train ticket is separate; it can be arranged in the chat.',
     'tienda.card.unidad.por_dia': 'Up to {km} km per day.',
     'tienda.card.reservar': 'Book',
@@ -138,6 +149,8 @@ export const TEXTOS = Object.freeze({
     'tienda.card.vehiculo_info': 'De {vehiculo} com motorista.',
     'tienda.card.unidad.excursion': 'Ingressos e refeições à parte.',
     'tienda.card.unidad.varios_dias': 'Ingressos, refeições e hospedagem dos passageiros à parte.',
+    'tienda.card.unidad.internacional': `<b>${CON_ANTICIPACION.pt}</b>`,
+    'tienda.card.unidad.internacional_varios_dias': `Ingressos, refeições e hospedagem dos passageiros à parte. <b>${CON_ANTICIPACION.pt}</b>`,
     'tienda.card.unidad.tren': 'A passagem do trem é à parte e pode ser combinada no chat.',
     'tienda.card.unidad.por_dia': 'Até {km} km por dia.',
     'tienda.card.reservar': 'Reservar',
