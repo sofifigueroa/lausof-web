@@ -21,6 +21,11 @@
    pisan lo último bueno, y después de una lectura fallida se esperan 2 minutos
    para volver a pedir.
 
+   Un almacén colgado no retiene la respuesta: una lectura que tarda más de
+   ALMACEN_MAXIMO_MS cuenta como vacía, y las escrituras van por `seguir`
+   (context.waitUntil de Netlify), que las termina después de responder. Lo más
+   que se tarda son tres lecturas del almacén y un pedido: 6,5 s.
+
    `responder` recibe el reloj, el pedido y el almacén: los tests la corren con
    Node, sin red (tests/catalogo-copia.test.js).
    ============================================================================= */
@@ -32,7 +37,8 @@ export const IDIOMAS = ['es', 'en', 'pt'];
 export const FRESCO_MS = 5 * 60 * 1000;
 export const VIDA_MS = 24 * 60 * 60 * 1000;
 export const PAUSA_MS = 2 * 60 * 1000;
-export const TIEMPO_MAXIMO_MS = 5000; // menos que los 8 s que espera js/tienda.js
+export const TIEMPO_MAXIMO_MS = 5000; // con las lecturas del almacén, menos que los 8 s que espera js/tienda.js
+export const ALMACEN_MAXIMO_MS = 500;
 
 const versionDe = (json) => {
   const t = json.tarifario;
@@ -67,19 +73,20 @@ const armarRespuesta = (json, estado, leido) => new Response(JSON.stringify(json
 const rechazo = (status, extra = {}) => new Response(null, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', ...extra } });
 
 // El almacén: tres clases de entrada en la Cache API, con direcciones que no
-// existen en el sitio. Si el almacén falla, se sigue sin él.
+// existen en el sitio. Si el almacén (o su promesa) falla o se cuelga, se sigue sin él.
 const claveDe = (nombre) => `${ORIGEN}/copia/${nombre}`;
-const leer = async (almacen, nombre) => {
-  try {
-    const r = await almacen.match(claveDe(nombre));
-    return r ? await r.json() : null;
-  } catch { return null; }
+const conLimite = (usar) => {
+  let reloj;
+  const limite = new Promise((listo) => { reloj = setTimeout(listo, ALMACEN_MAXIMO_MS, null); });
+  return Promise.race([usar().catch(() => null), limite]).finally(() => clearTimeout(reloj));
 };
-const guardar = async (almacen, nombre, valor, ms) => {
-  try {
-    await almacen.put(claveDe(nombre), new Response(JSON.stringify(valor), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${Math.round(ms / 1000)}` } }));
-  } catch { /* sin guardar: la próxima lectura vuelve a pedir */ }
-};
+const leer = (almacen, nombre) => conLimite(async () => {
+  const r = await (await almacen).match(claveDe(nombre));
+  return r ? r.json() : null;
+});
+const guardar = (almacen, nombre, valor, ms) => conLimite(async () => {
+  await (await almacen).put(claveDe(nombre), new Response(JSON.stringify(valor), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${Math.round(ms / 1000)}` } }));
+});
 
 // Nada del visitante viaja: ni cookies, ni cabeceras, ni otro parámetro.
 async function pedirVivo(idioma, pedir) {
@@ -91,7 +98,7 @@ async function pedirVivo(idioma, pedir) {
   } catch { return null; }
 }
 
-export async function responder(request, { base, direcciones, almacen, pedir = fetch, ahora = Date.now }) {
+export async function responder(request, { base, direcciones, almacen, seguir, pedir = fetch, ahora = Date.now }) {
   const respuesta = (json, ...resto) => armarRespuesta(conDirecciones(json, direcciones), ...resto);
   if (request.method !== 'GET') return rechazo(405, { Allow: 'GET' });
   const url = new URL(request.url);
@@ -107,14 +114,16 @@ export async function responder(request, { base, direcciones, almacen, pedir = f
   const pausa = await leer(almacen, `pausa-${idioma}`);
   const enPausa = pausa && t - pausa.desde < PAUSA_MS && (guardado || pausa.fallo);
   if (!enPausa) {
-    await guardar(almacen, `pausa-${idioma}`, { desde: t, fallo: false }, PAUSA_MS);
+    const enCurso = guardar(almacen, `pausa-${idioma}`, { desde: t, fallo: false }, PAUSA_MS);
+    seguir(enCurso);
     const json = await pedirVivo(idioma, pedir);
     if (json) {
-      await guardar(almacen, idioma, { leido: t, json }, VIDA_MS);
-      await guardar(almacen, 'version', { version: versionDe(json) }, VIDA_MS);
+      seguir(guardar(almacen, idioma, { leido: t, json }, VIDA_MS));
+      seguir(guardar(almacen, 'version', { version: versionDe(json) }, VIDA_MS));
       return respuesta(json, 'vivo', t);
     }
-    await guardar(almacen, `pausa-${idioma}`, { desde: t, fallo: true }, PAUSA_MS);
+    // Después de la otra: las dos escriben la misma entrada y vale la última.
+    seguir(enCurso.then(() => guardar(almacen, `pausa-${idioma}`, { desde: t, fallo: true }, PAUSA_MS)));
   }
 
   if (!guardado) return respuesta(base[idioma], 'respaldo');

@@ -307,10 +307,10 @@ import base from '../catalogo-base.mjs';
 
 const direcciones = ${JSON.stringify(perfil.tienda.reservas.direcciones)};
 
-export default async (request) => {
-  let almacen = null; // sin almacén responde igual, leyendo cada vez
-  try { almacen = await caches.open('catalogo-copia'); } catch {}
-  return responder(request, { base, direcciones, almacen });
+export default async (request, context) => {
+  // Sin almacén, o si no abre, responde igual, leyendo cada vez.
+  const almacen = (async () => caches.open('catalogo-copia'))().catch(() => null);
+  return responder(request, { base, direcciones, almacen, seguir: (p) => context.waitUntil(p) });
 };
 `;
 const baseEnModulo = (base) => `export default ${JSON.stringify(base)};\n`;

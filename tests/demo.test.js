@@ -301,7 +301,7 @@ test('foursa: el armado pasa las guardias, sin nada que diga «prueba», y la vi
   const deVerdad = globalThis.fetch;
   globalThis.fetch = async () => new Response(null, { status: 429 });
   try {
-    const r = await funcion(new Request('https://copia.example/api/publico/foursa/catalogo?idioma=en'));
+    const r = await funcion(new Request('https://copia.example/api/publico/foursa/catalogo?idioma=en'), { waitUntil() {} });
     assert.deepStrictEqual([r.status, r.headers.get('x-catalogo'), await r.json()], [200, 'respaldo', respaldo.en]);
   } finally { globalThis.fetch = deVerdad; }
   // Sin chat, la respuesta del precio que remite al chat no va: queda la de hoy.

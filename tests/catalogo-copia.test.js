@@ -21,24 +21,28 @@ const bueno = (total = '101', huella = 'a') => ({
 const responde = (cuerpo, status = 200) => async () => Response.json(cuerpo, { status });
 
 /** Una copia con su reloj y su almacén; `apacheta` es lo que contesta el servidor de Apacheta. */
-async function copia({ almacenRoto = false } = {}) {
+async function copia({ almacenRoto = false, colgado = [] } = {}) {
   const { responder, sinMontos } = await modulo;
   const direcciones = { a: 'https://getapacheta.com/inventada/reservar?servicio=a' };
   const entradas = new Map();
+  const nunca = new Promise(() => {});
   const c = {
     t: Date.parse('2026-12-28T12:00:00Z'),
     pedidos: [],
     apacheta: responde(bueno()),
     entradas,
+    escrituras: [],
     // Como la Cache API: una entrada vencida (max-age) no se devuelve.
     almacen: {
       async match(clave) {
         if (almacenRoto) throw new Error('sin almacén');
+        if (colgado.includes('leer')) return nunca;
         const e = entradas.get(clave);
         return e && c.t < e.vence ? new Response(e.texto) : undefined;
       },
       async put(clave, r) {
         if (almacenRoto) throw new Error('sin almacén');
+        if (colgado.includes('guardar')) return nunca;
         const [, s] = r.headers.get('cache-control').match(/^max-age=(\d+)$/);
         entradas.set(clave, { texto: await r.text(), vence: c.t + Number(s) * 1000 });
       },
@@ -46,8 +50,10 @@ async function copia({ almacenRoto = false } = {}) {
     base: Object.fromEntries(['es', 'en', 'pt'].map((i) => [i, sinMontos(bueno())])),
     async pedir(url, opciones) { c.pedidos.push({ url, opciones }); return c.apacheta(url, opciones); },
     async abrir(ruta = '/api/publico/foursa/catalogo?idioma=es', init) {
-      const r = await responder(new Request(`https://copia.example${ruta}`, init), { base: c.base, direcciones, almacen: c.almacen, pedir: c.pedir, ahora: () => c.t });
+      const r = await responder(new Request(`https://copia.example${ruta}`, init), { base: c.base, direcciones, almacen: colgado.includes('abrir') ? nunca : c.almacen, seguir: (p) => c.escrituras.push(p), pedir: c.pedir, ahora: () => c.t });
       const texto = await r.text();
+      // Lo que Netlify termina después de responder; con el almacén colgado no se espera.
+      if (!colgado.length) await Promise.all(c.escrituras.splice(0));
       return { status: r.status, estado: r.headers.get('x-catalogo'), cabeceras: r.headers, json: texto ? JSON.parse(texto) : null };
     },
   };
@@ -172,6 +178,24 @@ test('sin almacén: cada apertura lee en vivo, y si falla va el respaldo', async
   assert.strictEqual((await c.abrir()).estado, 'vivo');
   c.apacheta = responde({}, 500);
   assert.strictEqual((await c.abrir()).estado, 'respaldo');
+});
+
+// Sin el límite, estas respuestas no llegan nunca: el plazo del test es el control en rojo.
+test('un almacén colgado no retiene la respuesta: la lectura cuenta como vacía y la escritura termina después', { timeout: 10000 }, async () => {
+  const { ALMACEN_MAXIMO_MS, TIEMPO_MAXIMO_MS } = await modulo;
+  assert.ok(3 * ALMACEN_MAXIMO_MS + TIEMPO_MAXIMO_MS < 8000, 'el peor caso entra en los 8 s de js/tienda.js');
+  const casos = [[['guardar'], 0], [['leer'], 2], [['leer', 'guardar'], 2], [['abrir'], 2]]
+    .flatMap(([colgado, lecturas]) => [[colgado, lecturas, responde(bueno()), 'vivo'], [colgado, lecturas, responde({}, 500), 'respaldo']]);
+  await Promise.all(casos.map(async ([colgado, lecturas, apacheta, estado]) => {
+    const c = await copia({ colgado });
+    c.apacheta = apacheta;
+    const desde = performance.now();
+    const r = await c.abrir();
+    const ms = performance.now() - desde;
+    assert.deepStrictEqual([r.status, r.estado], [200, estado], `${colgado}`);
+    assert.ok(ms < lecturas * ALMACEN_MAXIMO_MS + 400, `${colgado}, ${estado}: ${Math.round(ms)} ms`);
+    await Promise.all(c.escrituras); // cada escritura colgada también se suelta: no deja la función abierta
+  }));
 });
 
 test('una sola dirección, sólo GET, sólo es, en o pt, y nada del visitante viaja a Apacheta', async () => {
