@@ -23,7 +23,8 @@
        nombre, un árbol sucio, un HEAD distinto del sha y un sha que no esté en
        origin/rediseno-agosto-2026. Va después de `publicacion.mjs publicar` y
        `comprobar` (orden en README «El orden de cada deploy»: el push va antes
-       de publicar).
+       de publicar). Al terminar, bien o mal, borra el armado que creó; el de
+       --salida queda.
    comprobar [--sha <sha40>]
        Sólo lecturas (API de Netlify y HTTPS): producción = el sha; demo =
        producción + manifiesto; cabeceras y cuerpos en vivo; catálogo de la
@@ -52,7 +53,7 @@ import {
   APACHETA, COPIA_VIGENTE, GA4_PRODUCCION, HOST_PRODUCCION, NETLIFY_PRODUCCION, perfil as perfilDe,
 } from './entorno.mjs';
 import {
-  esPublico, exportar, podar, problemasDeLaExportacion, problemasDeLaListaEnVivo, SONDAS,
+  conArmado, esPublico, exportar, podar, problemasDeLaExportacion, problemasDeLaListaEnVivo, SONDAS,
 } from './publicacion.mjs';
 import { AVISOS, conZonas, problemasDeZonas } from './privacidad.mjs';
 import { FRESCO_MS, IDIOMAS, ORIGEN as ORIGEN_CATALOGO, RUTA as RUTA_CATALOGO, conDirecciones, sinMontos } from '../demo/catalogo.mjs';
@@ -733,7 +734,6 @@ async function llaveNueva() {
 async function publicar({ sha, salida, permitirAnterior, perfil = COPIA_VIGENTE }) {
   const p = perfilDe(perfil);
   if (!sha) throw new Error('falta --sha <sha40>');
-  const destino = salida || path.join(os.tmpdir(), `lausof-demo-${sha.slice(0, 12)}-${Date.now()}`);
   const limpio = git('status', '--porcelain') === '';
   const head = git('rev-parse', 'HEAD');
   const rama = shaEnRama(sha, { permitirAnterior });
@@ -741,18 +741,20 @@ async function publicar({ sha, salida, permitirAnterior, perfil = COPIA_VIGENTE 
   const destinoSitio = sitio.ok ? { id: sitio.json.id, nombre: sitio.json.name } : null;
   const previos = motivosParaNoPublicar({ sitio: destinoSitio, limpio, head, sha, enRama: rama.ok });
   if (previos.length) throw new Error(`no se publica:\n  - ${previos.join('\n  - ')}`);
-  const version = await armar({ sha, salida: destino, permitirAnterior, perfil: p });
-  const origen = await origenPara(sha, destino);
-  const problemas = verificarSalida({ salida: destino, origen, perfil: p });
-  const motivos = motivosParaNoPublicar({ sitio: destinoSitio, limpio, head, sha, enRama: rama.ok, problemas });
-  for (const x of problemas) console.error(`ROJO ${x}`);
-  if (motivos.length) throw new Error(`no se publica:\n  - ${motivos.join('\n  - ')}`);
-  for (const x of version.pendientes) console.log(`PENDIENTE ${x}`);
-  console.log(`armado en ${destino} con el perfil ${p.nombre}; deploy al sitio ${destinoSitio.nombre} (${destinoSitio.id})`);
-  console.log(`deploy anterior: ${sitio.json.published_deploy?.id}. Para volver a la demo: npx netlify-cli api restoreSiteDeploy --data '{"site_id":"${destinoSitio.id}","deploy_id":"${DEPLOY_DE_LA_DEMO}"}'`);
-  const r = spawnSync('npx', ['--yes', 'netlify-cli', 'deploy', '--prod', '--no-build', '--dir', 'sitio',
-    '--site', destinoSitio.id, '--message', `${p.nombre} ${sha}`], { cwd: destino, stdio: 'inherit' });
-  if (r.status !== 0) throw new Error(`el deploy de Netlify salió con ${r.status}`);
+  await conArmado({ prefijo: `lausof-demo-${sha.slice(0, 12)}-`, salida }, async (destino) => {
+    const version = await armar({ sha, salida: destino, permitirAnterior, perfil: p });
+    const origen = await origenPara(sha, destino);
+    const problemas = verificarSalida({ salida: destino, origen, perfil: p });
+    const motivos = motivosParaNoPublicar({ sitio: destinoSitio, limpio, head, sha, enRama: rama.ok, problemas });
+    for (const x of problemas) console.error(`ROJO ${x}`);
+    if (motivos.length) throw new Error(`no se publica:\n  - ${motivos.join('\n  - ')}`);
+    for (const x of version.pendientes) console.log(`PENDIENTE ${x}`);
+    console.log(`armado en ${destino} con el perfil ${p.nombre}; deploy al sitio ${destinoSitio.nombre} (${destinoSitio.id})`);
+    console.log(`deploy anterior: ${sitio.json.published_deploy?.id}. Para volver a la demo: npx netlify-cli api restoreSiteDeploy --data '{"site_id":"${destinoSitio.id}","deploy_id":"${DEPLOY_DE_LA_DEMO}"}'`);
+    const r = spawnSync('npx', ['--yes', 'netlify-cli', 'deploy', '--prod', '--no-build', '--dir', 'sitio',
+      '--site', destinoSitio.id, '--message', `${p.nombre} ${sha}`], { cwd: destino, stdio: 'inherit' });
+    if (r.status !== 0) throw new Error(`el deploy de Netlify salió con ${r.status}`);
+  });
   console.log(`publicado: ${p.host} = ${sha} + manifiesto. Siguiente: node scripts/demo.mjs comprobar --sha ${sha}`);
 }
 

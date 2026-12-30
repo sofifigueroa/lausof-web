@@ -25,7 +25,8 @@
        el publicado en www.lausof.com y su «Vigente desde» no es hoy en Salta
        (scripts/privacidad.mjs, revisarAviso; auditoría B2 de
        web/privacidad-2026-11-05/7-auditoria-build.md).
-       Borra la carpeta al terminar bien, salvo --conservar.
+       Al terminar, bien o mal, borra la carpeta que creó; quedan la de
+       --salida y, con --conservar, la propia.
    comprobar
        Sólo lecturas: la lista de archivos del deploy publicado (API de
        Netlify) tiene que tener sólo rutas permitidas, y las rutas internas
@@ -411,22 +412,39 @@ export function estadoParaPublicar(sha, { raiz = RAIZ, permitirAnterior = false 
   return { sha, limpio: git(raiz, 'status', '--porcelain') === '', head: git(raiz, 'rev-parse', 'HEAD'), origenAlDia, punta, enOrigen, permitirAnterior };
 }
 
+/**
+ * El armado de `publicar`: corre `usar(carpeta)` en una carpeta nueva y, al
+ * terminar, bien o mal, borra esa y ninguna otra (la ruta que devolvió mkdtemp
+ * en esta corrida). Con `salida`, la carpeta es de quien la pidió y queda.
+ */
+export async function conArmado({ prefijo, salida, conservar = false }, usar) {
+  if (salida) return usar(salida);
+  const propia = fs.mkdtempSync(path.join(os.tmpdir(), prefijo));
+  try {
+    return await usar(path.join(propia, 'armado'));
+  } finally {
+    if (!conservar) fs.rmSync(propia, { recursive: true, force: true });
+  }
+}
+
 async function publicar({ sha, salida, conservar = false, permitirAnterior = false }) {
   const motivos = motivosParaNoPublicar(estadoParaPublicar(sha, { permitirAnterior }));
   if (motivos.length) throw new Error(`no se publica:\n  - ${motivos.join('\n  - ')}`);
-  const destino = salida || path.join(os.tmpdir(), 'lausof-publicacion', `${sha.slice(0, 12)}-${Date.now()}`);
+  await conArmado({ prefijo: `lausof-publicacion-${sha.slice(0, 12)}-`, salida, conservar }, (destino) => subir({ sha, destino }));
+  console.log('publicado. Siguiente: node scripts/publicacion.mjs comprobar');
+}
+
+async function subir({ sha, destino }) {
   const x = await exportar({ sha, salida: destino });
   const problemas = problemasDeLaExportacion(x.salida, { clave: x.clave });
   for (const p of problemas) console.error(`ROJO ${p}`);
-  if (problemas.length) throw new Error(`no se publica: ${problemas.length} problema(s) en la exportación (${x.salida})`);
+  if (problemas.length) throw new Error(`no se publica: ${problemas.length} problema(s) en la exportación`);
   const aviso = await revisarAviso({ dir: x.salida, host: HOST_PRODUCCION });
-  if (aviso.length) throw new Error(`no se publica (exportación en ${x.salida}):\n  - ${aviso.join('\n  - ')}`);
+  if (aviso.length) throw new Error(`no se publica:\n  - ${aviso.join('\n  - ')}`);
   console.log(`exportado ${x.publicos.length} archivos (${x.afuera.length} quedan afuera) en ${x.salida}`);
   const r = spawnSync('npx', ['--yes', 'netlify-cli', 'deploy', '--prod', '--no-build', '--dir', x.salida,
     '--site', NETLIFY_PRODUCCION.id, '--message', `${RAMA} ${sha}`], { cwd: os.tmpdir(), stdio: 'inherit' });
-  if (r.status !== 0) throw new Error(`el deploy de Netlify salió con ${r.status} (exportación en ${x.salida})`);
-  if (!conservar) fs.rmSync(x.salida, { recursive: true, force: true });
-  console.log('publicado. Siguiente: node scripts/publicacion.mjs comprobar');
+  if (r.status !== 0) throw new Error(`el deploy de Netlify salió con ${r.status}`);
 }
 
 // ---------------------------------------------------------------------------

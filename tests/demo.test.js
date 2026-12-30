@@ -10,7 +10,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 
 const raiz = path.join(__dirname, '..');
@@ -485,6 +485,52 @@ test('G11: publicar rehúsa producción, un sitio sin «demo», un árbol sucio 
   assert.strictEqual(motivosParaNoPublicar({ ...bien, head: 'b'.repeat(40) }).length, 1);
   assert.deepStrictEqual(motivosParaNoPublicar({ ...bien, problemas: ['G6 x'] }), ['1 guardia(s) de la salida en rojo']);
   assert.ok(motivosParaNoPublicar({ ...bien, sitio: null }).includes('sin sitio de destino'));
+});
+
+// Hasta el 30/12/2026 cada `demo.mjs publicar` dejaba su armado (100–156 MB) en
+// la carpeta temporal. Corre las órdenes de verdad en un repo de juguete, sin red:
+// fetch y npx son de mentira, y HOME y PATH no llegan ni a la sesión ni al CLI reales.
+test('publicar (la copia y producción) borra el armado que creó, salga bien o mal; el de --salida queda', async () => {
+  const { PERFILES } = await entorno;
+  const repo = fs.realpathSync(copiarArbol()); // en la Mac /var es un enlace, y el script sólo corre por su ruta real
+  const g = (...a) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8' }).trim();
+  g('init', '-q', '-b', 'rediseno-agosto-2026');
+  g('add', '-A');
+  g('commit', '-q', '-m', 'juguete');
+  g('remote', 'add', 'origin', repo);
+  g('fetch', '-q', 'origin');
+  const sha = g('rev-parse', 'HEAD');
+
+  const aparte = fs.mkdtempSync(path.join(temporal, 'publicar-'));
+  const en = (...p) => path.join(aparte, ...p);
+  for (const d of ['tmp', 'bin', 'casa/Library/Preferences/netlify']) fs.mkdirSync(en(d), { recursive: true });
+  fs.writeFileSync(en('casa/Library/Preferences/netlify/config.json'), JSON.stringify({ userId: 'u', users: { u: { auth: { token: 'de-mentira' } } } }));
+  // $7 es la carpeta de --dir: anota que en el momento del deploy el armado estaba.
+  fs.writeFileSync(en('bin', 'npx'), '#!/bin/sh\n[ -f "$7/index.html" ] && echo subido >> "$SUBIDAS"\nexit "$SALE_CON"\n', { mode: 0o755 });
+  fs.writeFileSync(en('sin-red.mjs'), `import fs from 'node:fs';
+globalThis.fetch = async (url) => {
+  const u = new URL(url);
+  if (u.hostname === 'api.netlify.com') return Response.json(${JSON.stringify({ id: PERFILES.demo.netlify.id, name: PERFILES.demo.netlify.nombre })});
+  if (u.hostname === 'www.lausof.com') return new Response(fs.readFileSync(${JSON.stringify(repo)} + u.pathname));
+  return new Response('', { status: 404 });
+};\n`);
+
+  const correr = (script, saleCon, ...mas) => {
+    fs.writeFileSync(en('subidas'), '');
+    const r = spawnSync(process.execPath, ['--import', pathToFileURL(en('sin-red.mjs')).href, path.join(repo, 'scripts', script), 'publicar', '--sha', sha, ...mas], {
+      encoding: 'utf8',
+      env: { PATH: `${en('bin')}:/usr/bin:/bin`, HOME: en('casa'), TMPDIR: en('tmp'), SUBIDAS: en('subidas'), SALE_CON: String(saleCon) },
+    });
+    assert.strictEqual(fs.readFileSync(en('subidas'), 'utf8'), 'subido\n', `${script}: no llegó al deploy con el armado en su lugar\n${r.stderr}`);
+    return { status: r.status, quedan: fs.readdirSync(en('tmp')).filter((n) => n.startsWith('lausof-')) };
+  };
+  for (const [script, ...mas] of [['demo.mjs', '--perfil', 'demo'], ['publicacion.mjs']]) {
+    assert.deepStrictEqual(correr(script, 0, ...mas), { status: 0, quedan: [] }, `${script}, deploy bueno`);
+    assert.deepStrictEqual(correr(script, 1, ...mas), { status: 1, quedan: [] }, `${script}, deploy fallido`);
+    const pedida = en(`pedida-${script}`);
+    assert.strictEqual(correr(script, 0, ...mas, '--salida', pedida).status, 0);
+    assert.ok(fs.existsSync(pedida), `${script}: borró la carpeta que le pidieron con --salida`);
+  }
 });
 
 // ---------------------------------------------------------------------------

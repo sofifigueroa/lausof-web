@@ -1028,7 +1028,8 @@ node scripts/publicacion.mjs comprobar                                         #
   rojo por motivo en `tests/publicacion.test.js`). Por eso el sha se empuja
   antes de publicar. Sube con
   `netlify-cli deploy --prod --no-build --dir <exportación> --site 0abef4b8-…`
-  y borra la exportación al terminar (`--conservar` para dejarla).
+  y al terminar, bien o mal, borra la exportación que creó (`--conservar` para
+  dejarla; la de `--salida` queda). `demo.mjs publicar` hace lo mismo con su armado.
 - `comprobar` lee la lista de archivos del deploy publicado por la API de
   Netlify (en minúsculas) y pide varias grafías de rutas internas: todo tiene
   que ser permitido y 404.
