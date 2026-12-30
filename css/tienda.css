@@ -124,7 +124,7 @@ h2 .tienda-chip{font-size:.72rem;transform:translateY(-2px)}
 @media(max-width:880px){.page-head .ctas:has([data-tienda-ir]) .btn-wa{display:none}}
 
 /* ---- tarjetas del hub de turismo (3c §3): la misma zona de precio ---- */
-#circuitos .tienda-controles{margin-top:18px}
+.sub + .tienda-controles{margin-top:18px}
 .tienda-hub{display:flex;flex-direction:column;gap:8px}
 .tienda-hub .btn{width:100%}
 /* hasta que llegan los precios: la zona, la línea del vehículo (dos renglones), el botón y sus espacios */

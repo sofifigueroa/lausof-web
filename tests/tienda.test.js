@@ -882,6 +882,7 @@ test('la leyenda del neto es gris y legible: al menos 4,5:1 sobre cada fondo (D1
   assert.match(css, /\.tienda-zona\{[^}]*min-height:var\(--tienda-zona\)/);
   assert.match(css, /\.tienda-esqueleto \.e-zona\{height:var\(--tienda-zona\)\}/);
   assert.match(css, /\.tienda-hub:empty\{min-height:calc\(var\(--tienda-zona\) \+ \d+px\)\}/);
+  assert.doesNotMatch(css, /#[a-z][\w-]* \.tienda/, 'ninguna regla depende del id de una sección: cambia con el idioma (#circuitos, #routes)');
   assert.doesNotMatch(css, /tienda-moneda|tienda-chips|tienda-chip-m|tienda-chip-v|tienda-nota|tienda-aprox|data-moneda/, 'sin estilos de la moneda');
 });
 
