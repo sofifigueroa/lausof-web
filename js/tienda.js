@@ -533,7 +533,8 @@
 
     let catalogo = null;
     try {
-      catalogo = await leerCatalogo(win, config);
+      // Un segundo intento, con su propio corte: un pedido puede quedar sin respuesta y el siguiente llegar bien.
+      catalogo = await leerCatalogo(win, config).catch(() => leerCatalogo(win, config));
     } catch (e) {
       registrar(win, e && e.message ? e.message : 'catálogo sin respuesta');
     }

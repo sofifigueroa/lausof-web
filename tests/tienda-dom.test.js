@@ -52,9 +52,10 @@ function reloj() {
 /**
  * Arma la página con el perfil demo y corre la vitrina en jsdom.
  * `antes(window)` prepara el almacenamiento; `cat` es el catálogo (null = el
- * pedido falla); `host` es el host desde el que se mira.
+ * pedido falla); `host` es el host desde el que se mira; los primeros
+ * `colgados` pedidos nunca se contestan: sólo los termina el corte de la página.
  */
-async function abrir(archivo, { cat = catalogo(), antes, host = 'lausof-demo-uvhgjf.netlify.app', perfil = perfilDemo() } = {}) {
+async function abrir(archivo, { cat = catalogo(), antes, host = 'lausof-demo-uvhgjf.netlify.app', perfil = perfilDemo(), colgados = 0 } = {}) {
   const { transformarPagina, leerPerfil } = await import('../scripts/tienda.mjs');
   const html = transformarPagina(paginas[archivo], archivo, leerPerfil(perfil));
   const dom = new JSDOM(html, { url: `https://${host}/${archivo}` });
@@ -69,6 +70,11 @@ async function abrir(archivo, { cat = catalogo(), antes, host = 'lausof-demo-uvh
   win.fetch = async (url, opciones) => {
     pedidos.push(url);
     opcionesPedido.push(opciones);
+    if (pedidos.length <= colgados) {
+      const sinRespuesta = new Promise((_, cortar) => opciones.signal.addEventListener('abort', () => cortar(opciones.signal.reason)));
+      r.avanzar(8000);
+      return sinRespuesta;
+    }
     if (!cat) throw new Error('sin red');
     return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(cat)) };
   };
@@ -509,6 +515,21 @@ test('foursa: precios y «Reservar» del catálogo que llega por la misma direcc
   // Control en rojo: un catálogo de prueba no muestra ni un monto.
   const prueba = await abrirFoursa('traslado-salta-cafayate.html', (cat) => { cat.demo = true; });
   assert.strictEqual(prueba.$$('.tienda-total').length, 0);
+});
+
+test('foursa: un primer pedido del catálogo sin respuesta se corta y se pide de nuevo: precios y «Reservar»; dos sin respuesta, el estado de error', async () => {
+  for (const [archivo, n] of [['turismo.html', 6], ['traslado-salta-cafayate.html', 3]]) {
+    const p = await abrirFoursa(archivo, undefined, { colgados: 1 });
+    assert.strictEqual(p.pedidos.length, 2, archivo);
+    assert.strictEqual(p.opcionesPedido[0].signal.aborted, true, 'el primero queda cortado');
+    assert.strictEqual(p.opcionesPedido[1].signal.aborted, false, 'el segundo lleva su propio corte');
+    assert.deepStrictEqual(p.$$('[data-tienda-accion]').map((a) => a.textContent), Array(n).fill('Reservar'), archivo);
+    assert.ok(p.zonas().every((z) => /ARS \d/.test(z)), archivo);
+    assert.strictEqual(p.$$('.tienda-error').filter((e) => !e.closest('noscript')).length, 0, archivo);
+  }
+  const caido = await abrirFoursa('traslado-salta-cafayate.html', undefined, { colgados: 2 });
+  assert.strictEqual(caido.pedidos.length, 2, 'un solo reintento');
+  assert.ok(caido.$('[data-tienda-bloque] .tienda-error'));
 });
 
 test('foursa: «Reservar» lleva la página a la que se vuelve, sin la llave, en los tres idiomas; con `volver` apagado, no', async () => {
