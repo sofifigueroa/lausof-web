@@ -27,6 +27,7 @@
      hub-linea la línea de las tarjetas del hub que reservan un servicio más
                preciso que el viaje a pedido de www (HUB.lineas)
      hub       cada tarjeta de circuito del hub de turismo
+     unidad    las frases que dicen en qué unidad se viaja (UNIDADES del mapa)
      barra     después de la barra del teléfono: WhatsApp · Reservar
      pie       fila legal del pie: «Botón de arrepentimiento», sólo si el
                catálogo manda `enlaces.cancelar` (lo pasa armar; ver leerPerfil)
@@ -43,12 +44,14 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { PAGINAS, HUB, SERVICIOS, ofertaDe, idiomaDe } from './tienda-mapa.mjs';
+import { PAGINAS, HUB, SERVICIOS, UNIDADES, ofertaDe, idiomaDe } from './tienda-mapa.mjs';
 import { TEXTOS, texto } from './tienda-textos.mjs';
 import { eleccionesDe, porPersonaEn } from './tienda-elecciones.mjs';
 import { version } from './versiones.mjs';
 
+const { buscar } = createRequire(import.meta.url)('../js/tienda.js');
 
 const ABRE = (nombre) => `<!-- GENERADO:TIENDA ${nombre} -->`;
 const CIERRA = '<!-- /GENERADO:TIENDA -->';
@@ -99,9 +102,10 @@ function cancelarDe(enlaces, sitio) {
 /**
  * Lo que la vitrina lee del perfil (scripts/entorno.mjs), validado.
  * `enlaces`: los del catálogo (`enlaces`), que el generador no pide (no usa la
- * red): se los pasa quien lo llama (scripts/demo.mjs armar, O4).
+ * red): se los pasa quien lo llama (scripts/demo.mjs armar, O4), igual que
+ * `catalogo`, del que sólo se mira qué servicios trae (el esqueleto).
  */
-export function leerPerfil(perfil, enlaces = null) {
+export function leerPerfil(perfil, enlaces = null, catalogo = null) {
   const t = perfil && perfil.tienda;
   if (!t) throw new Error('perfil sin tienda');
   const activa = t.activa === true;
@@ -126,6 +130,7 @@ export function leerPerfil(perfil, enlaces = null) {
     app: t.app ? origen(t.app, 'app') : null,
     empresa: t.empresa,
     clave,
+    catalogo,
     elecciones,
     porPersona: porPersonaEn(elecciones, perfil),
     // Fuera de producción el chip «PRECIOS DE PRUEBA» va en el HTML, invisible,
@@ -173,7 +178,7 @@ function lugarDelBloque(html, archivo, despues) {
   return finDeSeccion(html, primera, archivo);
 }
 
-/** Qué zonas lleva un archivo, en el orden en que aparecen. */
+/** Qué zonas lleva un archivo, en el orden en que aparecen; las `unidad`, repartidas por el texto, se cuentan aparte. */
 export function zonasDe(archivo) {
   const o = ofertaDe(archivo);
   const lista = ['estilos'];
@@ -246,6 +251,18 @@ export function ponerZonas(html, archivo) {
       out = `${out.slice(0, fin - linea[1].length)}${ABRE('hub-linea')}${linea[1]}${CIERRA}${out.slice(fin)}`;
     }
   }
+  if (UNIDADES[archivo] && falta('unidad')) {
+    // Cada zona envuelve la frase de hoy, que queda si la vitrina no la llena.
+    let desde = 0;
+    for (const [de] of UNIDADES[archivo]) {
+      const main = out.slice(out.indexOf('<main'), out.indexOf('</main>'));
+      if (main.split(de).length !== 2) throw new Error(`${archivo}: «${de}» aparece ${main.split(de).length - 1} veces en <main> (se esperaba 1)`);
+      const en = out.indexOf(de, out.indexOf('<main'));
+      if (en < desde) throw new Error(`${archivo}: «${de}» no está en el orden de UNIDADES`);
+      out = `${out.slice(0, en)}${ABRE('unidad')}${de}${CIERRA}${out.slice(en + de.length)}`;
+      desde = en;
+    }
+  }
   if (falta('pie')) {
     const legal = unaVez(out, /\n([ \t]*)<!-- \/GENERADO:LEGAL -->/, archivo, 'el cierre de GENERADO:LEGAL');
     out = insertarEn(out, legal.index, `\n${legal[1]}${vacia('pie')}`);
@@ -260,8 +277,12 @@ export function ponerZonas(html, archivo) {
 
 /* ---- el contenido de cada zona ------------------------------------------ */
 
-/** Una tarjeta por servicio, hasta tres; la de un servicio sin precio publicado no reserva la zona de precio. */
-const esqueleto = (servicios, sinPrecio) => servicios.slice(0, 3).map((s) =>
+/**
+ * Una tarjeta por cada una que se va a dibujar: con otra cantidad, lo de abajo
+ * salta al llegar los precios. La de un servicio sin precio publicado no
+ * reserva la zona de precio.
+ */
+const esqueleto = (servicios, sinPrecio) => servicios.map((s) =>
   `<article class="card tienda-card tienda-esqueleto${sinPrecio(s) ? ' tienda-esqueleto-corto' : ''}" aria-hidden="true"><div class="card-body"><span class="e e-titulo"></span><span class="e"></span>${sinPrecio(s) ? '' : '<span class="e e-zona"></span>'}<span class="e e-linea"></span><span class="e e-boton"></span></div></article>`).join('');
 
 /**
@@ -294,10 +315,12 @@ function sinScript({ idioma, wa }) {
 /** El chip «PRECIOS DE PRUEBA» del título, invisible hasta que el catálogo dice "demo": true (sólo fuera de producción). */
 const chipTitulo = (idioma, chipDemo) => (chipDemo ? ` <span class="tienda-chip" data-tienda-chip>${escapar(texto(idioma, 'demo.chip.bloque'))}</span>` : '');
 
-function seccionBloque({ idioma, kicker, titulo: h2, servicios, indice, wa, chipDemo, consultar = [] }) {
+function seccionBloque({ idioma, kicker, titulo: h2, servicios, indice, wa, chipDemo, consultar = [], catalogo = null }) {
   const id = indice === 0 ? 'precios' : `precios-${indice + 1}`;
   const sinPrecio = (s) => SERVICIOS[s.clave].unidad === null || consultar.includes(s.clave);
   const conPrecio = !servicios.every(sinPrecio);
+  // Los que el catálogo trae (js/tienda.js no dibuja los demás); sin catálogo, o si no trae ninguno, todos.
+  const enCatalogo = catalogo ? servicios.filter((s) => buscar(catalogo, { clave: s.clave, nombre: SERVICIOS[s.clave].nombre })) : [];
   // El bloque principal lleva título, contador y renglón final; el
   // secundario (la 4x4 mensual para empresas) es sólo su tarjeta, bajo la
   // sección que la presenta, y sigue al contador del principal.
@@ -313,7 +336,7 @@ function seccionBloque({ idioma, kicker, titulo: h2, servicios, indice, wa, chip
   return `
   <section class="block tienda${indice === 0 ? '' : ' tienda-secundario'}" id="${id}" ${rotulo}${conPrecio ? ' data-tienda-con-precio' : ''}>
     <div class="wrap">${cabecera}
-      <div class="cards tienda-cards" data-tienda-bloque="${indice}" aria-busy="true">${esqueleto(servicios, sinPrecio)}</div>${indice === 0 ? sinScript({ idioma, wa }) : ''}${mas}
+      <div class="cards tienda-cards" data-tienda-bloque="${indice}" aria-busy="true">${esqueleto(enCatalogo.length ? enCatalogo : servicios, sinPrecio)}</div>${indice === 0 ? sinScript({ idioma, wa }) : ''}${mas}
     </div>
   </section>
   `;
@@ -433,7 +456,7 @@ export function contenidos(html, archivo, p) {
     bloques.forEach((b, i) => {
       if (!b.servicios.length) return;
       c[i === 0 ? 'bloque' : `bloque-${i + 1}`] = seccionBloque({
-        idioma, kicker: i === 0 ? kicker : texto(idioma, 'tienda.bloque.kicker_presupuesto'), titulo: i === 0 ? titulo : null, servicios: b.servicios, indice: i, wa, chipDemo: p.chipDemo, consultar: p.consultar,
+        idioma, kicker: i === 0 ? kicker : texto(idioma, 'tienda.bloque.kicker_presupuesto'), titulo: i === 0 ? titulo : null, servicios: b.servicios, indice: i, wa, chipDemo: p.chipDemo, consultar: p.consultar, catalogo: p.catalogo,
       });
     });
     const cabeza = o.cabeza && !soloPresupuesto ? entradaDe({ clave: o.cabeza, tramos: o.cabezaTramos }, p.consultar) : null;
@@ -453,6 +476,7 @@ export function contenidos(html, archivo, p) {
     c.hub = HUB.circuitos.map((clave) => `<div class="tienda-hub" data-tienda-hub="${clave}"></div>`);
     base.hub = HUB.circuitos.map((clave) => entradaDe({ clave }, p.consultar));
   }
+  if (UNIDADES[archivo] && conVitrina) c.unidad = UNIDADES[archivo].map(([, a]) => escapar(a));
   if ((o || esHub) && conVitrina) {
     scripts.push(`<script type="application/json" id="tienda-config">${jsonEnHTML(base)}</script>`);
     despues.push(...VITRINA_JS());
@@ -471,7 +495,9 @@ export function transformarPagina(entrada, archivo, p) {
   if (!esPagina(entrada) || !p.activa) return entrada;
   const html = ponerZonas(entrada, archivo);
   const esperadas = zonasDe(archivo);
-  const halladas = [...html.matchAll(ZONA_RE)].map((m) => m[1]);
+  const todas = [...html.matchAll(ZONA_RE)].map((m) => m[1]);
+  const halladas = todas.filter((n) => n !== 'unidad');
+  if (todas.length - halladas.length !== (UNIDADES[archivo] || []).length) throw new Error(`${archivo}: ${todas.length - halladas.length} zonas unidad`);
   if (halladas.join(',') !== esperadas.join(',')) {
     throw new Error(`${archivo}: zonas TIENDA [${halladas.join(', ')}], se esperaban [${esperadas.join(', ')}]`);
   }
@@ -502,10 +528,10 @@ export function paginasDe(raiz) {
  * Rehúsa llenar las zonas de un repositorio con un perfil que no es el de
  * producción: el árbol del repo nunca lleva hosts de la demo (G2).
  */
-export async function generarTienda({ raiz, perfil, enlaces = null }) {
+export async function generarTienda({ raiz, perfil, enlaces = null, catalogo = null }) {
   if (!raiz || !path.isAbsolute(raiz)) throw new Error('generarTienda: raiz tiene que ser una ruta absoluta');
   if (!fs.existsSync(path.join(raiz, 'index.html'))) throw new Error('generarTienda: raiz no es el sitio');
-  const p = leerPerfil(perfil, enlaces);
+  const p = leerPerfil(perfil, enlaces, catalogo);
   if (p.activa && fs.existsSync(path.join(raiz, '.git')) && p.nombre !== 'produccion') {
     throw new Error('generarTienda: un perfil que no es el de producción no se escribe en el repositorio; la demo se arma en su copia');
   }

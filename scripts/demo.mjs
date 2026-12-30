@@ -155,7 +155,13 @@ export const MANIFIESTO = [
         if (c.enlaces === null) c.pendiente('O4: sin los enlaces del catálogo de Apacheta: el pie sale sin «Botón de arrepentimiento»');
         else if (!c.enlaces.cancelar) c.pendiente('O4: el catálogo de Apacheta no manda enlaces.cancelar: el pie sale sin «Botón de arrepentimiento»');
       }
-      await generarTienda({ raiz: c.sitio, perfil: c.perfil, enlaces: c.enlaces });
+      // `base`: qué servicios trae el catálogo (el esqueleto) y si la unidad por personas es la que dicen los textos.
+      if (c.base) {
+        const { unidadesDistintas } = await import(pathToFileURL(path.join(c.sitio, 'scripts/tienda-mapa.mjs')).href);
+        const otras = unidadesDistintas ? unidadesDistintas(c.base.es) : [];
+        if (otras.length) c.pendiente(`O4, unidades: el catálogo da otra unidad por personas que los textos (UNIDADES en scripts/tienda-mapa.mjs): ${otras.join(', ')}`);
+      }
+      await generarTienda({ raiz: c.sitio, perfil: c.perfil, enlaces: c.enlaces, catalogo: c.base ? c.base.es : null });
       for (const rel of archivosDe(c.sitio)) {
         if (!antes.has(rel)) c.agregado(rel);
         else if (antes.get(rel) !== huellaArchivo(c.sitio, rel)) c.cambiado(rel);
@@ -333,7 +339,7 @@ export async function aplicarManifiesto({ salida, perfil, sha, ahora = new Date(
   for (const entrada of manifiesto) {
     const r = { id: entrada.id, cambiados: [], agregados: [], quitados: [] };
     const c = {
-      sitio, perfil, textos, fuentes, enlaces,
+      sitio, perfil, textos, fuentes, enlaces, base,
       cambiado: (rel) => { if (!r.cambiados.includes(rel) && !r.agregados.includes(rel)) r.cambiados.push(rel); },
       agregado: (rel) => { if (!r.agregados.includes(rel)) r.agregados.push(rel); },
       quitado: (rel) => r.quitados.push(rel),

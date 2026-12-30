@@ -159,6 +159,58 @@ export const HUB = Object.freeze({
   },
 });
 
+// En qué unidad se viaja, donde la página lo dice de otro modo que el servicio
+// que se reserva: www cotiza cada viaje y elige la unidad por el camino; el
+// catálogo la da por la cantidad de personas, igual en todos los servicios
+// (TRAMOS_DICHOS; si cambia, armar lo avisa). Cada par: la frase de www, que
+// aparece una sola vez en <main>, y la de la vitrina; en el orden de la página.
+export const TRAMOS_DICHOS = '1-4 camioneta 4x4, 5-19 combi 19+1';
+export const UNIDADES = Object.freeze({
+  'turismo.html': [
+    ['o solo ida como traslado. Combi.', 'o solo ida como traslado. Combi o 4x4, según el grupo.'],
+    ['En las rutas asfaltadas, una combi de 19+1 plazas. Donde el camino pasa a ser de ripio o sube a la Puna (Iruya, el Hornocal), usamos una camioneta 4x4 o una combi preparada para esos caminos. Se lo indicamos al cotizar, para que no haya sorpresas al momento de la búsqueda.',
+      'Depende de cuántas personas viajen: hasta 4, en camioneta 4x4; de 5 a 19, en una combi de 19+1 plazas. Es así en todos los destinos, en asfalto o en ripio, y la tarjeta de cada destino muestra la unidad para su grupo.'],
+  ],
+  'en/tours-and-transfers.html': [
+    ['or one way as a transfer. Minibus.', 'or one way as a transfer. Minibus or 4x4, depending on the group.'],
+    ['On the paved routes, a 19-seat minibus. Where the road turns to gravel or climbs into the Puna (Iruya, the Hornocal, the approach to the salt flats), we use a 4x4 pickup or a minibus prepared for those roads. We tell you which one when we quote, so there are no surprises at pickup.',
+      'It depends on how many of you are traveling: up to 4 people, a 4x4 pickup; 5 to 19, a 19-seat minibus. It is the same for every destination, on paved or gravel roads, and each destination card shows the vehicle for your group.'],
+  ],
+  'pt/passeios-e-traslados.html': [
+    ['ou só ida como traslado. Van.', 'ou só ida como traslado. Van ou 4x4, conforme o grupo.'],
+    ['Nas estradas asfaltadas, uma van de 19+1 lugares. Onde a estrada passa a ser de cascalho ou sobe muito (Iruya, o Hornocal), usamos uma caminhonete 4x4 ou uma van preparada para esses caminhos. Informamos no orçamento, para que não haja surpresas na hora de buscar vocês.',
+      'Depende de quantas pessoas viajam: até 4, em caminhonete 4x4; de 5 a 19, em uma van de 19+1 lugares. É assim em todos os destinos, no asfalto ou no cascalho, e o cartão de cada destino mostra o veículo para o seu grupo.'],
+  ],
+  'traslado-salta-purmamarca-tilcara-humahuaca.html': [
+    ['Traslado en combi de Salta a Purmamarca', 'Traslado privado de Salta a Purmamarca'],
+    ['Una combi privada de 19+1 plazas con chofer profesional, desde su hotel', 'Un viaje privado con chofer profesional, en camioneta 4x4 hasta 4 personas y en combi de 19+1 plazas de 5 a 19, desde su hotel'],
+    ['Combi privada de 19+1 plazas; 4x4 o combi para ripio con el Hornocal', 'Camioneta 4x4 hasta 4 personas; combi de 19+1 plazas de 5 a 19'],
+    ['Combi privada de 19+1 plazas con chofer, desde', 'Camioneta 4x4 o combi de 19+1 plazas con chofer, según el grupo, desde'],
+    ['Una combi privada de 19+1 plazas con chofer profesional; para más', 'Una unidad privada con chofer profesional: camioneta 4x4 hasta 4 personas, combi de 19+1 plazas de 5 a 19; para más'],
+    ['Cotizamos la combi completa', 'Cotizamos la unidad completa'],
+  ],
+  'en/salta-to-purmamarca-tilcara-humahuaca.html': [
+    ['Salta to Purmamarca, Tilcara and Humahuaca by private minibus.', 'Private transfer from Salta to Purmamarca, Tilcara and Humahuaca.'],
+    ['A private 19-seat minibus with a professional driver, from your hotel', 'A private trip with a professional driver, in a 4x4 pickup for up to 4 people or a 19-seat minibus for 5 to 19, from your hotel'],
+    ['A private 19-seat minibus; a 4x4 or gravel-ready minibus for the Hornocal', '4x4 pickup for up to 4 people; 19-seat minibus for 5 to 19'],
+    ['A private 19-seat minibus with a driver, from', 'A private 4x4 pickup or 19-seat minibus with a driver, depending on your group, from'],
+    ['A private 19-seat minibus for the group, with a professional driver; a group of 4 to 10 travels with room to spare, and larger groups', 'A private vehicle with a professional driver: a 4x4 pickup for up to 4 people, a 19-seat minibus for 5 to 19; larger groups'],
+  ],
+  'pt/traslado-salta-purmamarca-tilcara-humahuaca.html': [
+    ['Traslado de van de Salta a Purmamarca', 'Traslado privativo de Salta a Purmamarca'],
+    ['Uma van privativa de 19+1 lugares com motorista profissional, do seu hotel', 'Uma viagem privativa com motorista profissional, em caminhonete 4x4 até 4 pessoas e em van de 19+1 lugares de 5 a 19, do seu hotel'],
+    ['Van privativa de 19+1 lugares; 4x4 ou van para cascalho no Hornocal', 'Caminhonete 4x4 até 4 pessoas; van de 19+1 lugares de 5 a 19'],
+    ['Van privativa de 19+1 lugares com motorista, do seu', 'Caminhonete 4x4 ou van de 19+1 lugares com motorista, conforme o grupo, do seu'],
+    ['Uma van privativa de 19+1 lugares para o grupo, com motorista profissional: um grupo de 4 a 10 pessoas viaja com espaço de sobra, e os grupos maiores', 'Um veículo privativo com motorista profissional: caminhonete 4x4 até 4 pessoas, van de 19+1 lugares de 5 a 19; os grupos maiores'],
+    ['O orçamento é da van inteira', 'O orçamento é do veículo inteiro'],
+  ],
+});
+
+/** Los servicios con precio del catálogo cuya unidad por personas no es la que dicen los textos de UNIDADES. */
+export const unidadesDistintas = (catalogo) => catalogo.servicios
+  .filter((s) => s && s.precio && (s.precio.tramos || []).map((x) => `${x.pasajeros_min}-${x.pasajeros_max} ${x.vehiculo}`).join(', ') !== TRAMOS_DICHOS)
+  .map((s) => s.clave || s.id);
+
 /** Idioma de un archivo del sitio por su carpeta. */
 export const idiomaDe = (archivo) => (archivo.startsWith('en/') ? 'en' : archivo.startsWith('pt/') ? 'pt' : 'es');
 

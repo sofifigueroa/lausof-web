@@ -40,11 +40,11 @@ const ENLACES = { cancelar: `${SITIO}/lausof/cancelar`, condiciones: `${SITIO}/l
 
 // La salida de la vitrina para todas las páginas, una vez por perfil.
 const salidas = new Map();
-async function salida(perfil = perfilDemo(), enlaces = null) {
-  const clave = JSON.stringify([perfil, enlaces]);
+async function salida(perfil = perfilDemo(), enlaces = null, cat = null) {
+  const clave = JSON.stringify([perfil, enlaces, cat]);
   if (!salidas.has(clave)) {
     const { transformarPagina, leerPerfil } = await cargar();
-    const p = leerPerfil(perfil, enlaces);
+    const p = leerPerfil(perfil, enlaces, cat);
     salidas.set(clave, Object.fromEntries(Object.entries(paginas).map(([a, html]) => [a, transformarPagina(html, a, p)])));
   }
   return salidas.get(clave);
@@ -60,7 +60,7 @@ const idiomaDe = (a) => (a.startsWith('en/') ? 'en' : a.startsWith('pt/') ? 'pt'
 /* ---- el árbol del repo: zonas vacías ------------------------------------- */
 
 test('producción no cambia: las páginas del repo no llevan zonas TIENDA y el perfil apagado no escribe nada', async () => {
-  const { transformarPagina, leerPerfil, zonasDe, ponerZonas } = await cargar();
+  const { transformarPagina, leerPerfil, zonasDe, ponerZonas, UNIDADES } = await cargar();
   const p = leerPerfil(perfilProduccion);
   for (const [archivo, html] of Object.entries(paginas)) {
     assert.doesNotMatch(html, /GENERADO:TIENDA|tienda-config|\/js\/tienda\.js/, `${archivo}: la vitrina en el repo`);
@@ -68,7 +68,9 @@ test('producción no cambia: las páginas del repo no llevan zonas TIENDA y el p
     if (!/<body[\s>]/.test(html)) continue;
     // En la copia de la demo, cada página recibe exactamente sus zonas, una vez.
     const marcada = ponerZonas(html, archivo);
-    assert.deepStrictEqual([...marcada.matchAll(/<!-- GENERADO:TIENDA ([a-z0-9-]+) -->/g)].map((m) => m[1]), zonasDe(archivo), archivo);
+    const zonas = [...marcada.matchAll(/<!-- GENERADO:TIENDA ([a-z0-9-]+) -->/g)].map((m) => m[1]);
+    assert.deepStrictEqual(zonas.filter((n) => n !== 'unidad'), zonasDe(archivo), archivo);
+    assert.strictEqual(zonas.filter((n) => n === 'unidad').length, (UNIDADES[archivo] || []).length, archivo);
     assert.strictEqual(ponerZonas(marcada, archivo), marcada, `${archivo}: ponerZonas no es idempotente`);
   }
   // Control en rojo: una zona de más (una página editada a mano) no se genera.
@@ -831,6 +833,27 @@ test('mientras carga, sólo reserva la zona de precio la tarjeta de un servicio 
   assert.deepStrictEqual(esqueletos((await salida())['golf-torneos.html']), [conZona, corto]);
   const consulta = await salida(perfilDemo({ consultar: ['spa_ida', 'spa_ida_vuelta'] }));
   assert.deepStrictEqual(esqueletos(consulta['traslado-salta-san-pedro-de-atacama.html']), [corto, corto]);
+});
+
+test('mientras carga, tantas tarjetas como las que se van a dibujar: con otra cantidad, la página salta al llegar los precios', async () => {
+  const cat = catalogo();
+  const sin = (...claves) => ({ ...cat, servicios: cat.servicios.filter((s) => !claves.includes(s.clave)) });
+  const cuantas = async (archivo, c) => {
+    const html = (await salida(perfilDemo(), null, c))[archivo];
+    const { ctx, config } = await ctxDe(archivo);
+    const hechas = t.bloque(c, config.bloques[0].servicios, 2, ctx).zonas.length;
+    const primero = html.match(/data-tienda-bloque="0"[\s\S]*?<\/section>/)[0];
+    return [(primero.match(/tienda-esqueleto/g) || []).length, hechas];
+  };
+  assert.deepStrictEqual(await cuantas('traslado-salta-cachi.html', cat), [5, 5]);
+  assert.deepStrictEqual(await cuantas('golf-torneos.html', sin('ev_golf')), [1, 1]);
+  assert.deepStrictEqual(await cuantas('viajes-internacionales.html', sin('uyuni_ida')), [2, 2]);
+});
+
+test('unidadesDistintas nombra los servicios cuya unidad por personas ya no es la que dicen los textos', async () => {
+  const { unidadesDistintas } = await cargar();
+  const tramos = (corte) => [{ pasajeros_min: 1, pasajeros_max: corte, vehiculo: 'camioneta 4x4' }, { pasajeros_min: corte + 1, pasajeros_max: 19, vehiculo: 'combi 19+1' }];
+  assert.deepStrictEqual(unidadesDistintas({ servicios: [{ clave: 'a', precio: { tramos: tramos(4) } }, { clave: 'b', precio: { tramos: tramos(3) } }, { clave: 'c', precio: null }] }), ['b']);
 });
 
 test('un servicio que el catálogo no trae no dibuja tarjeta; si no queda ninguno, el bloque se oculta', async () => {
