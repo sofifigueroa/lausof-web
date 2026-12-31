@@ -219,13 +219,13 @@ test('el hub nombra las fiestas de diciembre a febrero, con fecha verificada o a
     assert.ok(m, `el hub no tiene la tarjeta "${titulo}"`);
     return visible(m[1]);
   };
-  assert.match(tarjeta('Festival Provincial de los 7 Colores'), /Domingo 6 de diciembre de 2026/);
-  assert.match(tarjeta('Enero Tilcareño'), /2027, a confirmar/);
-  assert.match(tarjeta('Festival de la Tradición Calchaquí, en Cachi'), /2027, a confirmar/);
-  assert.match(tarjeta('Carnaval 2027 en la ciudad de Salta'), /a confirmar/);
+  assert.match(tarjeta('Festival Provincial de los 7 Colores'), /domingo 6 de diciembre de 2026; la de 2027, a confirmar/);
+  assert.match(tarjeta('Enero Tilcareño'), /enero de 2027[\s\S]*sábado 9[\s\S]*domingo 31/);
+  assert.match(tarjeta('Festival de la Tradición Calchaquí, en Cachi'), /sábado 23 y el domingo 24 de enero de 2027/);
+  assert.match(tarjeta('Carnaval 2027 en la ciudad de Salta'), /en definición/);
   const aviso = visible(html.slice(html.indexOf('id="eventos"')).match(/<p class="recitales-aviso">([\s\S]*?)<\/p>/)[1]);
-  assert.match(aviso, /03\/11\/2026/, 'las fuentes de las fiestas no están fechadas');
-  for (const fuente of ['turismo.jujuy.gob.ar', 'todojujuy.com', 'culturasalta.gov.ar']) {
+  assert.match(aviso, /31\/12\/2026/, 'las fuentes de las fiestas no están fechadas');
+  for (const fuente of ['turismo.jujuy.gob.ar', 'senadosalta.gob.ar', 'informatesalta.com.ar']) {
     assert.ok(html.includes(fuente), `falta la fuente ${fuente}`);
   }
 });

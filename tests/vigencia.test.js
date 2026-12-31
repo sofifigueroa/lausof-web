@@ -245,6 +245,15 @@ for (const nombre of CON_VIGENCIA) {
     if (nota) assert.strictEqual(nota.hidden, true);
   });
 
+  if (nombre === HUB) {
+    test(`${nombre}: las fechas anteriores van plegadas, con su título a la vista`, () => {
+      const bloque = domDe(html).querySelector('[data-anteriores]');
+      assert.strictEqual(bloque.tag, 'details');
+      assert.ok(!('open' in bloque.attrs), 'el bloque se sirve desplegado');
+      assert.ok(bloque.querySelector('summary').querySelector('h3'), 'el título no está en el <summary>');
+    });
+  }
+
   if (esEvento) {
     test(`${nombre}: la nota de edición pasada va arriba, una sola vez, y aparece cuando pasaron todas las fechas`, () => {
       const visible = sinComentarios(html);

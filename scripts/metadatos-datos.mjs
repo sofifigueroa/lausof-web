@@ -83,7 +83,7 @@ export const METADATOS = {
   },
   "feriados-fines-de-semana-largos.html": {
     "titulo": "Feriados y fines de semana largos 2026-2027 en Salta | Lausof",
-    "descripcion": "Feriados y fines de semana largos de noviembre de 2026 a diciembre de 2027, con su fuente oficial, y los viajes en grupo que salen de Salta en esas fechas."
+    "descripcion": "Feriados y fines de semana largos hasta diciembre de 2027, cada uno con su fuente, y los viajes en grupo que salen de Salta en esas fechas."
   },
   "flota-en-venta.html": {
     "titulo": "Flota en venta: unidades usadas en Salta | Lausof",

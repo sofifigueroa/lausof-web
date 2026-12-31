@@ -56,9 +56,12 @@
 
 /* ---- fechas anteriores ----
    Las filas que ya pasaron siguen en la página, debajo de las próximas, con
-   la misma ficha en tono apagado: borde gris en vez de dorado, sin sombra. */
+   la misma ficha en tono apagado: borde gris en vez de dorado, sin sombra.
+   En el hub de feriados el bloque es un <details>: se despliega al tocarlo. */
 .fechas-anteriores{margin:40px 0 0;max-width:860px}
 .fechas-anteriores h3{font-size:1.05rem;color:var(--ink-mid);margin:0}
+.fechas-anteriores summary{cursor:pointer;padding:12px 0;color:var(--ink-mid)}
+.fechas-anteriores summary h3{display:inline}
 .fechas-anteriores .recitales{margin-top:14px}
 .recitales li.fila-pasada{background:var(--paper);border-left-color:var(--border);box-shadow:none}
 .recitales li.fila-pasada time{color:var(--ink-soft)}
