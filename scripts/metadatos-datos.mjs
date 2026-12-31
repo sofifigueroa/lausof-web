@@ -175,7 +175,7 @@ export const METADATOS = {
   },
   "traslado-serenata-a-cafayate.html": {
     "titulo": "Traslado a la Serenata a Cafayate 2027 desde Salta | Lausof",
-    "descripcion": "Combi 19+1 con chofer de Salta a la Serenata a Cafayate, 25, 26 y 27 de febrero de 2027: 189 km por la RN 68, con el chofer esperando y la vuelta en la noche."
+    "descripcion": "Combi 19+1 con chofer de Salta a la Serenata a Cafayate, 25, 26 y 27 de febrero de 2027: 190 km por la RN 68, con el chofer esperando y la vuelta en la noche."
   },
   "traslado-tren-a-las-nubes.html": {
     "titulo": "Traslado al Tren a las Nubes desde Salta | Lausof",

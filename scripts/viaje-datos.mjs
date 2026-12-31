@@ -366,19 +366,19 @@ export const VIAJES = {
   "traslado-carnaval-quebrada-de-humahuaca.html": {
     "filas": {
       "duracion": {
-        "valor": "Ida y vuelta cada noche o la unidad a disposición; de 2 h 15 a 3 h según el pueblo, tiempo aproximado",
+        "valor": "Ida y vuelta cada noche o la unidad a disposición; de 2 h 50 a 3 h 45 según el pueblo, tiempo aproximado",
         "fuente": [
           "o con la unidad a disposición durante los días de carnaval",
-          "179 km por la RN 9 y la RN 52, unas 2 h 15 de manejo",
-          "239 km por la RN 9, unas 3 h de manejo"
+          "unos 188 km por la autopista a San Salvador de Jujuy, la RN 9 y la RN 52, unas 2 h 50 de manejo",
+          "unos 250 km desde Salta, unas 3 h 45 de manejo"
         ]
       },
       "distancia": {
-        "valor": "Purmamarca 179 km, Tilcara 197 km y Humahuaca 239 km, por la RN 9",
+        "valor": "Unos 188 km a Purmamarca y 250 km a Humahuaca; Tilcara, unos 26 km al norte de Purmamarca",
         "fuente": [
-          "179 km por la RN 9 y la RN 52, unas 2 h 15 de manejo",
-          "197 km por la RN 9, unas 2 h 30 de manejo",
-          "239 km por la RN 9, unas 3 h de manejo"
+          "unos 188 km por la autopista a San Salvador de Jujuy, la RN 9 y la RN 52, unas 2 h 50 de manejo",
+          "unos 26 km más al norte de Purmamarca, por la RN 9",
+          "unos 250 km desde Salta, unas 3 h 45 de manejo"
         ]
       },
       "salida": {
@@ -782,17 +782,17 @@ export const VIAJES = {
   "traslado-serenata-a-cafayate.html": {
     "filas": {
       "duracion": {
-        "valor": "Ida y vuelta en la misma noche, o la unidad a disposición si el grupo se queda; unas 2 h 20 de manejo, tiempo aproximado",
+        "valor": "Ida y vuelta en la misma noche, o la unidad a disposición si el grupo se queda; unas 2 h 30 de manejo, tiempo aproximado",
         "fuente": [
           "Ida y vuelta en la misma noche, o la unidad a disposición",
           "si el grupo se queda en Cafayate",
-          "Unas 2 h 20 de manejo en auto"
+          "Unas 2 h 30 de manejo en auto"
         ]
       },
       "distancia": {
-        "valor": "189 km por la RN 68 y la Quebrada de las Conchas",
+        "valor": "Unos 190 km por la RN 68 y la Quebrada de las Conchas",
         "fuente": [
-          "189 km por la RN 68, pasando por Cerrillos"
+          "Unos 190 km por la RN 68, pasando por Cerrillos"
         ]
       },
       "salida": {
@@ -826,11 +826,11 @@ export const VIAJES = {
   "traslado-tren-a-las-nubes.html": {
     "filas": {
       "duracion": {
-        "valor": "Ida y vuelta en el día: unas 2 h 50 sin paradas y entre 3 y 4 horas con paradas, tiempos aproximados",
+        "valor": "Ida y vuelta en el día: unas 3 h sin paradas y hasta 4 horas con paradas, tiempos aproximados",
         "fuente": [
           "volvemos a Salta el mismo día",
-          "alrededor de 2 h 50 de manejo sin paradas",
-          "conviene calcular entre 3 y 4 horas"
+          "alrededor de 3 h de manejo sin paradas",
+          "conviene calcular hasta 4 horas"
         ]
       },
       "distancia": {
@@ -996,17 +996,17 @@ export const VIAJES = {
   "traslados-trail-jujuy-utmb.html": {
     "filas": {
       "duracion": {
-        "valor": "Los traslados de la semana de carrera; unas 2 h 15 de Salta a Purmamarca y 20 minutos de Purmamarca a Tilcara",
+        "valor": "Los traslados de la semana de carrera; unas 2 h 50 de Salta a Purmamarca y 20 minutos de Purmamarca a Tilcara",
         "fuente": [
           "Los traslados de toda la semana de carrera",
-          "alrededor de 2 h 15 de manejo",
+          "alrededor de 2 h 50 de manejo",
           "unos 20 minutos de manejo"
         ]
       },
       "distancia": {
-        "valor": "Unos 179 km de Salta a Purmamarca; 64 km de San Salvador de Jujuy a Purmamarca",
+        "valor": "Unos 188 km de Salta a Purmamarca; 64 km de San Salvador de Jujuy a Purmamarca",
         "fuente": [
-          "unos 179 km por la RN 9 y la RN 52",
+          "unos 188 km por la autopista a San Salvador de Jujuy, la RN 9 y la RN 52",
           "de la capital a Purmamarca hay 64 km"
         ]
       },
@@ -1233,17 +1233,17 @@ export const VIAJES = {
   "en/jujuy-utmb-trail-race-transfers.html": {
     "filas": {
       "duracion": {
-        "valor": "Every ride of race week; about 2 h 15 min from Salta to Purmamarca, 20 minutes from Purmamarca to Tilcara",
+        "valor": "Every ride of race week; about 2 h 50 min from Salta to Purmamarca, 20 minutes from Purmamarca to Tilcara",
         "fuente": [
           "Every ride of race week",
-          "on routes RN 9 and RN 52, roughly 2 h 15 min",
+          "routes RN 9 and RN 52, roughly 2 h 50 min",
           "apart, about 20 minutes"
         ]
       },
       "distancia": {
-        "valor": "About 179 km (111 miles) from Salta to Purmamarca; 64 km (40 miles) from Jujuy city",
+        "valor": "About 188 km (117 miles) from Salta to Purmamarca; 64 km (40 miles) from Jujuy city",
         "fuente": [
-          "From Salta to Purmamarca it is about 179 km (111 miles)",
+          "From Salta to Purmamarca it is about 188 km (117 miles)",
           "from the city to Purmamarca it is 64 km (40 miles)"
         ]
       },
@@ -1765,11 +1765,11 @@ export const VIAJES = {
   "en/train-to-the-clouds-transfer.html": {
     "filas": {
       "duracion": {
-        "valor": "Same-day round trip; about 2 h 50 min of driving without stops, 3 to 4 hours with stops",
+        "valor": "Same-day round trip; about 3 hours of driving without stops, up to 4 hours with stops",
         "fuente": [
           "bring you back to Salta the same day",
-          "roughly 2 h 50 min of driving without stops",
-          "plan on 3 to 4 hours"
+          "roughly 3 hours of driving without stops",
+          "plan on up to 4 hours"
         ]
       },
       "distancia": {
@@ -1812,19 +1812,19 @@ export const VIAJES = {
   "en/transfer-carnival-quebrada-de-humahuaca.html": {
     "filas": {
       "duracion": {
-        "valor": "Nightly round trip or a vehicle at your disposal; about 2 h 15 to 3 h by car depending on the village (estimated)",
+        "valor": "Nightly round trip or a vehicle at your disposal; about 2 h 50 to 3 h 45 by car depending on the village (estimated)",
         "fuente": [
           "every night, or with the vehicle and driver at your disposal for the carnival days",
-          "179 km (111 mi), about 2 h 15 by car",
-          "239 km (149 mi), about 3 h by car"
+          "about 188 km (117 mi), 2 h 50 by car",
+          "about 250 km (155 mi), 3 h 45 by car"
         ]
       },
       "distancia": {
-        "valor": "Purmamarca 179 km (111 mi), Tilcara 197 km (122 mi), Humahuaca 239 km (149 mi) from Salta city",
+        "valor": "About 188 km (117 mi) to Purmamarca and 250 km (155 mi) to Humahuaca from Salta city; Tilcara is about 26 km (16 mi) north of Purmamarca",
         "fuente": [
-          "179 km (111 mi), about 2 h 15 by car",
-          "197 km (122 mi), about 2 h 30 by car",
-          "239 km (149 mi), about 3 h by car"
+          "about 188 km (117 mi), 2 h 50 by car",
+          "about 26 km (16 mi) north of Purmamarca",
+          "about 250 km (155 mi), 3 h 45 by car"
         ]
       },
       "salida": {
