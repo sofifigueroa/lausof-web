@@ -331,7 +331,6 @@ export const UNIDADES = Object.freeze({
     ['Combi privada de 19+1 plazas con chofer, desde', 'Camioneta 4x4 o combi de 19+1 plazas con chofer, según el grupo, desde'],
     ['Una combi privada de 19+1 plazas con chofer profesional; para más', 'Una unidad privada con chofer profesional: camioneta 4x4 hasta 4 personas, combi de 19+1 plazas de 5 a 19; para más'],
     ['Camioneta 4x4 o combi preparada para ripio cuando el plan incluye el Hornocal', 'Las dos unidades van preparadas para el ripio del Hornocal, si el plan lo incluye'],
-    ['Cotizamos la combi completa', 'Cotizamos la unidad completa'],
     ['¿Cuánto equipaje entra en la combi?', '¿Cuánto equipaje entra en la unidad?'],
   ],
   'en/salta-to-purmamarca-tilcara-humahuaca.html': [
@@ -350,7 +349,6 @@ export const UNIDADES = Object.freeze({
     ['Van privativa de 19+1 lugares com motorista, do seu', 'Caminhonete 4x4 ou van de 19+1 lugares com motorista, conforme o grupo, do seu'],
     ['Uma van privativa de 19+1 lugares para o grupo, com motorista profissional: um grupo de 4 a 10 pessoas viaja com espaço de sobra, e os grupos maiores', 'Um veículo privativo com motorista profissional: caminhonete 4x4 até 4 pessoas, van de 19+1 lugares de 5 a 19; os grupos maiores'],
     ['Caminhonete 4x4 ou van preparada para cascalho quando o plano inclui o Hornocal', 'Os dois veículos vão preparados para o cascalho do Hornocal, se o plano incluir esse trecho'],
-    ['O orçamento é da van inteira', 'O orçamento é do veículo inteiro'],
     ['Quanta bagagem cabe na van?', 'Quanta bagagem cabe no veículo?'],
   ],
   'salinas-grandes-desde-salta.html': [
@@ -359,7 +357,6 @@ export const UNIDADES = Object.freeze({
     ['Combi privada con chofer, desde su hotel', 'Camioneta 4x4 o combi de 19+1 plazas con chofer, según el grupo, desde su hotel'],
     ['Una combi privada de 19+1 plazas con chofer profesional; para más', 'Una unidad privada con chofer profesional: camioneta 4x4 hasta 4 personas, combi de 19+1 plazas de 5 a 19; para más'],
     ['O una camioneta 4x4, según el grupo; unidades preparadas para la altura', 'Unidades preparadas para la altura'],
-    ['Cotizamos la combi completa', 'Cotizamos la unidad completa'],
   ],
   'en/salinas-grandes-from-salta.html': [
     ['A private minibus with a professional driver, from your hotel', `${VIAJE.en}, from your hotel`],
@@ -374,7 +371,6 @@ export const UNIDADES = Object.freeze({
     ['Van privativa com motorista, do seu hotel', 'Caminhonete 4x4 ou van de 19+1 lugares com motorista, conforme o grupo, do seu hotel'],
     ['Uma van privativa de 19+1 lugares para o grupo, com motorista profissional: um grupo de 4 a 10 pessoas viaja com espaço de sobra, e os grupos maiores', 'Um veículo privativo com motorista profissional: caminhonete 4x4 até 4 pessoas, van de 19+1 lugares de 5 a 19; os grupos maiores'],
     ['Ou uma caminhonete 4x4, conforme o grupo; veículos preparados para a altitude', 'Veículos preparados para a altitude'],
-    ['O orçamento é pela van inteira', 'O orçamento é pelo veículo inteiro'],
   ],
   'traslado-salta-san-antonio-de-los-cobres.html': [
     ['Combis de 19+1 plazas o camionetas 4x4, según el grupo y el camino', TRAMOS.es],
