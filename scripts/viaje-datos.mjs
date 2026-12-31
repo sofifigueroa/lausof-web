@@ -107,18 +107,18 @@ export const VIAJES = {
   "charter-recitales.html": {
     "filas": {
       "duracion": {
-        "valor": "Ida y vuelta la misma noche; unas 4 h de manejo por trayecto a Tucumán y 1 h 30 a Jujuy",
+        "valor": "Ida y vuelta la misma noche; unas 4 h de manejo por trayecto a Tucumán y 1 h 35 a Jujuy",
         "fuente": [
           "Ida y vuelta la misma noche",
           "Alrededor de 4 horas de manejo por trayecto",
-          "Alrededor de 1 hora y media de manejo por trayecto"
+          "Alrededor de 1 h 35 de manejo por trayecto"
         ]
       },
       "distancia": {
-        "valor": "Unos 310 km a San Miguel de Tucumán; entre 99 y 115 km a San Salvador de Jujuy",
+        "valor": "Unos 310 km a San Miguel de Tucumán; unos 120 km a San Salvador de Jujuy",
         "fuente": [
           "Unos 310 km por la RN 9 y la RN 34",
-          "Entre 99 y 115 km según el camino"
+          "Unos 120 km por la autopista"
         ]
       },
       "salida": {
