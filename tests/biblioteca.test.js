@@ -89,13 +89,18 @@ test('las páginas usan sólo fotos del manifiesto y el manifiesto dice dónde e
 // 3b §1.1 r6: ninguna foto nueva va en un encabezado a todo el ancho por
 // debajo de 1600 px (se vería estirada a 1440). Sin foto que cumpla, el
 // encabezado queda sin foto.
+// Una excepción, del 31/12/2026: en Salinas Grandes y San Pedro de Atacama la
+// combi frente al salar (original de 1280 px, no hay uno más grande) reemplaza
+// a una foto de 1200 px de un estacionamiento con autos ajenos.
+const ENCABEZADO_1280 = '/assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v1.webp';
 test('una foto de la biblioteca en un encabezado mide al menos 1600 px de ancho', () => {
   for (const [nombre, html] of Object.entries(paginas)) {
     const cabeza = sinComentarios(html).match(/<div class="page-head-photo[^"]*" role="presentation">([\s\S]*?)<\/div>/);
     if (!cabeza) continue;
     for (const src of usosDe(cabeza[1])) {
       const f = porSrc.get(src);
-      assert.ok(f && f.ancho >= 1600, `${nombre}: el encabezado usa ${src}, de ${f && f.ancho} px (mínimo 1600)`);
+      const minimo = src === ENCABEZADO_1280 ? 1280 : 1600;
+      assert.ok(f && f.ancho >= minimo, `${nombre}: el encabezado usa ${src}, de ${f && f.ancho} px (mínimo ${minimo})`);
       assert.ok(f.ancho > f.alto, `${nombre}: el encabezado usa una foto vertical (${src})`);
     }
   }

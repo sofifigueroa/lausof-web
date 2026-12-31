@@ -298,7 +298,11 @@
    "lote": "lote-1",
    "aprobada": "2026-11-06",
    "sha256": "9b3aecd343ee9781888dffcc566ec57e7c17aeaeff91432852abfbf6f44adbd3",
-   "usos": []
+   "usos": [
+    "en/tours-and-transfers.html",
+    "pt/passeios-e-traslados.html",
+    "turismo.html"
+   ]
   },
   {
    "id": "F0078",
@@ -655,9 +659,14 @@
    "sha256": "7f7b8a79d4912ca4d042b5c68f2e8d8b9baa61f89f2ec94a6657c13cfaa25d6e",
    "usos": [
     "en/salinas-grandes-from-salta.html",
+    "en/salta-to-san-pedro-de-atacama.html",
+    "en/san-pedro-de-atacama-to-salta.html",
     "galeria.html",
     "pt/salinas-grandes-saindo-de-salta.html",
-    "salinas-grandes-desde-salta.html"
+    "pt/traslado-salta-san-pedro-de-atacama.html",
+    "salinas-grandes-desde-salta.html",
+    "traslado-salta-san-pedro-de-atacama.html",
+    "traslado-san-pedro-de-atacama-salta.html"
    ]
   },
   {
@@ -1295,6 +1304,12 @@
    "vehiculo": true,
    "revisada": "2026-12-28",
    "sha256": "b71ffe4061de1e5a6bdb8a2367a572d499afc29634caab296c4d0f40a39e477a"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "9b3aecd343ee9781888dffcc566ec57e7c17aeaeff91432852abfbf6f44adbd3"
   }
  ]
 }

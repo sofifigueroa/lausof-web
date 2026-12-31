@@ -71,7 +71,7 @@ html.js [data-fotos-cerca]:not(.fotos-cerca) img{display:none}
    Mismo encabezado que turismo, con la foto propia de la ruta. Son fotos de
    Lausof de 1200 px y 60 KB: más livianas que la de la Ruta 68. */
 .page-head-photo.ph-quebrada img{object-position:center 55%}
-.page-head-photo.ph-salinas img{object-position:center 60%}
+.page-head-photo.ph-salinas img{object-position:center 43%}
 
 /* La miga de pan visible (.crumbs) vive en styles.css desde el 05/11/2026:
    la comparten las páginas de empresas, que no cargan esta hoja. */
@@ -130,7 +130,7 @@ html.js [data-fotos-cerca]:not(.fotos-cerca) img{display:none}
 /* ---- encabezados de los viajes internacionales (Salta–San Pedro de
    Atacama, Salta–Uyuni y la página que los agrupa; antes en
    css/internacional.css, que repetía las piezas compartidas) ---- */
-.page-head-photo.ph-atacama img{object-position:center 60%}
+.page-head-photo.ph-atacama img{object-position:center 43%}
 .page-head-photo.ph-uyuni img{object-position:center 55%}
 .page-head-photo.ph-internacional img{object-position:center 55%}
 
