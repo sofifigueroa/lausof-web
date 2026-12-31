@@ -172,7 +172,7 @@ test('la combi en Cafayate está en assets/ sólo con la patente difuminada', ()
 // quedó con el título viejo hasta el 05/11/2026 (7b-revision-pt.md, B1).
 test('el cierre de las tres portadas no ofrece transportar un vehículo', () => {
   const cierres = {
-    'index.html': '¿Tenés un viaje, un grupo o un equipo para trasladar?',
+    'index.html': '¿Hay un viaje, un grupo o un equipo para trasladar?',
     'en/index.html': 'A trip, a group or a crew to move?',
     'pt/index.html': 'Tem uma viagem, um grupo ou uma equipe para transportar?',
   };

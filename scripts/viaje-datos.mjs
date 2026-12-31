@@ -122,14 +122,14 @@ export const VIAJES = {
         ]
       },
       "salida": {
-        "valor": "Salta, en el punto y horario que acordamos con tu grupo según la hora del evento",
+        "valor": "Salta, en el punto y horario que acordamos con el grupo según la hora del evento",
         "fuente": [
-          "Tu grupo sale de Salta en una combi de 19+1 plazas",
+          "El grupo sale de Salta en una combi de 19+1 plazas",
           "Acordamos punto y horario de salida según la hora del evento"
         ]
       },
       "incluye": {
-        "valor": "Chofer profesional, la combi completa para tu grupo, la espera durante el show y la vuelta la misma noche",
+        "valor": "Chofer profesional, la combi completa para el grupo, la espera durante el show y la vuelta la misma noche",
         "fuente": [
           "con chofer profesional, el chofer espera durante el show y vuelven todos juntos la misma noche",
           "reservan la combi completa"
@@ -227,7 +227,7 @@ export const VIAJES = {
       "incluye": {
         "valor": "Chofer profesional que acompaña los tiempos del grupo: esperas, paradas en el camino y regreso",
         "fuente": [
-          "Combis de 19+1 plazas con chofer profesional para que tu grupo viaje junto",
+          "Combis de 19+1 plazas con chofer profesional para que su grupo viaje junto",
           "El chofer acompaña los tiempos del grupo: las esperas, las paradas en el camino y el regreso sin apuro."
         ]
       },

@@ -1,8 +1,8 @@
 // Registro del castellano: las páginas nuevas van en "usted", neutro y cordial
-// (BUILD-BRIEF de Lautaro, 10/10/2026). Las páginas viejas del sitio están en
-// "vos" y no se reescriben en esta tanda: quedan congeladas en la lista de
-// abajo. Toda página que NO esté en esa lista (las de octubre y cualquiera
-// que se sume después) tiene que estar libre de voseo y de tuteo.
+// (BUILD-BRIEF de Lautaro, 10/10/2026). El 31/12/2026 pasaron a usted o a
+// impersonal las 14 páginas que seguían en "vos"; en la lista de abajo queda
+// sólo la 404. Toda página que NO esté en esa lista (cualquiera que se sume
+// después) tiene que estar libre de voseo y de tuteo.
 //
 // El 13/10/2026 se pasaron a usted las cuatro páginas de eventos de octubre
 // (Semana Santa, Tren a las Nubes, trail de Jujuy y Fiesta del Milagro), que
@@ -16,23 +16,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { paginasEs, sinComentarios } = require('./util.js');
 
-// Páginas anteriores a octubre de 2026 que siguen en "vos" (medido el 13/10).
+// Páginas que siguen en "vos" (medido el 31/12/2026).
 const EN_VOS = new Set([
   '404.html',
-  'alquiler-autoelevadores.html',
-  'cargas-refrigeradas.html',
-  'charter-recitales.html',
-  'clubes-deportivos.html',
-  'deposito-galpon.html',
-  'flota-en-venta.html',
-  'golf-torneos.html',
-  'index.html',
-  'logistica-minera.html',
-  'peregrinaciones-eventos.html',
-  'producciones.html',
-  'transporte-de-personal.html',
-  'traslados-empresas.html',
-  'viajes-de-estudio.html',
 ]);
 
 // Formas de vos y de tú. Las del presente y del imperativo voseante llevan

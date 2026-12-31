@@ -55,7 +55,7 @@ export const METADATOS = {
   },
   "alquiler-autoelevadores.html": {
     "titulo": "Alquiler de autoelevadores en Salta, con o sin operador | Lausof",
-    "descripcion": "Autoelevadores Michigan de 3 y 4 toneladas en Salta, con o sin operador, por jornada o por período, en nuestro galpón o en tu obra o depósito."
+    "descripcion": "Autoelevadores Michigan de 3 y 4 toneladas en Salta, con o sin operador, por jornada o por período, en nuestro galpón o en su obra o depósito."
   },
   "alquiler-combi-con-chofer-salta.html": {
     "titulo": "Alquiler de combi con chofer por día en Salta | Lausof",

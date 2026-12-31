@@ -47,9 +47,9 @@ export const PAGINAS = {
   "alquiler-autoelevadores.html": {
     "asunto": "Pedido de cotización — alquiler de autoelevadores",
     "cierre": {
-      "titulo": "¿Necesitás un autoelevador en Salta?",
+      "titulo": "¿Necesita un autoelevador en Salta?",
       "textos": [
-        "Contanos qué hay que mover, dónde y por cuánto tiempo. Te respondemos con el presupuesto por escrito."
+        "Cuéntenos qué hay que mover, dónde y por cuánto tiempo. Le respondemos con el presupuesto por escrito."
       ]
     }
   },
@@ -65,18 +65,18 @@ export const PAGINAS = {
   "cargas-refrigeradas.html": {
     "asunto": "Pedido de cotización — cargas refrigeradas",
     "cierre": {
-      "titulo": "¿Tenés una carga que necesita frío?",
+      "titulo": "¿Tiene una carga que necesita frío?",
       "textos": [
-        "Contanos qué llevás, desde dónde y hasta dónde. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos qué lleva, desde dónde y hasta dónde. Con esos datos, la cotización se envía por escrito."
       ]
     }
   },
   "charter-recitales.html": {
     "asunto": "Pedido de cotización — combis a recitales y festivales",
     "cierre": {
-      "titulo": "¿Tu grupo ya tiene las entradas?",
+      "titulo": "¿El grupo ya tiene las entradas?",
       "textos": [
-        "Contanos la fecha, el evento y cuántos viajan. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos la fecha, el evento y cuántos viajan. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
@@ -84,9 +84,9 @@ export const PAGINAS = {
   "clubes-deportivos.html": {
     "asunto": "Pedido de cotización — traslados para clubes y delegaciones",
     "cierre": {
-      "titulo": "¿Tu equipo juega de visitante?",
+      "titulo": "¿Su equipo juega de visitante?",
       "textos": [
-        "Contanos la fecha del partido, a dónde viajan y cuántos son. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos la fecha del partido, a dónde viajan y cuántos son. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
@@ -94,9 +94,9 @@ export const PAGINAS = {
   "deposito-galpon.html": {
     "asunto": "Pedido de cotización — depósito y galpón",
     "cierre": {
-      "titulo": "¿Buscás depósito o una base en Salta?",
+      "titulo": "¿Busca depósito o una base en Salta?",
       "textos": [
-        "Contanos qué necesitás guardar o mover y por cuánto tiempo. Con esos datos, la propuesta se envía por escrito."
+        "Cuéntenos qué necesita guardar o mover y por cuánto tiempo. Con esos datos, la propuesta se envía por escrito."
       ]
     }
   },
@@ -396,9 +396,9 @@ export const PAGINAS = {
   "flota-en-venta.html": {
     "asunto": "Consulta — flota en venta",
     "cierre": {
-      "titulo": "¿Te interesa alguna unidad?",
+      "titulo": "¿Le interesa alguna unidad?",
       "textos": [
-        "Escribinos y te contamos el estado de la unidad, la documentación y cómo coordinar para verla en Salta Capital."
+        "Escríbanos y le contamos el estado de la unidad, la documentación y cómo coordinar para verla en Salta Capital."
       ],
       "id": "contacto",
       "nota": "Las consultas por las unidades van al WhatsApp de ventas: <a href=\"https://wa.me/5493875092489?text=Hola%20Lausof%2C%20quiero%20consultar%20por%20una%20unidad%20en%20venta%0AUnidad%3A%20\" target=\"_blank\" rel=\"noopener\">387 509-2489</a>."
@@ -418,27 +418,27 @@ export const PAGINAS = {
     "asunto": "Pedido de cotización — traslados para torneos de golf",
     "cierre": {
       "sinLogo": true,
-      "titulo": "¿Tenés que mover una delegación o un grupo?",
+      "titulo": "¿Tiene que trasladar una delegación o un grupo?",
       "textos": [
-        "Contanos cuántos son, desde dónde y hasta dónde. Con esos datos, la cotización se envía por escrito. Para delegaciones de otros deportes, mirá <a href=\"/clubes-deportivos.html\">clubes y delegaciones deportivas</a>."
+        "Cuéntenos cuántos son, desde dónde y hasta dónde. Con esos datos, la cotización se envía por escrito. Para delegaciones de otros deportes, vea <a href=\"/clubes-deportivos.html\">clubes y delegaciones deportivas</a>."
       ]
     }
   },
   "index.html": {
     "asunto": "Pedido de cotización",
     "cierre": {
-      "titulo": "¿Tenés un viaje, un grupo o un equipo para trasladar?",
+      "titulo": "¿Hay un viaje, un grupo o un equipo para trasladar?",
       "textos": [
-        "Contanos qué, desde dónde y hasta dónde. Con esos datos, la cotización se envía por escrito."
+        "Con los datos de qué se traslada, desde dónde y hasta dónde, la cotización se envía por escrito."
       ]
     }
   },
   "logistica-minera.html": {
     "asunto": "Pedido de cotización — logística minera",
     "cierre": {
-      "titulo": "¿Tu operación necesita subir a la Puna?",
+      "titulo": "¿Su operación necesita subir a la Puna?",
       "textos": [
-        "Contanos qué hay que mover —personal, cargas o equipos—, desde dónde y hasta dónde. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos qué hay que mover —personal, cargas o equipos—, desde dónde y hasta dónde. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
@@ -448,7 +448,7 @@ export const PAGINAS = {
     "cierre": {
       "titulo": "¿Están armando un viaje en grupo?",
       "textos": [
-        "Contanos la fecha, de dónde salen y cuántos son. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos la fecha, de dónde salen y cuántos son. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
@@ -461,7 +461,7 @@ export const PAGINAS = {
     "cierre": {
       "titulo": "¿Están armando un rodaje en Salta?",
       "textos": [
-        "Contanos fechas, locaciones y qué hay que mover. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos fechas, locaciones y qué hay que mover. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
@@ -563,9 +563,9 @@ export const PAGINAS = {
   "transporte-de-personal.html": {
     "asunto": "Pedido de cotización — transporte de personal",
     "cierre": {
-      "titulo": "¿Tenés que mover a tu gente?",
+      "titulo": "¿Tiene que trasladar a su gente?",
       "textos": [
-        "Contanos cuántas personas viajan, desde dónde y con qué frecuencia. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos cuántas personas viajan, desde dónde y con qué frecuencia. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
@@ -702,9 +702,9 @@ export const PAGINAS = {
   "traslados-empresas.html": {
     "asunto": "Pedido de cotización — traslados corporativos y congresos",
     "cierre": {
-      "titulo": "¿Tenés un evento o una comitiva por delante?",
+      "titulo": "¿Tiene un evento o una comitiva por delante?",
       "textos": [
-        "Contanos la fecha, cuántas personas viajan y el recorrido. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos la fecha, cuántas personas viajan y el recorrido. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
@@ -743,7 +743,7 @@ export const PAGINAS = {
     "cierre": {
       "titulo": "¿Están organizando una salida educativa?",
       "textos": [
-        "Contanos la fecha, el destino y cuántos alumnos y acompañantes viajan. Con esos datos, la cotización se envía por escrito."
+        "Cuéntenos la fecha, el destino y cuántos alumnos y acompañantes viajan. Con esos datos, la cotización se envía por escrito."
       ],
       "id": "contacto"
     }
