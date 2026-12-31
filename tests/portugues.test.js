@@ -227,7 +227,7 @@ test('pt/passeios-e-traslados.html: la sección "Vindo do Brasil" trae vuelo, do
   assert.match(visible, /português/, 'falta la invitación a escribir en portugués');
   assert.ok(seccion.includes('normas.mercosur.int'), 'falta la fuente oficial de los documentos (Decisão CMC 10/26)');
   assert.ok(seccion.includes('visitsalta.ar/estadisticas'), 'falta la fuente de la temporada');
-  assert.match(visible, /Mercado & Eventos, 18\/12\/2026/, 'falta la fuente fechada del vuelo');
+  assert.match(visible, /Mercado Eventos, 18\/12\/2026/, 'falta la fuente fechada del vuelo');
 });
 
 for (const pt of ['pt/traslado-salta-san-pedro-de-atacama.html', 'pt/traslado-salta-uyuni.html']) {

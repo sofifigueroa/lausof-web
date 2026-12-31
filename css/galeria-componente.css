@@ -59,12 +59,12 @@ html.js .galeria:not([data-lcp]):not(.galeria-cerca) .galeria-pista img{display:
 .galeria{--fotos:4}
 .galeria:has(.galeria-pista > figure:nth-child(5)){--fotos:5}
 .galeria:not(:has(.galeria-pista > figure:nth-child(4))){--fotos:3}
-html.js .galeria:not(.galeria-lista)::after{
-  content:"";display:block;margin-top:12px;padding-top:calc((75% + 6px) / var(--fotos) + 46.6px);
-}
-@media(min-width:561px){
-  html.js .galeria:not(.galeria-lista)::after{padding-top:73px}
-  html.js .galeria:not(.galeria-lista):has(.galeria-pista > figure:nth-child(5))::after{padding-top:125px}
+html.js .galeria:not(.galeria-lista)::after{content:"";display:block;margin-top:12px;padding-top:73px}
+html.js .galeria:not(.galeria-lista):has(.galeria-pista > figure:nth-child(5))::after{padding-top:125px}
+@media(max-width:560px){
+  html.js .galeria:not(.galeria-lista):has(.galeria-pista > figure:nth-child(n))::after{
+    padding-top:calc((75% + 6px) / var(--fotos) + 46.6px);
+  }
 }
 /* ---- controles (los arma js/galeria.js) ---- */
 .galeria-control{
@@ -91,8 +91,8 @@ html.js .galeria:not(.galeria-lista)::after{
 }
 /* La miniatura en espera (sin src) mide lo mismo que con su foto: sin este
    ancho, la fila entra primero en un renglón y pasa a dos al llegar las fotos. */
-.galeria-miniaturas picture{display:block;aspect-ratio:4/3}
-@media(min-width:561px){.galeria-miniaturas picture{width:92px;max-width:100%}}
+.galeria-miniaturas picture{display:block;width:92px;max-width:100%;aspect-ratio:4/3}
+@media(max-width:560px){.galeria-miniaturas picture{width:auto}}
 .galeria-miniaturas button[aria-current="true"]{border-color:var(--gold)}
 .galeria-miniaturas button[aria-current="true"] img{opacity:1}
 .galeria-contador{font-size:.88rem;color:var(--ink-soft);white-space:nowrap;margin-left:auto}
