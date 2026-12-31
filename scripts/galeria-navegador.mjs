@@ -51,6 +51,7 @@ const PAGINAS = paginas();
 /* ---- servidor estático ---- */
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+let demoraGaleria = 0; // ms; lo usa el control 2e
 const servidor = createServer((req, res) => {
   let ruta = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (ruta.endsWith('/')) ruta += 'index.html';
@@ -58,8 +59,10 @@ const servidor = createServer((req, res) => {
   if (!archivo.startsWith(raiz) || !existsSync(archivo) || !statSync(archivo).isFile()) {
     res.writeHead(404); res.end(); return;
   }
-  res.writeHead(200, { 'content-type': TIPOS[extname(archivo)] || 'application/octet-stream' });
-  res.end(readFileSync(archivo));
+  setTimeout(() => {
+    res.writeHead(200, { 'content-type': TIPOS[extname(archivo)] || 'application/octet-stream' });
+    res.end(readFileSync(archivo));
+  }, ruta === '/js/galeria.js' ? demoraGaleria : 0);
 });
 await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${servidor.address().port}/`;
@@ -88,7 +91,9 @@ function buscarChrome() {
 const chrome = buscarChrome();
 if (!chrome) { console.error('galeria-navegador: no encontré Chrome (definir $CHROME)'); process.exit(2); }
 const perfil = mkdtempSync(join(tmpdir(), 'galeria-navegador-'));
-const proceso = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
+// Ningún host de afuera: si no, cada corrida suma visitas falsas en Analytics.
+const proceso = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--mute-audio',
+  '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
   '--remote-debugging-port=0', `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
 
 let puerto = null;
@@ -133,8 +138,8 @@ async function evaluar(expresion) {
 }
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function abrir(pagina, ancho, { quieto = false } = {}) {
-  await cdp('Emulation.setDeviceMetricsOverride', { width: ancho, height: ancho < 600 ? 844 : 900,
+async function abrir(pagina, ancho, { quieto = false, alto = ancho < 600 ? 844 : 900 } = {}) {
+  await cdp('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto,
     deviceScaleFactor: ancho < 600 ? 2 : 1, mobile: ancho < 600 });
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: quieto ? 'reduce' : 'no-preference' }] });
   eventos.length = 0;
@@ -505,6 +510,21 @@ try {
       comprobar(malos.length === 0, `${pagina}: recorte de teléfono (${malos.join('; ')})`);
     }
   }
+
+  /* 2e. La página no salta (31/12/2026): con galeria.js 400 ms tarde, el lugar
+     de los controles ya está guardado. Pantalla de 2400 px de alto, para ver
+     todas las galerías juntas. Antes: 0,123 en galeria.html a 1440. */
+  demoraGaleria = 400;
+  for (const pagina of ['galeria.html', 'cargas-refrigeradas.html', 'en/refrigerated-freight.html']) {
+    for (const ancho of [390, 768, 1440]) {
+      await abrir(pagina, ancho, { alto: 2400 });
+      const salto = await evaluar(`new Promise((ok) => { let s = 0;
+        new PerformanceObserver((l) => { for (const e of l.getEntries()) s += e.value; }).observe({ type: 'layout-shift', buffered: true });
+        setTimeout(() => ok(s), 800); })`);
+      comprobar(salto < 0.01, `${pagina} a ${ancho}px: la página salta al armar la galería (CLS ${salto.toFixed(3)})`);
+    }
+  }
+  demoraGaleria = 0;
 
   /* 3. Sin JavaScript no queda ningún control muerto. */
   await cdp('Emulation.setScriptExecutionDisabled', { value: true });

@@ -59,10 +59,12 @@ html.js .galeria:not([data-lcp]):not(.galeria-cerca) .galeria-pista img{display:
 .galeria{--fotos:4}
 .galeria:has(.galeria-pista > figure:nth-child(5)){--fotos:5}
 .galeria:not(:has(.galeria-pista > figure:nth-child(4))){--fotos:3}
-html.js .galeria:not(.galeria-lista)::after{content:"";display:block;margin-top:12px;height:73px}
-html.js .galeria:not(.galeria-lista):has(.galeria-pista > figure:nth-child(5))::after{height:125px}
-@media(max-width:560px){
-  html.js .galeria.galeria:not(.galeria-lista)::after{height:0;padding-top:calc(75% / var(--fotos) + 48px)}
+html.js .galeria:not(.galeria-lista)::after{
+  content:"";display:block;margin-top:12px;padding-top:calc((75% + 6px) / var(--fotos) + 46.6px);
+}
+@media(min-width:561px){
+  html.js .galeria:not(.galeria-lista)::after{padding-top:73px}
+  html.js .galeria:not(.galeria-lista):has(.galeria-pista > figure:nth-child(5))::after{padding-top:125px}
 }
 /* ---- controles (los arma js/galeria.js) ---- */
 .galeria-control{
