@@ -217,3 +217,18 @@ test('el mapa repetido con <use> se ve igual: su estilo cuelga del <g>, no de la
   }
   assert.doesNotMatch(css, /\.trazo (?:text|\.)/);
 });
+
+test('en el mapa, el camino que falta leer se ve sobre su borde blanco: 3 a 1 en todos los colores', () => {
+  const leer = (f) => fs.readFileSync(path.join(__dirname, '../css', f), 'utf8');
+  const css = leer('viaje.css');
+  const opacidad = Number(css.match(/\.ruta:not\(\.ruta--hecha\)\{stroke-opacity:([\d.]+)\}/)[1]);
+  const luz = (rgb) => rgb.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const tonos = [...new Set([...css.matchAll(/--tono:var\(--([a-z]+)\)/g)].map((m) => m[1]))];
+  assert.ok(tonos.length >= 4, String(tonos));
+  for (const tono of tonos) {
+    const color = leer('principal.css').match(new RegExp(`--${tono}:#([0-9a-f]{6})`))[1].match(/../g).map((x) => parseInt(x, 16));
+    const contraste = 1.05 / (luz(color.map((c) => c * opacidad + 255 * (1 - opacidad))) + 0.05);
+    assert.ok(contraste >= 3, `${tono}: ${contraste.toFixed(2)} a 1`);
+  }
+});

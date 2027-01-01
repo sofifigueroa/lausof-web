@@ -140,7 +140,7 @@ html.js .sin-js{display:none}
 .dibujo .ruta{stroke:var(--tono);stroke-width:4}
 /* en el escritorio el camino se va pintando hasta el paso que se lee */
 .dibujo .ruta--hecha{stroke-dasharray:var(--avance,100) 100;stroke-dashoffset:0;transition:stroke-dasharray .5s}
-.paseo.es-vivo .ruta:not(.ruta--hecha){stroke-opacity:.38}
+.paseo.es-vivo .ruta:not(.ruta--hecha){stroke-opacity:.75}
 .dibujo .dique{fill:#8fb4cf;stroke:#6f9abb;stroke-width:.6}
 .dibujo .salar{fill:#fff;stroke:#b9b0a6;stroke-width:1}
 .dibujo .limite{stroke:#4a556f;stroke-width:1.6;stroke-dasharray:7 4 1 4}
