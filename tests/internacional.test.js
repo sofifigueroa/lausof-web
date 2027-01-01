@@ -16,7 +16,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { paginas, sitemap, urlDe, DOMINIO, sinComentarios } = require('./util.js');
+const { conPlantilla, paginas, sitemap, urlDe, DOMINIO, sinComentarios } = require('./util.js');
 
 const raiz = path.join(__dirname, '..');
 const css = fs.readFileSync(path.join(raiz, 'css', 'turismo.css'), 'utf8');
@@ -159,6 +159,7 @@ for (const [nombre, { paises, foto }] of Object.entries(internacionales)) {
   });
 
   test(`${nombre}: la foto del encabezado existe y es la LCP del HTML`, () => {
+    if (conPlantilla(html)) { assert.match(html, /<img [^>]*fetchpriority="high"/); return; } // el encuadre es de scripts/viajes/
     assert.match(html, new RegExp(`class="page-head-photo ${foto}"`));
     const regla = css.match(new RegExp(`\\.page-head-photo\\.${foto} img\\{object-position:`));
     assert.ok(regla, `turismo.css no encuadra .${foto}`);

@@ -75,6 +75,8 @@ export const TIPOS = {
     en: ['Destination or day trip', ...PASAJEROS_EN],
     pt: ['Destino ou passeio', ...PASAJEROS_PT],
   },
+  // El Carnaval de la Quebrada, en la portada (01/01/2027).
+  carnaval: { es: ['Pueblo', 'Fecha', 'Personas'], en: ['Town', 'Date', 'People'], pt: ['Cidade', 'Data', 'Pessoas'] },
   internacional: { es: ['Destino', ...PASAJEROS_ES], en: ['Destination', ...PASAJEROS_EN], pt: ['Destino', ...PASAJEROS_PT] },
   aeropuerto: {
     es: ['Número de vuelo', 'Fecha y hora del vuelo', 'Pasajeros y valijas', 'Hotel o destino', 'Solo ida o ida y vuelta'],

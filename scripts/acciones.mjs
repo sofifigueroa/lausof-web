@@ -24,6 +24,7 @@
      node scripts/acciones.mjs --comprobar  no escribe nada; sale con 1 si algo no coincide
    ============================================================================= */
 
+import { PRINCIPALES } from './menu.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -97,7 +98,8 @@ export function conAcciones(html, pagina) {
     if (!canal || !rotulo.trim()) return todo;
     const tipo = (atributos.match(/\bdata-prefill="([^"]*)"/) || [])[1] || PAGINAS[pagina];
     const menu = /\bnav-cta\b/.test(atributos);
-    const nuevo = rotuloDe(rotulo, { idioma, canal, tipo, menu });
+    // Las PRINCIPALES llevan arriba sólo el canal: «Consultar» y «Reservar» están en cada viaje.
+    const nuevo = menu && PRINCIPALES.includes(pagina) ? ACCIONES[idioma].canal[canal] : rotuloDe(rotulo, { idioma, canal, tipo, menu });
     if (nuevo === rotulo.trim()) return todo;
     return `<a${atributos}>${icono}${rotulo.replace(rotulo.trim(), nuevo)}</a>`;
   }))).join('');

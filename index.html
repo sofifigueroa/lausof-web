@@ -16,8 +16,10 @@
        empresas), sin camión propio. Las cargas refrigeradas a las
        minas también son un servicio principal (Lautaro, 03/11/2026: «we have
        the refrigerated trucks»): van en la descripción, el hero y la tercera
-       tarjeta, después de turismo y personal. -->
-  <title>Transporte de Pasajeros en Salta: Turismo, Minería, Empresas, Aeropuerto, Charter | Lausof</title>
+       tarjeta, después de turismo y personal.
+       31/12/2026: el título abre con «Excursiones y traslados»; «Transporte de
+       pasajeros en Salta» se leía como colectivos urbanos. -->
+  <title>Excursiones y traslados en Salta: aeropuerto, minería, empresas y charter | Lausof</title>
   <meta name="description" content="Turismo y excursiones, personal para minería y empresas, cargas refrigeradas, aeropuerto y charter para grupos en Salta y Jujuy, con habilitación CNRT.">
   <link rel="canonical" href="https://www.lausof.com/">
   <link rel="alternate" hreflang="es" href="https://www.lausof.com/">
@@ -27,6 +29,8 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/styles.css?v=5f11176e18">
+  <link rel="stylesheet" href="/css/principal.css?v=a70e37d72f">
+  <link rel="stylesheet" href="/css/portada.css?v=bd41b9d06b">
 
   <!-- Cómo se ve el enlace cuando alguien lo pega en WhatsApp o en una red.
        La imagen va en un recorte propio de 1200×630 (scripts/og.mjs) y SIEMPRE
@@ -38,10 +42,10 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:site_name" content="Lausof SRL">
-  <meta property="og:title" content="Transporte de Pasajeros en Salta: Turismo, Minería, Empresas, Aeropuerto, Charter | Lausof">
+  <meta property="og:title" content="Excursiones y traslados en Salta: aeropuerto, minería, empresas y charter | Lausof">
   <meta property="og:description" content="Turismo y excursiones, personal para minería y empresas, cargas refrigeradas, aeropuerto y charter para grupos en Salta y Jujuy, con habilitación CNRT.">
   <meta property="og:url" content="https://www.lausof.com/">
-  <meta property="og:image" content="https://www.lausof.com/assets/og-combi-dique.jpg">
+  <meta property="og:image" content="https://www.lausof.com/assets/og-combi-dique-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Combi de Lausof junto al dique, entre cerros verdes">
@@ -72,7 +76,7 @@
     "foundingDate": "2010",
     "logo": "https://www.lausof.com/assets/logo-horizontal-web.png",
     "image": [
-      "https://www.lausof.com/assets/og-combi-dique.jpg"
+      "https://www.lausof.com/assets/og-combi-dique-v2.jpg"
     ],
     "taxID": "30-71146774-9",
     "identifier": { "@type": "PropertyValue", "propertyID": "CNRT", "name": "Habilitación CNRT", "value": "60284" },
@@ -129,13 +133,16 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GHHRS5LDE7')</script>
   <script defer src="/js/contacto.js?v=d0b5cccf27"></script>
   <script defer src="/js/menu.js?v=82ceb2d2b4"></script>
+  <script defer src="/js/principal.js?v=73c42dd741"></script>
+  <script defer src="/js/mapas.js?v=b42ab68ba9"></script>
+  <script defer src="/js/fotos-cerca.js?v=fbd9fd24f7"></script>
 </head>
 <body data-seccion="inicio" data-tipo="general">
 
 <header class="topbar">
   <div class="wrap topbar-row">
     <a class="brand" href="#" aria-label="Lausof SRL — inicio">
-      <picture><source type="image/avif" srcset="/assets/logo-horizontal-web-400w.avif 400w, /assets/logo-horizontal-web-560w.avif 560w, /assets/logo-horizontal-web-640w.avif 640w, /assets/logo-horizontal-web.avif 760w" sizes="159px"><img src="/assets/logo-horizontal-web.webp" srcset="/assets/logo-horizontal-web-400w.webp 400w, /assets/logo-horizontal-web-560w.webp 560w, /assets/logo-horizontal-web-640w.webp 640w, /assets/logo-horizontal-web.webp 760w" alt="Transportes Lausof" width="760" height="221" sizes="159px"></picture>
+      <picture><source type="image/avif" srcset="/assets/logo-horizontal-web-400w.avif 400w, /assets/logo-horizontal-web-560w.avif 560w, /assets/logo-horizontal-web-640w.avif 640w, /assets/logo-horizontal-web.avif 760w" sizes="(max-width: 880px) 131px, 159px"><img src="/assets/logo-horizontal-web.webp" srcset="/assets/logo-horizontal-web-400w.webp 400w, /assets/logo-horizontal-web-560w.webp 560w, /assets/logo-horizontal-web-640w.webp 640w, /assets/logo-horizontal-web.webp 760w" alt="Transportes Lausof" width="760" height="221" sizes="(max-width: 880px) 131px, 159px"></picture>
     </a>
     <!-- GENERADO:MENU — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
     <nav class="main" aria-label="Secciones">
@@ -156,266 +163,253 @@
     <a class="lang-switch" href="/pt/" hreflang="pt" lang="pt-BR" rel="alternate">Português</a>
     <!-- El logo de WhatsApp va inline en cada botón verde: SVG de 18px,
          sin archivos externos. El icono confirma de un vistazo qué abre el botón. -->
-    <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20un%20servicio%0AServicio%3A%20%0AFecha%3A%20%0AOrigen%20y%20destino%3A%20%0APasajeros%20o%20carga%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Cotizar por WhatsApp</a>
+    <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20un%20servicio%0AServicio%3A%20%0AFecha%3A%20%0AOrigen%20y%20destino%3A%20%0APasajeros%20o%20carga%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
   </div>
 </header>
 
 <main>
-  <!-- Portada (estructura aprobada el 05/11/2026, web/estructura-sitio-2026-11-05/):
-       un H1 con un solo propósito, el transporte de pasajeros, y las tres
-       líneas como tres puertas en la primera pantalla, en el orden decidido:
-       Turismo y traslados · Personal para minería · Cargas. Textos de
-       4-textos.md §1, en registro impersonal (decisión d). La foto es una
-       unidad de pasajeros, sin camión de carga (3a §3.1). -->
-  <section class="hero" aria-label="Presentación">
-    <div class="wrap hero-grid">
-      <div class="hero-inner">
-        <p class="kicker on-dark">Salta · desde 2010</p>
-        <h1>Transporte de pasajeros en Salta y el norte argentino</h1>
-        <p class="lead">Salta, Jujuy, la Puna, Chile y Bolivia. Viajes a cualquier hora, con habilitación CNRT y AMT.</p>
-        <div class="ctas">
-          <a class="btn btn-wa" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20un%20servicio%0AServicio%3A%20%0AFecha%3A%20%0AOrigen%20y%20destino%3A%20%0APasajeros%20o%20carga%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Cotizar por WhatsApp</a>
-          <a class="btn btn-outline" href="tel:+5493875269009"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Llamar al 387 526-9009</a>
-        </div>
-      </div>
-      <div class="hero-photo" role="presentation"><picture><source type="image/avif" srcset="/assets/pasajeros-1-quebrada-400w.avif 400w, /assets/pasajeros-1-quebrada-560w.avif 560w, /assets/pasajeros-1-quebrada-640w.avif 640w, /assets/pasajeros-1-quebrada.avif 834w" sizes="(max-width: 720px) 100vw, (max-width: 1120px) 38vw, 420px"><img src="/assets/pasajeros-1-quebrada.webp" srcset="/assets/pasajeros-1-quebrada-400w.webp 400w, /assets/pasajeros-1-quebrada-560w.webp 560w, /assets/pasajeros-1-quebrada-640w.webp 640w, /assets/pasajeros-1-quebrada.webp 834w" alt="Combi de Lausof en la Quebrada, en un traslado de pasajeros" width="834" height="718" sizes="(max-width: 720px) 100vw, (max-width: 1120px) 38vw, 420px" fetchpriority="high"></picture></div>
+  <!-- 01/01/2027: diseño nuevo (web/paginas-principales-2026-12-28). Los viajes
+       primero; minería y cargas, a la vista y más chicas. Las tarjetas salen de
+       scripts/lista-datos.mjs. Los precios nunca están acá. -->
+  <section class="entrada" aria-label="Presentación">
+    <div class="entrada__foto"><picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-400w.avif 400w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-560w.avif 560w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-640w.avif 640w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-960w.avif 960w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-1280w.avif 1280w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1.avif 1600w" sizes="(max-width: 480px) 92vw, (max-width: 720px) 180vw, 100vw"><img src="/assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1.webp" srcset="/assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-400w.webp 400w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-560w.webp 560w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-640w.webp 640w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-960w.webp 960w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1-1280w.webp 1280w, /assets/fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1.webp 1600w" sizes="(max-width: 480px) 92vw, (max-width: 720px) 180vw, 100vw" width="1600" height="1200" alt="Vicuñas en un camino de ripio de la Puna" fetchpriority="high"></picture></div>
+    <div class="ancho">
+      <p class="entrada__frase">Salta, tan Linda que enamora</p>
+      <h1 class="t-pagina">Excursiones y traslados en Salta y el norte argentino</h1>
     </div>
   </section>
+  <nav class="accesos" aria-label="Accesos rápidos"><div class="ancho accesos__fila">
+    <ul><li><a class="filtro" href="#circuitos">Excursiones</a></li><li><a class="filtro" href="#aeropuerto">Aeropuerto</a></li><li><a class="filtro" href="#san-pedro">San Pedro de Atacama</a></li><li><a class="filtro" href="#carnaval">Carnaval</a></li></ul>
+    <p class="accesos__empresas">Para empresas: <a class="enlace" href="#personal">Personal para minería</a> <a class="enlace" href="#cargas">Cargas</a></p>
+  </div></nav>
 
-  <section class="puertas" id="servicios" aria-label="Servicios">
-    <div class="wrap puertas-grid">
-      <article class="puerta">
-        <div class="puerta-foto puerta-foto-viaducto"><picture><source type="image/avif" srcset="/assets/pasajeros-2-viaducto-400w.avif 400w, /assets/pasajeros-2-viaducto-560w.avif 560w, /assets/pasajeros-2-viaducto-640w.avif 640w, /assets/pasajeros-2-viaducto.avif 834w" sizes="(max-width: 720px) 120px, (max-width: 1120px) 31vw, 344px"><img src="/assets/pasajeros-2-viaducto.webp" srcset="/assets/pasajeros-2-viaducto-400w.webp 400w, /assets/pasajeros-2-viaducto-560w.webp 560w, /assets/pasajeros-2-viaducto-640w.webp 640w, /assets/pasajeros-2-viaducto.webp 834w" alt="Combi de Lausof en una excursión al viaducto La Polvorilla" width="834" height="718" sizes="(max-width: 720px) 120px, (max-width: 1120px) 31vw, 344px" loading="lazy" decoding="async"></picture></div>
-        <div class="puerta-cuerpo">
-          <h2><a href="/turismo.html">Turismo y traslados</a></h2>
-          <p>Excursiones, aeropuerto, viajes a Chile y Bolivia y vehículos con chofer.</p>
-          <ul class="puerta-sub"><li><a href="/turismo.html#circuitos">Excursiones y traslados</a></li><li><a href="/viajes-internacionales.html">Chile y Bolivia</a></li><li><a href="/traslado-aeropuerto-salta.html">Aeropuerto</a></li><li><a href="/agencias-y-hoteles.html">Agencias y hoteles</a></li></ul>
-          <div class="puerta-pie">
-            <a class="btn btn-sm btn-puerta" href="/turismo.html">Ver turismo</a>
-            <a class="puerta-wa" data-prefill="turismo" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener">WhatsApp</a>
+  <section class="ancho destinos" id="circuitos" aria-labelledby="destinos-t">
+    <div class="destinos__cabeza"><h2 class="t-seccion" id="destinos-t">Destinos</h2><div class="cuantos solo-js"><span class="cuantos__rotulo" aria-hidden="true">Personas</span><div class="personas" role="group" aria-label="Personas"><button type="button" data-menos aria-label="Una persona menos">−</button><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2.2c-4.2 0-8.5 2.1-8.5 5.3V21h17v-1.5c0-3.2-4.3-5.3-8.5-5.3z"/></svg><output aria-live="polite">2</output><button type="button" data-mas aria-label="Una persona más">+</button></div></div></div>
+    <div class="grilla grilla--compacta">
+      <!-- GENERADO:LISTA grilla salinas_purma.alta.grande cafayate valles_2d quebrada cachi -->
+      <article class="tarjeta tarjeta--alta es-grande" data-servicio="salinas_purma" data-zona="quebrada">
+        <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2-400w.avif 400w, /assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.avif 622w" sizes="(max-width: 880px) 94vw, 510px"><img src="/assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.webp" srcset="/assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2-400w.webp 400w, /assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.webp 622w" sizes="(max-width: 880px) 94vw, 510px" width="622" height="1280" alt="Vehículo de Lausof reflejado en el agua de las Salinas Grandes" class="f-reflejo" loading="lazy" decoding="async"></picture></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre"><a href="/salinas-grandes-desde-salta.html">Salinas Grandes</a></h3>
+          <p class="tarjeta__datos">Día completo · 4 h 10 hasta el salar</p>
+          <p class="tarjeta__linea">El salar, Purmamarca y la Cuesta de Lipán.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+            <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salinas%20Grandes%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salinas Grandes"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
           </div>
         </div>
       </article>
-      <article class="puerta">
-        <div class="puerta-foto puerta-foto-minibus"><picture><source type="image/avif" srcset="/assets/mineria-personal-v2-400w.avif 400w, /assets/mineria-personal-v2-560w.avif 560w, /assets/mineria-personal-v2-640w.avif 640w, /assets/mineria-personal-v2-960w.avif 960w, /assets/mineria-personal-v2.avif 1280w" sizes="(max-width: 720px) 120px, (max-width: 1120px) 31vw, 344px"><img src="/assets/mineria-personal-v2.webp" srcset="/assets/mineria-personal-v2-400w.webp 400w, /assets/mineria-personal-v2-560w.webp 560w, /assets/mineria-personal-v2-640w.webp 640w, /assets/mineria-personal-v2-960w.webp 960w, /assets/mineria-personal-v2.webp 1280w" alt="Minibús de Lausof en un camino de ripio entre cerros" width="1280" height="720" sizes="(max-width: 720px) 120px, (max-width: 1120px) 31vw, 344px" loading="lazy" decoding="async"></picture></div>
-        <div class="puerta-cuerpo">
-          <h2><a href="/empresas-y-mineria.html#personal">Personal para minería</a></h2>
+      <article class="tarjeta" data-servicio="cafayate" data-zona="valles">
+        <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/turismo/garganta-del-diablo-cafayate-lausof-400w.avif 400w, /assets/turismo/garganta-del-diablo-cafayate-lausof-560w.avif 560w, /assets/turismo/garganta-del-diablo-cafayate-lausof-640w.avif 640w, /assets/turismo/garganta-del-diablo-cafayate-lausof.avif 970w" sizes="(max-width: 720px) 260px, (max-width: 880px) 46vw, 380px"><img src="/assets/turismo/garganta-del-diablo-cafayate-lausof.webp" srcset="/assets/turismo/garganta-del-diablo-cafayate-lausof-400w.webp 400w, /assets/turismo/garganta-del-diablo-cafayate-lausof-560w.webp 560w, /assets/turismo/garganta-del-diablo-cafayate-lausof-640w.webp 640w, /assets/turismo/garganta-del-diablo-cafayate-lausof.webp 970w" sizes="(max-width: 720px) 260px, (max-width: 880px) 46vw, 380px" width="970" height="546" alt="Paredes de roca rojiza en la Quebrada de las Conchas, camino a Cafayate" class="f-garganta" loading="lazy" decoding="async"></picture></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre"><a href="/traslado-salta-cafayate.html">Cafayate y la Quebrada de las Conchas</a></h3>
+          <p class="tarjeta__datos">Día completo · 2 h 30 de ida</p>
+          <p class="tarjeta__linea">La Ruta 68, la Garganta del Diablo y los viñedos.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+            <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Cafayate%20y%20la%20Quebrada%20de%20las%20Conchas%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Cafayate y la Quebrada de las Conchas"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" data-servicio="valles_2d" data-zona="valles">
+        <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/turismo/quebrada-de-las-flechas-angastaco-lausof-400w.avif 400w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-560w.avif 560w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-640w.avif 640w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof.avif 900w" sizes="(max-width: 720px) 260px, (max-width: 880px) 46vw, 380px"><img src="/assets/turismo/quebrada-de-las-flechas-angastaco-lausof.webp" srcset="/assets/turismo/quebrada-de-las-flechas-angastaco-lausof-400w.webp 400w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-560w.webp 560w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-640w.webp 640w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof.webp 900w" sizes="(max-width: 720px) 260px, (max-width: 880px) 46vw, 380px" width="900" height="506" alt="Camino entre las rocas de la Quebrada de las Flechas, en los Valles Calchaquíes" class="f-flechas" loading="lazy" decoding="async"></picture></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre">Vuelta a los Valles Calchaquíes</h3>
+          <p class="tarjeta__datos">Con una noche en Cafayate o en Cachi</p>
+          <p class="tarjeta__linea">Por la Ruta 40 y la Quebrada de las Flechas.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+            <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Vuelta%20a%20los%20Valles%20Calchaqu%C3%ADes%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Vuelta a los Valles Calchaquíes"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" data-servicio="quebrada" data-zona="quebrada">
+        <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-400w.avif 400w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-560w.avif 560w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-640w.avif 640w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-960w.avif 960w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.avif 1280w" sizes="(max-width: 720px) 330px, 560px"><img src="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.webp" srcset="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-400w.webp 400w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-560w.webp 560w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-640w.webp 640w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-960w.webp 960w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.webp 1280w" sizes="(max-width: 720px) 330px, 560px" width="1280" height="732" alt="El cerro de los Siete Colores, en Purmamarca" class="f-purmamarca" loading="lazy" decoding="async"></picture></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre"><a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Quebrada de Humahuaca y Purmamarca</a></h3>
+          <p class="tarjeta__datos">Día completo · 2 h 50 hasta Purmamarca</p>
+          <p class="tarjeta__linea">El cerro de los Siete Colores, Tilcara y Humahuaca.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+            <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Quebrada%20de%20Humahuaca%20y%20Purmamarca%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Quebrada de Humahuaca y Purmamarca"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" data-servicio="cachi" data-zona="valles">
+        <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-400w.avif 400w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-560w.avif 560w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-640w.avif 640w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-960w.avif 960w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.avif 1280w" sizes="(max-width: 720px) 260px, (max-width: 880px) 46vw, 380px"><img src="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp" srcset="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-400w.webp 400w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-560w.webp 560w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-640w.webp 640w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-960w.webp 960w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp 1280w" sizes="(max-width: 720px) 260px, (max-width: 880px) 46vw, 380px" width="1280" height="720" alt="Iglesia y galería de arcos de Cachi, de noche" class="f-cachi" loading="lazy" decoding="async"></picture></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre"><a href="/traslado-salta-cachi.html">Cachi y la Cuesta del Obispo</a></h3>
+          <p class="tarjeta__datos">Día completo · 2 h 30 de ida</p>
+          <p class="tarjeta__linea">El camino de montaña a los Valles Calchaquíes.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+            <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Cachi%20y%20la%20Cuesta%20del%20Obispo%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Cachi y la Cuesta del Obispo"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+          </div>
+        </div>
+      </article>
+      <!-- /GENERADO:LISTA -->
+    </div>
+    <p class="destinos__todos"><a class="boton boton--todos" href="/turismo.html">Ver los 25 viajes</a></p>
+    <p class="destinos__habilitacion">Agencia habilitada · CNRT N.º&nbsp;60284 · AMT</p>
+  </section>
+
+  <section class="ancho rutas" aria-labelledby="rutas-t">
+    <h2 class="t-seccion" id="rutas-t">Aeropuerto, Chile y Carnaval</h2>
+    <div class="grilla grilla--compacta">
+      <!-- GENERADO:LISTA grilla aeropuerto spa_ida_vuelta -->
+      <article class="tarjeta" id="aeropuerto" data-servicio="aeropuerto" data-zona="ciudad">
+        <span class="tarjeta__foto"><span class="mapa" data-ruta="aeropuerto" data-rotulos="salta,aeropuerto" data-lados="salta:d,aeropuerto:i" data-tono="ciudad" data-alt="Mapa del aeropuerto al centro de Salta">Mapa del aeropuerto al centro de Salta</span></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre"><a href="/traslado-aeropuerto-salta.html">Aeropuerto – centro de Salta</a></h3>
+          <p class="tarjeta__datos">Unos 20 minutos · 11 a 13 km</p>
+          <p class="tarjeta__linea">A la llegada o a la salida del vuelo.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+            <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Aeropuerto%20%E2%80%93%20centro%20de%20Salta%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Aeropuerto – centro de Salta, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="san-pedro" data-servicio="spa_ida_vuelta" data-zona="chile">
+        <span class="tarjeta__foto"><span class="mapa" data-ruta="atacama" data-rotulos="salta,jama,atacama" data-lados="salta:i,jama:b,atacama:a" data-mx="70" data-my="52" data-tono="atacama" data-alt="Mapa del viaje de Salta a San Pedro de Atacama por el Paso de Jama">Mapa del viaje de Salta a San Pedro de Atacama por el Paso de Jama</span></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre"><a href="/traslado-salta-san-pedro-de-atacama.html">San Pedro de Atacama, ida y vuelta</a></h3>
+          <p class="tarjeta__datos">Con un día libre en San Pedro</p>
+          <p class="tarjeta__linea">Por la Cuesta de Lipán y el Paso de Jama.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+            <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20San%20Pedro%20de%20Atacama%2C%20ida%20y%20vuelta%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: San Pedro de Atacama, ida y vuelta"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+          </div>
+        </div>
+      </article>
+      <!-- /GENERADO:LISTA -->
+      <!-- El Carnaval se consulta siempre. -->
+      <article class="tarjeta" id="carnaval">
+        <span class="tarjeta__foto"><span class="mapa" data-ruta="humahuaca" data-rotulos="salta,purmamarca,tilcara,humahuaca" data-fin="purmamarca,tilcara,humahuaca" data-tono="quebrada" data-alt="Recorrido de Salta a Purmamarca, Tilcara y Humahuaca">Recorrido de Salta a Purmamarca, Tilcara y Humahuaca</span></span>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre"><a href="/traslado-carnaval-quebrada-de-humahuaca.html">Carnaval de la Quebrada</a></h3>
+          <p class="tarjeta__datos">6 al 9 de febrero de 2027</p>
+          <p class="tarjeta__linea">Ida y vuelta desde Salta.</p>
+          <div class="tarjeta__pie">
+            <div class="precio"><p class="precio__quien">Hasta 19 personas</p><p class="precio__vehiculo">Combi con chofer</p></div>
+            <a class="boton boton--consultar" data-prefill="carnaval" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20un%20traslado%20para%20el%20Carnaval%202027%0APueblo%3A%20%0AFecha%3A%20%0APersonas%3A%20" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Carnaval de la Quebrada"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="rutas__mas"><a class="enlace" href="/viajes-internacionales.html">Viajes a Chile y Bolivia</a> <a class="enlace" href="/feriados-fines-de-semana-largos.html">Feriados y fiestas</a></p>
+  </section>
+
+  <section class="empresas" id="empresas" aria-labelledby="empresas-t"><div class="ancho">
+    <h2 class="t-seccion" id="empresas-t">Empresas y minería</h2>
+    <!-- .puertas: la medición de contactos los cuenta como `puerta` -->
+    <div class="empresas__puertas puertas">
+      <article class="negocio" id="personal">
+        <a class="negocio__foto" href="/empresas-y-mineria.html#personal" tabindex="-1" aria-hidden="true" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/mineria-personal-v3-400w.avif 400w, /assets/mineria-personal-v3-560w.avif 560w, /assets/mineria-personal-v3-640w.avif 640w, /assets/mineria-personal-v3-960w.avif 960w, /assets/mineria-personal-v3.avif 1280w" sizes="(max-width: 720px) 170px, 420px"><img src="/assets/mineria-personal-v3.webp" srcset="/assets/mineria-personal-v3-400w.webp 400w, /assets/mineria-personal-v3-560w.webp 560w, /assets/mineria-personal-v3-640w.webp 640w, /assets/mineria-personal-v3-960w.webp 960w, /assets/mineria-personal-v3.webp 1280w" sizes="(max-width: 720px) 170px, 420px" width="1280" height="720" alt="Minibús de Lausof en un camino de ripio entre cerros" class="f-minibus" loading="lazy" decoding="async"></picture></a>
+        <div class="negocio__cuerpo">
+          <h3><a href="/empresas-y-mineria.html#personal">Personal para minería</a></h3>
           <p>Cambios de turno, obras de litio y traslados para empresas.</p>
-          <ul class="puerta-sub"><li><a href="/transporte-de-personal.html">Cambios de turno</a></li><li><a href="/transporte-de-personal-obras-de-litio.html">Obras de litio</a></li><li><a href="/traslados-empresas.html">Traslados corporativos</a></li><li><a href="/alquiler-4x4.html#empresas">4x4 mensual</a></li></ul>
-          <div class="puerta-pie">
-            <a class="btn btn-sm btn-puerta" href="/empresas-y-mineria.html#personal">Ver personal</a>
-            <a class="puerta-wa" data-prefill="personal" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20traslado%20de%20personal%0AFecha%20o%20frecuencia%3A%20%0APersonas%3A%20%0AOrigen%3A%20%0ADestino%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
+          <ul><li><a href="/transporte-de-personal.html">Cambios de turno</a></li><li><a href="/transporte-de-personal-obras-de-litio.html">Obras de litio</a></li><li><a href="/traslados-empresas.html">Traslados corporativos</a></li><li><a href="/alquiler-4x4.html#empresas">4x4 mensual</a></li></ul>
+          <div class="negocio__pie"><a class="boton boton--linea" href="/empresas-y-mineria.html#personal">Ver transporte</a><a class="enlace" data-prefill="personal" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20traslado%20de%20personal%0AFecha%20o%20frecuencia%3A%20%0APersonas%3A%20%0AOrigen%3A%20%0ADestino%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener">WhatsApp</a></div>
         </div>
       </article>
-      <article class="puerta">
-        <div class="puerta-foto puerta-foto-camion"><picture><source type="image/avif" srcset="/assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-400w.avif 400w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-560w.avif 560w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-640w.avif 640w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-960w.avif 960w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1.avif 1280w" sizes="(max-width: 720px) 120px, (max-width: 1120px) 31vw, 344px"><img src="/assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1.webp" srcset="/assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-400w.webp 400w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-560w.webp 560w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-640w.webp 640w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1-960w.webp 960w, /assets/fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1.webp 1280w" alt="Camión térmico de Lausof con equipo de frío para congelados y frescos" width="1280" height="960" sizes="(max-width: 720px) 120px, (max-width: 1120px) 31vw, 344px" loading="lazy" decoding="async"></picture></div>
-        <div class="puerta-cuerpo">
-          <h2><a href="/empresas-y-mineria.html#cargas">Cargas</a></h2>
+      <article class="negocio" id="cargas">
+        <a class="negocio__foto" href="/empresas-y-mineria.html#cargas" tabindex="-1" aria-hidden="true" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-400w.avif 400w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-560w.avif 560w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-640w.avif 640w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-960w.avif 960w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-1280w.avif 1280w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2.avif 1600w" sizes="(max-width: 720px) 260px, 480px"><img src="/assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2.webp" srcset="/assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-400w.webp 400w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-560w.webp 560w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-640w.webp 640w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-960w.webp 960w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2-1280w.webp 1280w, /assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2.webp 1600w" sizes="(max-width: 720px) 260px, 480px" width="1600" height="900" alt="Camión térmico de Lausof en la Puna" class="f-camion" loading="lazy" decoding="async"></picture></a>
+        <div class="negocio__cuerpo">
+          <h3><a href="/empresas-y-mineria.html#cargas">Cargas</a></h3>
           <p>Refrigeradas y generales, depósito con cámara de frío y autoelevadores.</p>
-          <ul class="puerta-sub"><li><a href="/cargas-refrigeradas.html">Cargas refrigeradas</a></li><li><a href="/deposito-galpon.html">Depósito y cámara de frío</a></li><li><a href="/alquiler-autoelevadores.html">Autoelevadores</a></li></ul>
-          <div class="puerta-pie">
-            <a class="btn btn-sm btn-puerta" href="/empresas-y-mineria.html#cargas">Ver cargas</a>
-            <a class="puerta-wa" data-prefill="carga" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20una%20carga%20o%20dep%C3%B3sito%0ACarga%3A%20%0APeso%20o%20volumen%3A%20%0AOrigen%3A%20%0ADestino%3A%20%0AFecha%3A%20" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
+          <ul><li><a href="/cargas-refrigeradas.html">Cargas refrigeradas</a></li><li><a href="/deposito-galpon.html">Depósito y cámara de frío</a></li><li><a href="/alquiler-autoelevadores.html">Autoelevadores</a></li></ul>
+          <div class="negocio__pie"><a class="boton boton--linea" href="/empresas-y-mineria.html#cargas">Ver cargas</a><a class="enlace" data-prefill="carga" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20una%20carga%20o%20dep%C3%B3sito%0ACarga%3A%20%0APeso%20o%20volumen%3A%20%0AOrigen%3A%20%0ADestino%3A%20%0AFecha%3A%20" target="_blank" rel="noopener">WhatsApp</a></div>
         </div>
       </article>
     </div>
+    <div class="empresas__mas">
+      <details class="plegado" id="seguridad"><summary>Cómo cuidamos cada viaje</summary><div class="plegado__cuerpo">
+        <p>Cuando se transporta gente o se entra a una mina, la seguridad es la condición para trabajar. Estas son las prácticas que sostenemos todos los días.</p>
+        <dl><dt>Vehículos equipados para ingreso a mina</dt><dd>Pértiga, baliza estroboscópica, matafuegos, doble rueda de auxilio y cadenas en los vehículos afectados a esos servicios.</dd><dt>Experiencia en altura</dt><dd>Ripio, salares y campamentos por encima de los 4.000 metros.</dd><dt>Libro de a bordo por vehículo</dt><dd>Cada viaje queda registrado.</dd><dt>Reporte de incidentes firmado por el chofer</dt><dd>Todo incidente se documenta, sin excepción.</dd><dt>Tolerancia cero</dt><dd>Alcohol cero y sin drogas al volante. Vehículos libres de humo.</dd><dt>Mantenimiento preventivo documentado</dt><dd>En taller propio, con nuestro equipo mecánico.</dd><dt>Choferes con licencia habilitante</dt><dd>Psicofísico y ART al día.</dd><dt>Seguro vigente</dt><dd>Responsabilidad civil y cobertura de carga o de pasajeros según el servicio.</dd></dl>
+      </div></details>
+      <!-- Sin cantidades: el comprador busca capacidad, no inventario. -->
+      <details class="plegado" id="flota"><summary>Qué podemos mover</summary><div class="plegado__cuerpo">
+        <p>Empezamos en 2010 con el transporte de pasajeros y en 2017 sumamos las cargas generales.</p>
+        <dl><dt>Combis de 19+1 plazas</dt><dd>Personal, turismo y traslados de grupos.</dd><dt>Camiones térmicos con equipo de frío</dt><dd>Congelados y frescos; furgón con ganchos para media res.</dd><dt>Camión 4x4 refrigerado</dt><dd>Frío hasta donde no llega un camión común.</dd><dt>Camiones de carga general</dt><dd>Lona y furgón; distribución y cargas puerta a puerta.</dd><dt>Camionetas 4x4</dt><dd>Escolta, supervisión, ingreso a mina y caminos de ripio.</dd><dt>Taller propio</dt><dd>Fosas, playa de maniobras y espacio para vehículos grandes.</dd><dt>Depósito con cámara frigorífica</dt><dd>Guarda, consolidación y distribución en Salta capital.</dd><dt>Comunicación</dt><dd>GPS en los vehículos en servicio; teléfono satelital e internet satelital Starlink a bordo en los servicios de altura.</dd></dl>
+        <p><a href="/galeria.html">Ver los vehículos</a></p>
+      </div></details>
+    </div>
+  </div></section>
+
+  <section class="ancho pasos" id="como-funciona" aria-labelledby="pasos-t">
+    <h2 class="t-seccion" id="pasos-t">Cómo funciona</h2>
+    <ol>
+      <li><b>Se elige el viaje</b><p>Con la fecha y cuántas personas viajan.</p></li>
+      <li><b>Llega la cotización</b><p>Por escrito, para esa ruta y esas fechas.</p></li>
+      <li><b>Viajan con chofer</b><p>Desde su hotel, la terminal o el aeropuerto.</p></li>
+    </ol>
   </section>
 
-  <!-- GENERADO:CONFIANZA — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
-  <div class="certs prueba" aria-label="Habilitaciones">
-    <div class="wrap certs-row">
-      <span>Salidas de madrugada</span>
-      <span>CNRT 60284</span>
-      <span>AMT</span>
-      <span>Agencia de turismo habilitada</span>
-      <span>Seguro vigente</span>
-      <span>Factura A</span>
-      <span>Viajes internacionales</span>
-      <span>Flota y taller propios</span>
-    </div>
-  </div>
-  <!-- /GENERADO:CONFIANZA -->
-
-  <section class="block why" id="porque">
-    <div class="wrap">
-      <p class="kicker">Por qué elegirnos</p>
-      <h2>Su tranquilidad viaja con nosotros</h2>
-      <div class="why-grid">
-        <div class="why-item"><b>Taller propio</b><p>Reparamos nuestras unidades con nuestro propio equipo mecánico. Menos tiempo parado y menos sorpresas para el cliente.</p></div>
-        <div class="why-item"><b>Experiencia en altura</b><p>Ripio, salares y campamentos por encima de los 4.000 metros. Sabemos qué hace falta para llegar y, sobre todo, para volver.</p></div>
-        <div class="why-item"><b>Empresa familiar</b><p>Sin call center: las consultas las responde la propia empresa.</p></div>
-        <div class="why-item"><b>Empresa salteña</b><p>Operamos en Salta y el NOA desde 2010, de la capital a la Puna.</p></div>
+  <section class="quienes" id="nosotros" aria-labelledby="nosotros-t"><div class="ancho quienes__grilla">
+    <div class="quienes__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-400w.avif 400w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-560w.avif 560w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-640w.avif 640w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-960w.avif 960w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-1280w.avif 1280w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.avif 1600w" sizes="(max-width: 880px) 94vw, 600px"><img src="/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.webp" srcset="/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-400w.webp 400w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-560w.webp 560w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-640w.webp 640w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-960w.webp 960w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-1280w.webp 1280w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.webp 1600w" sizes="(max-width: 880px) 94vw, 600px" width="1600" height="1067" alt="Combi de Lausof junto al dique, con cerros verdes" class="f-dique" loading="lazy" decoding="async"></picture></div>
+    <div class="quienes__texto">
+      <h2 class="t-seccion" id="nosotros-t">Su tranquilidad viaja con nosotros</h2>
+      <p>Una empresa familiar de Salta, desde 2010, con choferes y mecánicos que conocen las rutas de memoria. Llevamos turistas, pasajeros del aeropuerto y personal de minería y empresas, y hacemos <a class="enlace" href="/turismo.html#eventos">charter para grupos</a>.</p>
+      <!-- GENERADO:CONFIANZA — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
+      <dl class="confianza__datos">
+        <div><dt>Agencia de turismo habilitada</dt></div>
+        <div><dt>Habilitación nacional y provincial</dt> <dd>CNRT N.º&nbsp;60284 entre provincias y AMT dentro de Salta</dd></div>
+        <div><dt>Seguro de pasajeros vigente</dt> <dd>y choferes con licencia habilitante</dd></div>
+      </dl>
+      <div class="resenas" id="clientes">
+        <h3>Reseñas de nuestros clientes</h3>
+        <blockquote class="cita"><span class="estrellas" role="img" aria-label="5 estrellas">★★★★★</span><p>"El mejor servicio y calidad."</p><footer>Facundo Nahuel Zavodsky · Google</footer></blockquote>
+        <p class="confianza__google"><span><a href="https://www.google.com/maps?cid=13700114490953273065" target="_blank" rel="noopener"><b>Reseñas en Google</b></a>: 4,9 de 5</span></p>
       </div>
+      <!-- /GENERADO:CONFIANZA -->
     </div>
-  </section>
-
-  <section class="block" id="seguridad">
-    <div class="wrap">
-      <p class="kicker">Seguridad</p>
-      <h2>Cómo cuidamos cada viaje</h2>
-      <p class="sub">Cuando se transporta gente o se entra a una mina, la seguridad es la condición para trabajar. Estas son las prácticas que sostenemos todos los días.</p>
-      <!-- Psicofísicos y ART al día: confirmado por Lautaro el 16/08.
-           PENDIENTE: con qué aseguradora está la empresa. El nombre de la
-           compañía no se publica hasta tenerlo. -->
-      <div class="why-grid practicas">
-        <div class="why-item"><b>Unidades equipadas para ingreso a mina</b><p>Pértiga, baliza estroboscópica, matafuegos, doble rueda de auxilio y cadenas en las unidades afectadas a esos servicios.</p></div>
-        <div class="why-item"><b>Libro de a bordo por unidad</b><p>Cada viaje queda registrado.</p></div>
-        <div class="why-item"><b>Reporte de incidentes firmado por el chofer</b><p>Todo incidente se documenta, sin excepción.</p></div>
-        <div class="why-item"><b>Tolerancia cero</b><p>Alcohol cero y sin drogas al volante. Unidades libres de humo.</p></div>
-        <div class="why-item"><b>Mantenimiento preventivo documentado</b><p>En taller propio, no tercerizado.</p></div>
-        <div class="why-item"><b>Choferes con licencia profesional</b><p>Psicofísico y ART al día.</p></div>
-        <div class="why-item"><b>Seguro vigente</b><p>Responsabilidad civil y cobertura de carga o de pasajeros según el servicio.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" id="flota">
-    <div class="wrap">
-      <p class="kicker">Flota</p>
-      <h2>Qué podemos mover</h2>
-      <p class="sub">Esto es lo que puede hacer cada tipo de unidad. Si hace falta una capacidad que no está en esta lista, se puede consultar igual.</p>
-      <!-- Escrita a propósito sin ningún número total de unidades: el comprador
-           busca capacidad, no inventario.
-           Confirmado por Lautaro el 16/08: hay GPS en las unidades en servicio y
-           teléfonos satelitales portátiles que viajan con el chofer en los servicios
-           de altura. PENDIENTE: cuántos teléfonos satelitales son — dato interno,
-           no se publican cantidades. -->
-      <table class="tabla-flota">
-        <thead>
-          <tr><th scope="col">Tipo de unidad</th><th scope="col">Para qué sirve</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Combis 19+1 plazas</th><td>Personal, turismo, traslados de grupos</td></tr>
-          <tr><th scope="row">Camiones térmicos con equipo de frío</th><td>Congelados y frescos; furgón con ganchos para media res</td></tr>
-          <tr><th scope="row">Camión 4x4 refrigerado</th><td>Frío hasta donde no llega un camión común</td></tr>
-          <tr><th scope="row">Camiones de carga general</th><td>Lona y furgón; distribución y cargas puerta a puerta</td></tr>
-          <tr><th scope="row">Camionetas 4x4</th><td>Escolta, supervisión, ingreso a mina, caminos de ripio</td></tr>
-          <tr><th scope="row">Taller propio</th><td>Fosas, playa de maniobras, espacio para unidades grandes</td></tr>
-          <tr><th scope="row">Depósito con cámara frigorífica</th><td>Guarda, consolidación y distribución en Salta capital</td></tr>
-          <tr><th scope="row">Comunicación</th><td>GPS en las unidades en servicio; teléfono satelital e internet satelital Starlink a bordo en los servicios de altura</td></tr>
-        </tbody>
-      </table>
-      <a class="ver-mas" href="/galeria.html">Ver las unidades →</a>
-    </div>
-  </section>
-
-  <section class="block" id="nosotros">
-    <div class="wrap nosotros">
-      <p class="kicker">Nosotros</p>
-      <h2>Una empresa familiar salteña</h2>
-      <div class="nosotros-grid">
-        <div class="nosotros-texto">
-          <!-- Años confirmados por Lautaro el 25/08: fundación 2010 (pasajeros);
-               cargas desde 2017 (también remolques, que dejaron de ofrecerse
-               en noviembre de 2026, cuando se vendió la grúa). -->
-          <p>Lausof es una empresa familiar de Salta. Empezamos en 2010 con el transporte de pasajeros y en 2017 sumamos las cargas generales. Desde entonces hicimos de todo: transporte escolar, turismo, distribución, cadena de frío y operativos mineros en la Puna.</p>
-          <p>Hoy hacemos sobre todo transporte de pasajeros (turismo, personal para minería y empresas, aeropuerto y charter) y cargas refrigeradas a las minas. Lo hacemos con la misma gente de siempre: choferes y mecánicos que conocen las unidades y las rutas de memoria.</p>
-          <p class="cierre">El teléfono lo atiende alguien de la empresa, no un contestador.</p>
-        </div>
-        <figure>
-          <picture><source type="image/avif" srcset="/assets/nosotros-flota-mixta-lausof-v2-400w.avif 400w, /assets/nosotros-flota-mixta-lausof-v2-560w.avif 560w, /assets/nosotros-flota-mixta-lausof-v2-640w.avif 640w, /assets/nosotros-flota-mixta-lausof-v2.avif 1094w" sizes="(max-width: 960px) 94vw, 464px"><img src="/assets/nosotros-flota-mixta-lausof-v2.webp" srcset="/assets/nosotros-flota-mixta-lausof-v2-400w.webp 400w, /assets/nosotros-flota-mixta-lausof-v2-560w.webp 560w, /assets/nosotros-flota-mixta-lausof-v2-640w.webp 640w, /assets/nosotros-flota-mixta-lausof-v2.webp 1094w" alt="Camiones y minibús de pasajeros de Lausof alineados frente a los cerros de Salta" width="1094" height="500" sizes="(max-width: 960px) 94vw, 464px" loading="lazy" decoding="async"></picture>
-          <figcaption>Camiones y minibús de pasajeros, frente a los cerros de Salta.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="clientes">
-    <div class="wrap">
-      <p class="kicker">Clientes</p>
-      <h2>Reseñas de nuestros clientes</h2>
-      <!-- El puntaje y el enlace al perfil de Google salen de scripts/bloques.mjs (zona RESENA, ronda 4): es la prueba de que las reseñas de abajo son las publicadas. Sin marcado de reseñas. -->
-      <!-- GENERADO:RESENA — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
-      <p class="resenas-google"><a href="https://www.google.com/maps?cid=13700114490953273065" target="_blank" rel="noopener">Reseñas en Google</a>: <span class="resenas-dato">4,9 de 5, con 9 reseñas (03/11/2026)</span></p>
-      <!-- /GENERADO:RESENA -->
-      <div class="quotes">
-                <blockquote class="quote">
-          <span class="stars" aria-label="5 estrellas">★★★★★</span>
-          <p>"Buen servicio. Vehículos en buenas condiciones."</p>
-          <footer>Huide Lucas · Google</footer>
-        </blockquote>
-        <blockquote class="quote">
-          <span class="stars" aria-label="5 estrellas">★★★★★</span>
-          <p>"El mejor servicio y calidad."</p>
-          <footer>Facundo Nahuel Zavodsky · Google</footer>
-        </blockquote>
-        <blockquote class="quote">
-          <span class="stars" aria-label="5 estrellas">★★★★★</span>
-          <p>"Excelente servicio!!"</p>
-          <footer>Joaquín Corvalan · Google</footer>
-        </blockquote>
-        <blockquote class="quote">
-          <span class="stars" aria-label="4 estrellas">★★★★<span class="star-off">★</span></span>
-          <p>"Muy buen servicio."</p>
-          <footer>Walter Echazu · Google</footer>
-        </blockquote>
-      </div>
-
-    </div>
-  </section>
+  </div></section>
 
   <!-- GENERADO:CIERRE — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
-  <section class="block cta-final">
+  <section class="block cta-final cta-final--llano" id="contacto">
     <div class="wrap">
-      <picture><source type="image/avif" srcset="/assets/logo-insignia-web.avif 340w" sizes="132px"><img src="/assets/logo-insignia-web.webp" srcset="/assets/logo-insignia-web.webp 340w" alt="" width="340" height="340" loading="lazy" sizes="132px" decoding="async"></picture>
-      <h2>¿Hay un viaje, un grupo o un equipo para trasladar?</h2>
-      <p>Con los datos de qué se traslada, desde dónde y hasta dónde, la cotización se envía por escrito.</p>
+      <div><h2>Cuéntenos qué viaje necesita</h2>
+        <p>Viajes a cualquier hora, por Salta, Jujuy, la Puna, Chile y Bolivia.</p>
+      </div>
       <div class="cta-botones">
-        <a class="btn btn-wa" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20un%20servicio%0AServicio%3A%20%0AFecha%3A%20%0AOrigen%20y%20destino%3A%20%0APasajeros%20o%20carga%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn btn-ghost" href="mailto:transporte@lausof.com?subject=Pedido%20de%20cotizaci%C3%B3n&amp;body=Servicio%3A%0D%0AFecha%3A%0D%0AOrigen%20y%20destino%3A%0D%0APasajeros%20o%20carga%3A%0D%0A"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.24l-8 4.76-8-4.76V6l8 4.75L20 6v2.24z"/></svg>Cotizar por correo</a>
+        <a class="btn btn-wa" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20un%20servicio%0AServicio%3A%20%0AFecha%3A%20%0AOrigen%20y%20destino%3A%20%0APasajeros%20o%20carga%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+5493875269009"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>387 526-9009</a>
+        <a class="cierre-correo" href="mailto:transporte@lausof.com?subject=Pedido%20de%20cotizaci%C3%B3n&amp;body=Servicio%3A%0D%0AFecha%3A%0D%0AOrigen%20y%20destino%3A%0D%0APasajeros%20o%20carga%3A%0D%0A">transporte@lausof.com</a>
       </div>
     </div>
   </section>
   <!-- /GENERADO:CIERRE -->
 </main>
 
-<footer class="site" id="contacto">
+<footer class="site">
   <!-- GENERADO:CONTACTO — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
-  <div class="wrap foot-grid">
-    <div>
-      <p>Transporte y logística en Salta y el norte argentino.<br>Junín 1334 / Siria 1333 — Salta Capital (4400)</p>
-      <p>Instagram <a href="https://www.instagram.com/lausofsrl" target="_blank" rel="noopener">@lausofsrl</a> · Facebook <a href="https://www.facebook.com/lausoftransportes" target="_blank" rel="noopener">@lausoftransportes</a></p>
-      <p><a href="/en/" hreflang="en" lang="en">English</a> · <a href="/pt/" hreflang="pt" lang="pt-BR">Português</a></p>
-      <p><a href="/flota-en-venta.html">Flota en venta →</a> · <a href="/turismo.html">Turismo en Salta →</a> · <a href="/feriados-fines-de-semana-largos.html">Feriados y fines de semana largos →</a> · <a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Salta a Purmamarca y Humahuaca →</a> · <a href="/salinas-grandes-desde-salta.html">Salinas Grandes →</a> · <a href="/galeria.html">Galería →</a> · <a href="/deposito-galpon.html">Depósito y galpón →</a></p>
+  <div class="wrap pie-principal">
+    <div class="pie-marca"><picture><source type="image/avif" srcset="/assets/logo-insignia-web.avif 340w" sizes="104px"><img src="/assets/logo-insignia-web.webp" srcset="/assets/logo-insignia-web.webp 340w" sizes="104px" width="340" height="340" alt="" loading="lazy" decoding="async"></picture><p>Empresa familiar de transporte y logística. Junín 1334 / Siria 1333, Salta Capital (4400).</p></div>
+    <!-- GENERADO:PIE — no editar a mano: editar scripts/menu.mjs y correr `node scripts/bloques.mjs` -->
+    <div><b>Turismo y traslados</b><ul><li><a href="/turismo.html#circuitos">Excursiones y traslados</a></li><li><a href="/viajes-internacionales.html">Chile y Bolivia</a></li><li><a href="/feriados-fines-de-semana-largos.html">Feriados y fiestas</a></li><li><a href="/turismo.html#eventos">Grupos y eventos</a></li><li><a href="/agencias-y-hoteles.html">Agencias y hoteles</a></li><li><a href="/alquiler-4x4.html#viajeros">4x4 con chofer</a></li><li><a href="/traslado-aeropuerto-salta.html">Aeropuerto</a></li></ul></div>
+    <div><b>Empresas y minería</b><ul><li><a href="/transporte-de-personal.html">Transporte de personal</a></li><li><a href="/transporte-de-personal-obras-de-litio.html">Obras de litio</a></li><li><a href="/logistica-minera.html">Logística minera</a></li><li><a href="/traslados-empresas.html">Traslados corporativos</a></li><li><a href="/cargas-refrigeradas.html">Cargas refrigeradas</a></li><li><a href="/deposito-galpon.html">Depósito y cámara de frío</a></li></ul>
+    <p><a href="/empresas-y-mineria.html">Ver todo</a></p>
     </div>
+    <!-- /GENERADO:PIE -->
     <div>
-      <b>Teléfono</b>
+      <b>Contacto</b>
       <ul>
-        <li><a href="tel:+5493875269009">387 526-9009</a> — llamadas y <a href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20un%20servicio%0AServicio%3A%20%0AFecha%3A%20%0AOrigen%20y%20destino%3A%20%0APasajeros%20o%20carga%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
-      </ul>
-    </div>
-    <div>
-      <b>Correo</b>
-      <ul>
+        <li><a href="tel:+5493875269009">387 526-9009</a></li>
+        <li><a href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20cotizar%20un%20servicio%0AServicio%3A%20%0AFecha%3A%20%0AOrigen%20y%20destino%3A%20%0APasajeros%20o%20carga%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:transporte@lausof.com?subject=Pedido%20de%20cotizaci%C3%B3n&amp;body=Servicio%3A%0D%0AFecha%3A%0D%0AOrigen%20y%20destino%3A%0D%0APasajeros%20o%20carga%3A%0D%0A">transporte@lausof.com</a></li>
+        <li><a href="https://www.instagram.com/lausofsrl" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/lausoftransportes" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="/galeria.html">Galería</a></li>
+        <li><a href="/flota-en-venta.html">Flota en venta</a></li>
       </ul>
     </div>
   </div>
   <!-- /GENERADO:CONTACTO -->
 
-  <!-- GENERADO:PIE — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
-  <div class="wrap pie-secciones"><div><b>Turismo y traslados</b><ul><li><a href="/turismo.html#circuitos">Excursiones y traslados</a></li><li><a href="/viajes-internacionales.html">Chile y Bolivia</a></li><li><a href="/feriados-fines-de-semana-largos.html">Feriados y fiestas</a></li><li><a href="/turismo.html#eventos">Grupos y eventos</a></li><li><a href="/agencias-y-hoteles.html">Agencias y hoteles</a></li><li><a href="/alquiler-4x4.html#viajeros">4x4 con chofer</a></li><li><a href="/traslado-aeropuerto-salta.html">Aeropuerto</a></li><li><a href="/turismo.html">Ver todo</a></li></ul></div><div><b>Empresas y minería</b><div><p class="pie-sub">Personal para minería</p><ul><li><a href="/transporte-de-personal.html">Transporte de personal</a></li><li><a href="/transporte-de-personal-obras-de-litio.html">Obras de litio</a></li><li><a href="/logistica-minera.html">Logística minera</a></li><li><a href="/traslados-empresas.html">Traslados corporativos</a></li><li><a href="/alquiler-4x4.html#empresas">4x4 mensual</a></li><li><a href="/empresas-y-mineria.html#documentacion-flota">Documentación de ingreso</a></li><li><a href="/producciones.html">Producciones</a></li></ul></div><div><p class="pie-sub">Cargas</p><ul><li><a href="/cargas-refrigeradas.html">Cargas refrigeradas</a></li><li><a href="/deposito-galpon.html">Depósito y cámara de frío</a></li><li><a href="/alquiler-autoelevadores.html">Autoelevadores</a></li><li><a href="/empresas-y-mineria.html#traslado-de-vehiculos">Traslado de vehículos</a></li><li><a href="/empresas-y-mineria.html#taller">Taller</a></li></ul></div><ul><li><a href="/empresas-y-mineria.html">Ver todo</a></li></ul></div></div>
-  <!-- /GENERADO:PIE -->
-
-  <div class="wrap proveedores">
-    <!-- GENERADO:FACTURACION — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
-    <b>Datos de facturación</b>
-    <ul>
-      <li>Razón social: Lausof S.R.L.</li>
-      <li>CUIT: 30-71146774-9</li>
-      <li>Emitimos factura A o B.</li>
-    </ul>
-    <!-- /GENERADO:FACTURACION -->
-    <p>Para empresas, el correo es <a href="mailto:transporte@lausof.com?subject=Pedido%20de%20cotizaci%C3%B3n&amp;body=Servicio%3A%0D%0AFecha%3A%0D%0AOrigen%20y%20destino%3A%0D%0APasajeros%20o%20carga%3A%0D%0A">transporte@lausof.com</a>.</p>
-  </div>
-
   <div class="wrap legal">
     <!-- GENERADO:LEGAL — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
     <p class="legal-enlaces"><a href="/privacidad.html">Privacidad</a></p>
-    <span>© Lausof SRL · CUIT 30-71146774-9 · Salta Capital, Argentina</span>
-    <span>Empresa familiar de transporte y logística · Noroeste argentino</span>
+    <span>Lausof S.R.L. · CUIT 30-71146774-9 · Emitimos factura A o B</span>
     <!-- /GENERADO:LEGAL -->
   </div>
 </footer>

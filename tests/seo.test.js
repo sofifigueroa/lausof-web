@@ -63,11 +63,13 @@ test('cada URL indexada del sitio Wix viejo tiene su 301', () => {
 // servicio es el transporte de pasajeros: turismo, personal para minería y
 // empresas, aeropuerto y charter. La grúa se vendió el 04/11/2026 y el
 // remolque salió del sitio (tests/servicios-retirados.test.js).
-test('el título de la portada es servicio-primero, abre con pasajeros y no con la grúa', () => {
+// 31/12/2026: abre con «Excursiones y traslados», que ya dice turismo; conserva
+// los otros cuatro servicios.
+test('el título de la portada es servicio-primero, abre con excursiones y traslados y no con la grúa', () => {
   const titulo = index.match(/<title>([^<]+)<\/title>/)[1];
-  assert.match(titulo, /^Transporte de Pasajeros en Salta/, `el título no abre con pasajeros: ${titulo}`);
+  assert.match(titulo, /^Excursiones y traslados en Salta/, `el título no abre con el servicio: ${titulo}`);
   assert.doesNotMatch(titulo, /^(Gr[uú]a|Remolque|Auxilio)/i, `el título volvió a abrir con la grúa: ${titulo}`);
-  for (const palabra of ['Turismo', 'Minería', 'Empresas', 'Aeropuerto', 'Charter', 'Salta', 'Lausof']) {
+  for (const palabra of ['minería', 'empresas', 'aeropuerto', 'charter', 'Salta', 'Lausof']) {
     assert.ok(titulo.includes(palabra), `el título perdió "${palabra}": ${titulo}`);
   }
   assert.ok(!titulo.startsWith('Lausof'),
@@ -308,9 +310,12 @@ test('/en/contact y /en/about redirigen con 301 a su sección en inglés', () =>
 // decisión c) las cargas salen del H1 y del hero y son la tercera puerta de la
 // primera pantalla, «Cargas», cuya línea nombra las refrigeradas; la
 // descripción de la página las sigue nombrando. Sin grúa en ningún idioma.
-test('portada: las cargas refrigeradas son la tercera puerta, sin grúa', () => {
+test('portada: las cargas refrigeradas tienen su puerta, sin grúa', () => {
+  // En español son dos puertas de empresas, personal y cargas (01/01/2027).
+  const cargas = index.match(/<article class="negocio" id="cargas">[\s\S]*?<\/article>/)[0];
+  assert.match(cargas, /<h3><a href="\/empresas-y-mineria\.html#cargas">Cargas<\/a><\/h3>\s*<p>Refrigeradas/);
+  assert.doesNotMatch(index.replace(/<!--[\s\S]*?-->|<[^>]+>/g, ' '), /\bgr[uú]a\b/i);
   for (const [portada, titulo, destino] of [
-    ['index.html', 'Cargas', '/empresas-y-mineria.html#cargas'],
     ['en/index.html', 'Freight', '/en/business-and-mining.html#freight'],
     ['pt/index.html', 'Cargas', '/empresas-y-mineria.html#cargas'],
   ]) {

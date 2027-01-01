@@ -12,7 +12,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { paginas, sinComentarios } = require('./util.js');
+const { conPlantilla, paginas, sinComentarios } = require('./util.js');
 
 const guion = import('../scripts/bloques.mjs');
 const datos = import('../scripts/empresa.mjs');
@@ -51,7 +51,7 @@ test('el cierre: uno por página con encabezado, cta-final, título, WhatsApp co
     n++;
     assert.strictEqual(cierres.length, 1, `${nombre}: un solo cierre`);
     const c = cierres[0];
-    assert.match(c, /<section class="block cta-final"(?: id="[a-z-]+")?>/, `${nombre}: el cierre no es section.cta-final`);
+    assert.match(c, /<section class="block cta-final(?: cta-final--llano)?"(?: id="[a-z-]+")?>/, `${nombre}: el cierre no es section.cta-final`);
     assert.match(c, /<h2>[^<]{3,}/, `${nombre}: cierre sin título`);
     assert.match(c, /<div class="cta-botones">/, `${nombre}: cierre sin la fila de botones`);
     assert.match(c, /<a class="btn btn-wa" href="https:\/\/wa\.me\/\d+\?text=[^"]+"[^>]*><svg[\s\S]*?<\/svg>[^<]+<\/a>/, `${nombre}: cierre sin WhatsApp pre-armado`);
@@ -62,16 +62,26 @@ test('el cierre: uno por página con encabezado, cta-final, título, WhatsApp co
   // Toda página con encabezado tiene cierre (antes faltaba en 21).
   const conEncabezado = Object.entries(paginas).filter(([n, h]) => /class="page-head"/.test(h) && !n.endsWith('404.html'));
   for (const [nombre, html] of conEncabezado) assert.strictEqual(zona(html, 'CIERRE').length, 1, `${nombre}: página con encabezado sin cierre`);
-  assert.ok(n >= 77, `se esperaban 77 cierres, hay ${n}`);
+  // Las de un viaje (scripts/viajes.mjs) piden desde su bloque «¿Cómo quiere viajar?».
+  assert.ok(n >= 77 - Object.values(paginas).filter(conPlantilla).length, `se esperaban 77 cierres, hay ${n}`);
 });
 
 test('la franja: una sola versión por familia de página e idioma, con el puntaje de Google como dato único', async () => {
   const { familiaDe } = await guion;
   const { datoResenas } = await datos;
+  const { PRINCIPALES } = await import('../scripts/menu.mjs');
   const versiones = new Map();
   for (const [nombre, html] of Object.entries(paginas)) {
     const franjas = zona(html, 'CONFIANZA');
     assert.ok(franjas.length <= 1, `${nombre}: más de una franja`);
+    if (conPlantilla(html)) continue; // su lista de confianza es de scripts/viajes/comunes.mjs (tests/viajes.test.js)
+    if (PRINCIPALES.includes(nombre)) {
+      // Los mismos reclamos, explicados uno por uno (CONFIANZA_PRINCIPAL; en la portada, más corta).
+      assert.strictEqual(franjas.length, 1, `${nombre}: sin su lista de confianza`);
+      for (const r of [/CNRT N\.º&nbsp;60284/, nombre === 'index.html' ? /AMT dentro de Salta/ : /Habilitación AMT/, /Agencia de turismo habilitada/, /Seguro de pasajeros vigente/]) assert.match(franjas[0], r, nombre);
+      assert.match(html, /ART al día/, nombre);
+      continue;
+    }
     assert.strictEqual((html.match(/<div class="certs/g) || []).length, franjas.length, `${nombre}: franja fuera de la zona`);
     if (!franjas.length) continue;
     const clave = `${familiaDe(nombre)}/${idiomaDe(nombre)}`;
@@ -83,14 +93,14 @@ test('la franja: una sola versión por familia de página e idioma, con el punta
   // Todas las grafías del puntaje del sitio son el dato de empresa.mjs.
   const permitidas = new Set(['es', 'en', 'pt'].map(datoResenas));
   for (const [nombre, html] of Object.entries(paginas)) {
-    for (const [g] of sinComentarios(html).matchAll(/4[,.]9[^<]{0,60}/g)) {
+    for (const [g] of sinComentarios(html).replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/4[,.]9[^<]{0,60}/g)) {
       assert.ok(permitidas.has(g.trim()), `${nombre}: el puntaje está escrito a mano: "${g}"`);
     }
   }
 });
 
 test('el pie de contacto: uno por página, igual en cada idioma salvo idiomas, cruce y las excepciones', async () => {
-  const { PORTADAS } = await import('../scripts/menu.mjs');
+  const { PORTADAS, PRINCIPALES } = await import('../scripts/menu.mjs');
   const versiones = { es: new Set(), en: new Set(), pt: new Set() };
   for (const [nombre, html] of Object.entries(paginas)) {
     const pies = zona(html, 'CONTACTO');
@@ -99,7 +109,7 @@ test('el pie de contacto: uno por página, igual en cada idioma salvo idiomas, c
     assert.match(p, /<a href="tel:\+5493875269009">/, `${nombre}: el pie no tiene el 526-9009`);
     assert.match(p, />transporte@lausof\.com<\/a>/, `${nombre}: el pie no tiene el correo`);
     assert.match(p, /Junín 1334/, `${nombre}: el pie no tiene el domicilio de la empresa`);
-    if (PORTADAS.includes(nombre) || nombre === 'flota-en-venta.html') continue;
+    if (PORTADAS.includes(nombre) || PRINCIPALES.includes(nombre) || nombre === 'flota-en-venta.html') continue;
     const comun = p.replace(/<!-- GENERADO:CRUCE[\s\S]*?\/GENERADO:CRUCE -->/, '')
       .replace(/<p>(?:<a href="[^"]+" hreflang="[a-z]+" lang="[a-zA-Z-]+">[^<]+<\/a>(?: · )?)+<\/p>/, '')
       .replace(/href="[^"]*"/g, '').replace(/\s+/g, ' ');
@@ -182,7 +192,9 @@ test('las páginas de empresas llevan la franja de su familia; los hubs, sus pru
 });
 
 test('las portadas: el puntaje bajo el título de las reseñas, que son las de Google', () => {
-  const titulos = { 'index.html': 'Reseñas de nuestros clientes', 'en/index.html': 'Reviews from our customers', 'pt/index.html': 'Avaliações dos nossos clientes' };
+  // La portada en español lleva el puntaje en su lista de confianza, sin citas (01/01/2027).
+  assert.match(zona(paginas['index.html'], 'CONFIANZA')[0], /Reseñas en Google(?:<\/b>)?<\/a>: 4,9 de 5/);
+  const titulos = { 'en/index.html': 'Reviews from our customers', 'pt/index.html': 'Avaliações dos nossos clientes' };
   for (const [nombre, h2] of Object.entries(titulos)) {
     const html = paginas[nombre];
     const seccion = html.match(/<section class="block" id="(?:clientes|reviews)">[\s\S]*?<\/section>/);
@@ -193,7 +205,7 @@ test('las portadas: el puntaje bajo el título de las reseñas, que son las de G
     for (const [, pie] of seccion[0].matchAll(/<footer>([^<]*)<\/footer>/g)) assert.match(pie, / · Google$/, `${nombre}: una reseña sin su origen`);
   }
   // Su línea elegida (29/08), palabra por palabra (BRIEF, L28).
-  assert.ok(paginas['index.html'].includes('<h2>Su tranquilidad viaja con nosotros</h2>'));
+  assert.match(paginas['index.html'], /<h2[^>]*>Su tranquilidad viaja con nosotros<\/h2>/);
 });
 
 // Ronda 10: los bloques compartidos van en el mismo orden en las 82 páginas.

@@ -130,19 +130,23 @@ test('las páginas están sincronizadas con scripts/imagenes.mjs', async () => {
 // LCP: la foto del hero/encabezado es la única con fetchpriority="high" y
 // nunca lleva lazy-loading. Todo lo demás (menos el logo del menú, que está
 // arriba de todo y pesa poco) carga diferido y decodifica sin bloquear.
+// La primera tarjeta de turismo también se ve al abrir en el teléfono (clase
+// `primera` de scripts/lista.mjs): lleva prioridad igual que la del encabezado.
 // Una página sin foto de encabezado puede darle la prioridad al primer cuadro
 // de su primera galería, marcada data-lcp (la de flota; tests/galeria.test.js).
 test('la LCP se pide con prioridad y el resto de las fotos va diferido', () => {
   for (const [pagina, html] of Object.entries(paginas)) {
     const limpio = sinComentarios(html);
-    const hero = limpio.match(/<div class="(?:hero-photo|page-head-photo)(?: [a-z0-9-]+)*" role="presentation">([\s\S]*?)<\/div>/);
+    const hero = limpio.match(/<div class="(?:(?:hero-photo|page-head-photo)(?: [a-z0-9-]+)*" role="presentation|foto foto--inicio)">([\s\S]*?)<\/div>/)
+      || limpio.match(/<div class="(?:apertura|entrada)__foto">([\s\S]*?)<\/div>/);
+    const primera = pagina === 'turismo.html' ? 1 : 0;
     const prioritarias = imgsDe(limpio).filter((img) => /fetchpriority="high"/.test(img));
     if (hero) {
       const img = hero[1].match(/<img\s[^>]*>/);
       assert.ok(img, `${pagina}: el encabezado se quedó sin su foto`);
       assert.match(img[0], /fetchpriority="high"/, `${pagina}: la foto del encabezado (LCP) sin fetchpriority="high"`);
       assert.doesNotMatch(img[0], /loading="lazy"/, `${pagina}: la LCP no puede llevar loading="lazy"`);
-      assert.strictEqual(prioritarias.length, 1, `${pagina}: más de una foto con fetchpriority="high"`);
+      assert.strictEqual(prioritarias.length, 1 + primera, `${pagina}: ${prioritarias.length} fotos con fetchpriority="high"`);
     } else {
       const galeria = limpio.match(/<section class="galeria"[^>]*\sdata-lcp[\s>][\s\S]*?<img\s[^>]*>/);
       const permitida = galeria ? galeria[0].match(/<img\s[^>]*>$/)[0] : null;
@@ -207,5 +211,5 @@ test('el recorte de teléfono de una foto conserva su alto y se sirve sólo en t
       assert.ok(recorte.ancho / recorte.alto >= proporcionDe[nombre] * MARGEN - 0.002, `${nombre}: el recorte es demasiado angosto para ${media}`);
     }
   }
-  assert.ok(vistos >= 28, `se esperaban al menos 28 páginas con recorte de teléfono y hay ${vistos}`);
+  assert.ok(vistos >= 27, `se esperaban al menos 27 páginas con recorte de teléfono y hay ${vistos}`);
 });

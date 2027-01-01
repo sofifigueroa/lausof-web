@@ -1,0 +1,170 @@
+/* ==========================================================================
+   index.html: sólo lo propio de la portada (diseño del 31/12/2026)
+   --------------------------------------------------------------------------
+   Va después de css/principal.css, que trae las tarjetas, los mapas, el
+   contador, los plegados, los botones y el pie. Las portadas en inglés y
+   portugués siguen con styles.css.
+   ========================================================================== */
+
+/* entrada: el título va en el cielo limpio de la foto. Sólo el cielo de arriba
+   a la izquierda lleva un degradé de su propio azul, para que el blanco se lea. */
+.entrada{position:relative;height:clamp(300px,31vw,450px);overflow:hidden;background:#3a7cc4}
+.entrada__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.entrada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,78,150,.72),rgba(26,78,150,.5) 45%,rgba(26,78,150,0) 72%);-webkit-mask:linear-gradient(90deg,#000 58%,transparent 88%);mask:linear-gradient(90deg,#000 58%,transparent 88%)}
+.entrada .ancho{position:relative;z-index:1;padding-top:clamp(20px,3vw,44px);color:#fff}
+.entrada__frase{font-size:var(--t3);font-weight:700;line-height:1.3}
+main .entrada h1{margin-top:6px;max-width:19em;color:#fff}
+
+.accesos{border-bottom:1px solid var(--linea)}
+.accesos__fila{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:14px}
+.accesos ul{display:flex;flex-wrap:wrap;gap:8px}
+.accesos__empresas{color:var(--tinta-2);font-size:1rem}
+.accesos__empresas a{margin-left:10px}
+
+/* destinos: la primera tarjeta ocupa el alto de dos, el salar pide una foto vertical */
+.destinos{padding-top:clamp(28px,3vw,44px)}
+.destinos__cabeza{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.cuantos{display:flex;align-items:center;gap:12px;flex:none}
+.cuantos__rotulo{font-weight:600;font-size:1rem}
+main .destinos__todos{margin-top:36px;text-align:center}
+main .destinos__habilitacion{margin-top:8px;text-align:center;font-size:var(--t1);line-height:1.4;color:var(--tinta-2)}
+.boton--todos{min-width:min(100%,360px);background:var(--tinta);color:#fff}
+main .destinos .lista__nota{margin:-8px 0 16px;color:var(--tinta-2)}   /* sólo en la copia, si el catálogo no responde */
+@media(hover:hover){.boton--todos:hover{background:var(--azul-fuerte)}}
+@media(min-width:881px){
+  .destinos .grilla{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr) minmax(0,1fr)}
+  .destinos .tarjeta--alta{grid-row:span 2}
+  .destinos .tarjeta--alta .tarjeta__foto{flex:1;aspect-ratio:auto}
+  .destinos .tarjeta--alta .tarjeta__cuerpo{flex:none}
+}
+@media(min-width:721px) and (max-width:880px){
+  .destinos .tarjeta--alta{grid-column:1/-1}
+  .destinos .tarjeta--alta .tarjeta__foto{aspect-ratio:16/11}
+  #carnaval{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:center}
+}
+
+.rutas{padding-top:var(--seccion)}
+.rutas h2{margin-bottom:24px}
+main .rutas__mas{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px}
+
+/* encuadres de la portada (se miró cada foto entera) */
+.f-reflejo{--foco:50% 38%}
+.destinos .f-garganta{--foco:50% 100%}
+.f-flechas{--foco:62% 60%}
+.destinos .f-purmamarca{--foco:100% 10%;--zoom:1.46}
+.quienes .f-dique{--foco:28% 60%;--zoom:1}
+@media(max-width:720px){
+  .destinos .f-garganta{--foco:46% 100%}
+  .f-flechas{--foco:52% 100%;--zoom:1.15}
+  .destinos .f-purmamarca{--foco:72% 8%;--zoom:1.5}
+}
+
+/* empresas y minería: a la vista, más chicas */
+.empresas{margin-top:var(--seccion);padding-block:clamp(36px,4.4vw,64px);background:var(--hielo)}
+.empresas__puertas{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.negocio{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);overflow:hidden;border-radius:var(--radio);background:#fff}
+.negocio__foto{position:relative;min-height:230px}
+.negocio__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f-minibus{object-position:22% 50%}
+.f-camion{object-position:80% 60%}
+.negocio__cuerpo{display:flex;flex-direction:column;padding:22px 24px}
+main .negocio h3{font-size:var(--t3)}
+.negocio h3 a{text-decoration:none}
+main .negocio__cuerpo>p{margin-top:6px;color:var(--tinta-2);line-height:1.45}
+main .negocio ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:8px 0 14px;font-size:var(--t1)}
+.negocio li a{display:inline-flex;align-items:center;min-height:40px;color:var(--azul);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+.negocio__pie{display:flex;align-items:center;gap:20px;margin-top:auto}
+.empresas__mas{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start;margin-top:20px}
+.empresas__mas .plegado{border-bottom:1px solid var(--linea)}
+@media(hover:hover){.negocio h3 a:hover{color:var(--azul)}}
+@media(max-width:1080px){.empresas__puertas{grid-template-columns:1fr}}
+
+.pasos{padding-block:var(--seccion)}
+main .pasos ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px;counter-reset:paso}
+.pasos li{position:relative;padding-left:58px;counter-increment:paso}
+.pasos li::before{content:counter(paso);position:absolute;left:0;top:0;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--hielo);color:var(--azul-fuerte);font-weight:700;font-size:var(--t3)}
+.pasos b{font-size:var(--t3);line-height:1.25}
+main .pasos p{margin-top:3px;color:var(--tinta-2)}
+
+.quienes{padding-bottom:var(--seccion)}
+.quienes__grilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.quienes__foto{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radio);order:2}
+.quienes__foto img{width:100%;height:100%;object-fit:cover;object-position:var(--foco)}
+main .quienes__texto>p{margin-top:12px;color:var(--tinta-2);max-width:58ch}
+main .confianza__datos{margin-top:20px;border-top:1px solid var(--linea)}
+.confianza__datos div{padding:11px 0;border-bottom:1px solid var(--linea);line-height:1.4}
+.confianza__datos :is(dt,dd){display:inline}
+.confianza__datos dt{font-weight:700}
+.confianza__datos dd{color:var(--tinta-2)}
+main .resenas{margin-top:22px}
+main .resenas h3{font-size:var(--t3)}
+.resenas .cita{margin:8px 0 0}
+.cita .estrellas{color:var(--gold-ink);letter-spacing:.12em}
+.cita footer{font-size:var(--t1);color:var(--tinta-2)}
+main .resenas .confianza__google{margin-top:8px}
+.confianza__google a{color:var(--azul);text-underline-offset:3px}
+
+/* cierre sin foto, pegado al pie */
+section.block.cta-final--llano{padding-block:clamp(36px,4.6vw,68px);background:var(--tinta)}
+.cta-final--llano .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px 56px}
+.cta-final--llano h2{max-width:22em;font-size:var(--t4);letter-spacing:-.015em}
+.cta-final.cta-final--llano p{margin:10px 0 0;max-width:none;color:#d5dcec}
+.cta-final--llano .cta-botones{display:grid;grid-template-columns:auto auto;gap:12px;flex:none;margin:0}
+.cta-final--llano .cierre-correo{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:44px;color:#fff}
+
+@media(max-width:880px){
+  .entrada::after{-webkit-mask:none;mask:none}
+  main .entrada h1{max-width:15em}
+  .accesos__fila{flex-direction:column;align-items:flex-start}
+  main .pasos ol{grid-template-columns:1fr;gap:14px;margin-top:16px}
+  .pasos li{padding-left:56px}
+  main .pasos p{margin-top:0}
+  .quienes__grilla{grid-template-columns:1fr;gap:20px}
+  .quienes__foto{order:0;aspect-ratio:16/9}
+  .cta-final--llano .wrap{flex-direction:column;align-items:stretch}
+  .cta-final--llano .cta-botones{grid-template-columns:1fr 1fr;gap:10px}
+  .cta-final--llano .cta-botones .btn{padding-inline:8px}
+}
+
+/* teléfono: la misma información en menos alto */
+@media(max-width:720px){
+  .entrada{height:300px}
+  .entrada::after{opacity:.5}
+  .entrada__foto img{object-position:36% 60%}
+  .entrada__frase{font-size:var(--t2)}
+  .accesos__fila{gap:7px;padding-block:12px 5px}
+  .accesos ul{gap:7px}
+  .accesos .filtro{padding-inline:14px;font-size:1rem}
+  .accesos__empresas a{display:inline-flex;align-items:center;min-height:44px;margin-block:0;padding-block:0}
+  .destinos{padding-top:20px}
+  .destinos__cabeza{margin-bottom:14px}
+  main .destinos__todos{margin-top:22px}
+  .destinos .es-grande .tarjeta__foto{aspect-ratio:5/4}
+  .rutas{padding-top:34px}
+  .rutas h2{margin-bottom:18px}
+  main .rutas__mas{display:none}   /* están en el menú y en el pie */
+  .empresas{margin-top:30px;padding-block:28px 24px}
+  .empresas__puertas{gap:14px;margin-top:16px}
+  .negocio{grid-template-columns:92px minmax(0,1fr)}
+  .negocio__foto{min-height:0}
+  .negocio__cuerpo{padding:14px 14px 4px 16px}
+  .negocio h3 a{display:block;padding-block:2px}
+  main .negocio__cuerpo>p{margin-top:2px;font-size:var(--t1)}
+  main .negocio ul{gap:0 16px;margin:2px 0 0}
+  .negocio li a{min-height:44px}
+  .negocio__pie{display:none}   /* el título y los enlaces ya llevan; WhatsApp está en la barra fija */
+  .empresas__mas{grid-template-columns:1fr;margin-top:14px}
+  .empresas__mas .plegado+.plegado{border-top:0}
+  .empresas__mas .plegado>summary{min-height:56px;font-size:var(--t2)}
+  .pasos{padding-block:30px}
+  .quienes{padding-bottom:30px}
+  .quienes__foto{display:none}
+  section.block.cta-final--llano{padding-block:32px 22px}
+}
+/* los teléfonos más angostos: la línea de empresas entra en un renglón y el contador no pasa el margen */
+@media(max-width:480px){
+  .accesos__empresas{font-size:clamp(.875rem,4.1vw,1rem);white-space:nowrap}
+  .accesos__empresas a{margin-left:clamp(4px,1.8vw,10px)}
+  .destinos__cabeza{flex-wrap:wrap;gap:10px}   /* a 320 px el contador baja de renglón */
+  .cuantos{gap:8px}
+}

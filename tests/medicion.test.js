@@ -189,7 +189,10 @@ test('un contacto en las puertas de la portada va como link_position puerta', ()
 // Lo de arriba sólo sirve si las portadas reales tienen sus puertas dentro de
 // .puertas, con el WhatsApp de cada una.
 test('las tres portadas tienen las tres puertas, cada una con su WhatsApp, dentro de .puertas', () => {
-  for (const nombre of ['index.html', 'en/index.html', 'pt/index.html']) {
+  // La española tiene dos puertas, las de empresas (01/01/2027).
+  const es = paginas['index.html'].match(/<div class="empresas__puertas puertas">[\s\S]*?<div class="empresas__mas">/)[0];
+  assert.strictEqual((es.match(/href="https:\/\/wa\.me\//g) || []).length, 2, 'index.html: falta el WhatsApp de una puerta');
+  for (const nombre of ['en/index.html', 'pt/index.html']) {
     const html = paginas[nombre];
     const zonas = html.match(/<section class="puertas"[\s\S]*?<\/section>/g) || [];
     assert.strictEqual(zonas.length, 1, `${nombre}: no tiene una sola sección .puertas`);

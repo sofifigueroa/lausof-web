@@ -12,7 +12,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
-const { paginas } = require('./util.js');
+const { paginasDeAntes: paginas } = require('./util.js');
 const tienda = require('../js/tienda.js');
 const preciosHost = require('../js/precios-host.js');
 
@@ -298,16 +298,16 @@ test('un catálogo de producción en la demo: ningún monto, ni contador, ni PRU
 });
 
 test('el hub: un contador bajo la bajada mueve las seis tarjetas; el valor sigue a la página del destino (3c §3)', async () => {
-  const p = await abrir('turismo.html');
-  assert.strictEqual(p.$('#circuitos h2').textContent, 'Destinos PRECIOS DE PRUEBA');
+  const p = await abrir('en/tours-and-transfers.html');
+  assert.strictEqual(p.$('#routes h2').textContent, 'Destinations TEST PRICES');
   assert.strictEqual(p.$$('[data-tienda-hub]:not([hidden])').length, 6);
-  assert.ok(p.zonas().every((z) => z.startsWith('Para 1 a 4 personas ARS ')));
+  assert.ok(p.zonas().every((z) => z.startsWith('For 1 to 4 people ARS ')));
   p.clic(p.mas()); p.clic(p.mas()); p.clic(p.mas()); p.clic(p.mas());
-  assert.ok(p.zonas().every((z) => z.startsWith('Para 5 a 19 personas ARS ')));
+  assert.ok(p.zonas().every((z) => z.startsWith('For 5 to 19 people ARS ')));
   p.r.avanzar(500);
-  assert.match(p.vivo(), /^6 personas\. Cafayate \(Quebrada de las Conchas\): ARS 102\.000, ARS 17\.000 por persona\. .+\. .+\. Y 3 precios más en esta sección\.$/);
+  assert.match(p.vivo(), /^6 people\. Cafayate \(Quebrada de las Conchas\): ARS 102\.000, ARS 17\.000 per person\. .+\. .+\. And 3 more prices in this section\.$/);
   // La tarjeta del hub conserva su foto, su texto y su enlace a la página.
-  assert.ok(p.$('.card.circuito .ruta-link[href="/traslado-salta-cafayate.html"]'));
+  assert.ok(p.$('.card.circuito .ruta-link[href="/en/salta-to-cafayate-transfer.html"]'));
   const guardadas = p.win.sessionStorage.getItem('lausof.personas');
   const destino = await abrir('traslado-salta-cafayate.html', { antes: (w) => w.sessionStorage.setItem('lausof.personas', guardadas) });
   assert.strictEqual(destino.campo().value, '6');
@@ -464,11 +464,11 @@ test('chat con contexto: con compra, el botón no lleva nada del chat y «o arma
 });
 
 test('chat con contexto: el hub lleva cada destino y sus personas; sin contador visible, sin personas; sin chat, ningún atributo', async () => {
-  const hub = await abrir('turismo.html');
+  const hub = await abrir('en/tours-and-transfers.html');
   const botones = () => hub.$$('[data-tienda-hub]:not([hidden]) [data-tienda-accion]');
   assert.deepStrictEqual(botones().map((a) => a.getAttribute('data-asistente-servicio')), ['cafayate', 'cachi', 'quebrada', 'salinas_purma', 'iruya_2d', 'sac_viaducto']);
   hub.clic(hub.mas());
-  assert.ok(botones().every((a) => a.getAttribute('data-asistente-pasajeros') === '3' && a.getAttribute('data-asistente-idioma') === 'es'));
+  assert.ok(botones().every((a) => a.getAttribute('data-asistente-pasajeros') === '3' && a.getAttribute('data-asistente-idioma') === 'en'));
   // Un catálogo de producción en la demo: sin montos ni contador, así que sin personas elegidas.
   const cat = catalogo();
   cat.demo = false;
@@ -518,12 +518,12 @@ test('foursa: precios y «Reservar» del catálogo que llega por la misma direcc
 });
 
 test('foursa: un primer pedido del catálogo sin respuesta se corta y se pide de nuevo: precios y «Reservar»; dos sin respuesta, el estado de error', async () => {
-  for (const [archivo, n] of [['turismo.html', 6], ['traslado-salta-cafayate.html', 3]]) {
+  for (const [archivo, n] of [['en/tours-and-transfers.html', 6], ['traslado-salta-cafayate.html', 3]]) {
     const p = await abrirFoursa(archivo, undefined, { colgados: 1 });
     assert.strictEqual(p.pedidos.length, 2, archivo);
     assert.strictEqual(p.opcionesPedido[0].signal.aborted, true, 'el primero queda cortado');
     assert.strictEqual(p.opcionesPedido[1].signal.aborted, false, 'el segundo lleva su propio corte');
-    assert.deepStrictEqual(p.$$('[data-tienda-accion]').map((a) => a.textContent), Array(n).fill('Reservar'), archivo);
+    assert.deepStrictEqual(p.$$('[data-tienda-accion]').map((a) => a.textContent), Array(n).fill(archivo.startsWith('en/') ? 'Book' : 'Reservar'), archivo);
     assert.ok(p.zonas().every((z) => /ARS \d/.test(z)), archivo);
     assert.strictEqual(p.$$('.tienda-error').filter((e) => !e.closest('noscript')).length, 0, archivo);
   }
@@ -534,7 +534,7 @@ test('foursa: un primer pedido del catálogo sin respuesta se corta y se pide de
 
 test('foursa: «Reservar» lleva la página a la que se vuelve, sin la llave, en los tres idiomas; con `volver` apagado, no', async () => {
   const desdes = (p) => [...new Set(p.$$('[data-tienda-accion]').map((a) => new URL(a.href).searchParams.get('desde')))];
-  for (const archivo of ['turismo.html', 'traslado-salta-cafayate.html', 'en/tours-and-transfers.html', 'pt/passeios-e-traslados.html']) {
+  for (const archivo of ['traslado-salta-cafayate.html', 'en/tours-and-transfers.html', 'pt/passeios-e-traslados.html']) {
     const p = await abrirFoursa(archivo, undefined, { antes: (win) => win.history.replaceState(null, '', '?llave=secreta') });
     assert.deepStrictEqual(desdes(p), [`https://lausof-demo-uvhgjf.netlify.app/${archivo}`], archivo);
     const apagado = await abrirFoursa(archivo, (cat, perfil) => { perfil.tienda.volver = false; });
@@ -610,20 +610,19 @@ test('el tren: la línea que remite al chat sólo va donde hay chat', async () =
 test('foursa: con la lista de respaldo (sin montos) cada tarjeta queda con «Reservar», también en turismo', async () => {
   const { sinMontos } = await import('../demo/catalogo.mjs');
   const respaldo = (cat) => { Object.assign(cat, sinMontos({ ...cat, empresa: { slug: 'foursa', nombre: 'Foursa' } })); };
-  for (const [archivo, n] of [['turismo.html', 6], ['traslado-salta-cafayate.html', 3]]) {
+  for (const [archivo, n] of [['en/tours-and-transfers.html', 6], ['traslado-salta-cafayate.html', 3]]) {
     const p = await abrirFoursa(archivo, respaldo);
     const botones = p.$$('[data-tienda-accion]');
-    assert.deepStrictEqual(botones.map((a) => a.textContent), Array(n).fill('Reservar'), archivo);
+    assert.deepStrictEqual(botones.map((a) => a.textContent), Array(n).fill(archivo.startsWith('en/') ? 'Book' : 'Reservar'), archivo);
     assert.ok(botones.every((a) => a.href.startsWith('https://getapacheta.com/empresa-inventada/reservar?servicio=')), archivo);
     assert.strictEqual(p.$$('.tienda-total, .tienda-error').filter((e) => !e.closest('noscript')).length, 0, archivo);
   }
 });
 
-test('foursa: sin precios en turismo, un aviso a la vista con WhatsApp, en los tres idiomas; las tarjetas siguen y el foco no se mueve', async () => {
+test('foursa: sin precios en turismo, un aviso a la vista con WhatsApp, en inglés y portugués; las tarjetas siguen y el foco no se mueve', async () => {
   const { sinMontos } = await import('../demo/catalogo.mjs');
   const respaldo = (cat) => { Object.assign(cat, sinMontos({ ...cat, empresa: { slug: 'foursa', nombre: 'Foursa' } })); };
   const dice = {
-    'turismo.html': ['Los precios no se pudieron mostrar en este momento.', 'Consultar por WhatsApp'],
     'en/tours-and-transfers.html': ["Prices couldn't be shown right now.", 'Message us on WhatsApp'],
     'pt/passeios-e-traslados.html': ['Não foi possível mostrar os preços agora.', 'Falar pelo WhatsApp'],
   };
@@ -653,11 +652,11 @@ test('foursa: sin precios en turismo, un aviso a la vista con WhatsApp, en los t
     }
   }
   // Una página de destino con la lista de respaldo lleva el mismo aviso.
-  revisar(await abrirFoursa('traslado-salta-cafayate.html', respaldo), dice['turismo.html'], 'destino');
+  revisar(await abrirFoursa('traslado-salta-cafayate.html', respaldo), ['Los precios no se pudieron mostrar en este momento.', 'Consultar por WhatsApp'], 'destino');
 });
 
-test('Iruya: la tarjeta que dice «En dos días» ofrece y reserva «Iruya en 2 días», en los tres idiomas', async () => {
-  const dice = { 'turismo.html': 'En dos días', 'en/tours-and-transfers.html': null, 'pt/passeios-e-traslados.html': null };
+test('Iruya: la tarjeta que dice «En dos días» ofrece y reserva «Iruya en 2 días», en inglés y portugués', async () => {
+  const dice = { 'en/tours-and-transfers.html': null, 'pt/passeios-e-traslados.html': null };
   for (const [archivo, texto] of Object.entries(dice)) {
     // El catálogo vivo trae las dos salidas con otras claves: se cruza por el nombre.
     const p = await abrirFoursa(archivo, (cat, perfil) => {
@@ -674,4 +673,174 @@ test('Iruya: la tarjeta que dice «En dos días» ofrece y reserva «Iruya en 2 
     assert.ok(zona.querySelector('.tienda-total'), archivo);
     if (texto) assert.ok(zona.closest('article').textContent.includes(texto), archivo);
   }
+});
+
+/* ---- la lista de turismo.html (scripts/lista.mjs + js/principal.js) ------ */
+
+const principal = require('../js/principal.js');
+const tarjetaDe = (p, clave) => p.$(`.tarjeta[data-servicio="${clave}"]`);
+// Lo que se lee en el pie de una tarjeta: sólo lo que está a la vista.
+const pieDe = (p, clave) => [...tarjetaDe(p, clave).querySelectorAll('.tarjeta__pie > :not([hidden])')]
+  .flatMap((e) => (e.matches('a') ? [e.textContent] : [...e.children].map((x) => x.textContent)));
+const consultarDe = (p, clave) => tarjetaDe(p, clave).querySelector('a[data-viaje]');
+const masPersonas = (p, n) => { for (let i = 0; i < n; i += 1) p.clic(p.$('.personas [data-mas]')); };
+// El catálogo de prueba con dos viajes que también se venden compartidos (montos sintéticos).
+const conCompartido = (cat) => {
+  cat.servicios.find((s) => s.clave === 'cafayate').compartido = { por_persona_texto: 'ARS 100.100', neto_texto: 'ARS 90.588', pasajeros_max: 18 };
+  cat.servicios.find((s) => s.clave === 'aeropuerto').compartido = { por_persona_texto: 'ARS 100.200', neto_texto: 'ARS 90.679', pasajeros_max: 19 };
+};
+const abrirLista = (preparar = conCompartido, opciones = {}) => abrirFoursa('turismo.html', preparar, {
+  ...opciones,
+  antes: (w) => { if (opciones.antes) opciones.antes(w); principal.iniciar(w.document, w); },
+});
+const enlaceDe = (p, clave) => new URL(tarjetaDe(p, clave).querySelector('.boton--reservar').href).searchParams;
+const pasajerosDe = (p, clave) => enlaceDe(p, clave).get('pasajeros');
+
+test('la lista: un precio por tarjeta, por persona donde se vende compartido y por vehículo en los demás, y sigue al contador', async () => {
+  const p = await abrirLista();
+  assert.strictEqual(p.$$('.tarjeta[data-servicio]').length, 25);
+  assert.deepStrictEqual(pieDe(p, 'cafayate'), ['Compartido, con guía', 'ARS 100.100 por persona', 'Precio sin impuestos nacionales: ARS 90.588', 'Reservar']);
+  assert.deepStrictEqual(pieDe(p, 'aeropuerto').slice(0, 2), ['Compartido', 'ARS 100.200 por persona']);
+  const deCuatro = pieDe(p, 'tr_cafayate');
+  assert.match(deCuatro[0], /^(Camioneta )?4x4, 1 a 4 personas$/i);
+  assert.match(deCuatro[1], /^ARS [\d.]+ por vehículo$/);
+  assert.strictEqual(pasajerosDe(p, 'cafayate'), '2');
+
+  masPersonas(p, 4);
+  assert.match(pieDe(p, 'tr_cafayate')[0], /5 a 19 personas$/);
+  assert.notStrictEqual(pieDe(p, 'tr_cafayate')[1], deCuatro[1]);
+  assert.strictEqual(pieDe(p, 'cafayate')[1], 'ARS 100.100 por persona', 'el precio por persona no cambia con el grupo');
+  assert.strictEqual(pasajerosDe(p, 'cafayate'), '6');
+
+  masPersonas(p, 13); // 19: ya no entra en Compartido (18)
+  assert.match(pieDe(p, 'cafayate')[1], /por vehículo$/);
+  assert.strictEqual(enlaceDe(p, 'cafayate').get('forma'), 'privado');
+  masPersonas(p, 1); // 20: ningún vehículo solo
+  for (const clave of ['cafayate', 'tr_cafayate']) assert.deepStrictEqual(pieDe(p, clave), ['Para 20 personas', 'A medida', 'Pedir presupuesto']);
+});
+
+test('la lista: «Reservar» lleva la forma del precio que se ve y la fecha elegida', async () => {
+  const p = await abrirLista();
+  assert.deepStrictEqual([enlaceDe(p, 'cafayate').get('forma'), enlaceDe(p, 'cafayate').has('fecha')], ['compartido', false]);
+  assert.strictEqual(enlaceDe(p, 'tr_cafayate').has('forma'), false, 'se vende de una sola forma');
+  const fecha = p.$('input[data-fecha]');
+  for (const [valor, va] of [['2027-02-08', '2027-02-08'], ['', null]]) {
+    fecha.value = valor;
+    fecha.dispatchEvent(new p.win.Event('change', { bubbles: true }));
+    for (const clave of ['cafayate', 'tr_cafayate']) assert.strictEqual(enlaceDe(p, clave).get('fecha'), va, `${clave} «${valor}»`);
+  }
+});
+
+test('las tarjetas con el precio por vehículo reservan en Privado un viaje que también se vende compartido', async () => {
+  const p = await abrirFoursa('en/tours-and-transfers.html', conCompartido);
+  const u = (clave) => new URL(p.$(`[data-tienda-hub="${clave}"] [data-tienda-accion]`).href).searchParams;
+  assert.strictEqual(u('cafayate').get('forma'), 'privado');
+  assert.strictEqual(u('iruya_2d').has('forma'), false);
+});
+
+test('la lista: la cantidad que el visitante eligió en otra página vale al entrar', async () => {
+  const p = await abrirLista(conCompartido, { antes: (w) => w.sessionStorage.setItem('lausof.personas', '7') });
+  assert.strictEqual(p.$('.personas output').textContent, '7');
+  assert.match(pieDe(p, 'tr_cafayate')[0], /5 a 19 personas$/);
+});
+
+test('la lista: sin catálogo, sin el visto del host o sin un viaje, queda «Consultar» con su mensaje', async () => {
+  const caido = await abrirLista(conCompartido, { colgados: 2 });
+  assert.strictEqual(caido.$$('.boton--reservar').length, 0);
+  assert.deepStrictEqual(pieDe(caido, 'cafayate'), ['1 a 4 personas, con chofer', 'Camioneta 4x4', 'Consultar']);
+  assert.strictEqual(caido.$('.lista__nota').textContent, 'Los precios no se pudieron mostrar en este momento.');
+  assert.doesNotMatch(caido.$('main').textContent, /muestra su precio/, 'sin catálogo no se promete el precio');
+  assert.match(decodeURIComponent(consultarDe(caido, 'cafayate').href), /Viaje: Cafayate y la Quebrada de las Conchas\nPersonas: 2\n/);
+
+  const falta = await abrirLista((cat) => { conCompartido(cat); cat.servicios = cat.servicios.filter((s) => s.clave !== 'cachi'); });
+  assert.strictEqual(pieDe(falta, 'cachi').at(-1), 'Consultar');
+  assert.strictEqual(pieDe(falta, 'cafayate').at(-1), 'Reservar');
+
+  const otroEntorno = await abrirLista((cat) => { conCompartido(cat); cat.demo = true; });
+  assert.doesNotMatch(otroEntorno.$('main').textContent, /ARS \d/, 'un catálogo de prueba en la copia con precios reales no muestra montos');
+});
+
+test('la lista: con la lista de respaldo (sin montos) cada viaje se reserva igual', async () => {
+  const { sinMontos } = await import('../demo/catalogo.mjs');
+  const p = await abrirLista((cat) => { Object.assign(cat, sinMontos({ ...cat, empresa: { slug: 'foursa', nombre: 'Foursa' } })); });
+  assert.deepStrictEqual(pieDe(p, 'cafayate'), ['1 a 4 personas, con chofer', 'Camioneta 4x4', 'Reservar']);
+  assert.doesNotMatch(p.$('main').textContent, /ARS \d/);
+});
+
+test('la portada en la copia: siete viajes con precio, el Carnaval a consultar y los pasos con la reserva', async () => {
+  const abrirInicio = (preparar = conCompartido, opciones = {}) => abrirFoursa('index.html', preparar, { ...opciones, antes: (w) => principal.iniciar(w.document, w) });
+  const p = await abrirInicio();
+  assert.strictEqual(p.$$('.tarjeta[data-servicio]').length, 7);
+  assert.strictEqual(p.$$('.boton--reservar').length, 7);
+  assert.deepStrictEqual(pieDe(p, 'cafayate').slice(0, 2), ['Compartido, con guía', 'ARS 100.100 por persona']);
+  assert.strictEqual(enlaceDe(p, 'cafayate').get('forma'), 'compartido');
+  masPersonas(p, 4);
+  assert.match(pieDe(p, 'valles_2d')[0], /5 a 19 personas$/);
+  const carnaval = p.$('#carnaval');
+  assert.doesNotMatch(carnaval.textContent, /ARS|Reservar/);
+  assert.match(decodeURIComponent(carnaval.querySelector('.boton').href), /Carnaval 2027\nPueblo: \nFecha: \nPersonas: 6$/);
+  assert.match(p.$('#como-funciona').textContent, /Se reserva en línea\s*Con el precio en pesos argentinos\./);
+  assert.match(tarjetaDe(p, 'spa_ida_vuelta').textContent, /La oficina le confirma la fecha\./);
+
+  const caido = await abrirInicio(conCompartido, { colgados: 2 });
+  assert.strictEqual(caido.$$('.boton--reservar').length, 0);
+  assert.strictEqual(pieDe(caido, 'cafayate').at(-1), 'Consultar');
+  assert.strictEqual(caido.$('.lista__nota').textContent, 'Los precios no se pudieron mostrar en este momento.');
+  assert.match(caido.$('#como-funciona').textContent, /Llega la cotización\s*Por escrito, para esa ruta y esas fechas\./);
+  assert.doesNotMatch(caido.$('main').textContent, /en línea|precio en pesos/, 'sin catálogo no se promete reserva ni precio');
+});
+
+test('www: los 25 viajes sin precio ni reserva; el filtro, las anclas y los mensajes con viaje, personas y fecha', () => {
+  const html = paginas['turismo.html'];
+  assert.doesNotMatch(html.slice(html.indexOf('<body')), /ARS|\$ ?\d|tienda|reservar\?|getapacheta|>Reservar</, 'www no muestra precios ni reserva');
+  const { window: win } = new JSDOM(html, { url: 'https://www.lausof.com/turismo.html' });
+  const doc = win.document;
+  const todos = (s) => [...doc.querySelectorAll(s)];
+  const visibles = () => todos('.tarjeta[data-servicio]').filter((t) => !t.closest('[hidden]'));
+  assert.strictEqual(visibles().length, 25, 'sin JavaScript');
+  assert.strictEqual(todos('a[data-viaje]').length, 25);
+  win.scrollTo = () => {};
+  win.HTMLElement.prototype.scrollIntoView = () => {};
+  principal.iniciar(doc, win);
+  const clic = (el) => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true }));
+  const cambiar = (el, v) => { el.value = v; el.dispatchEvent(new win.Event('change', { bubbles: true })); };
+
+  clic(doc.querySelector('[data-filtro="traslados"]'));
+  assert.strictEqual(visibles().length, 7);
+  assert.strictEqual(doc.querySelector('[data-cuenta]').textContent, '7 viajes');
+  assert.strictEqual(doc.querySelector('[data-filtro="traslados"]').getAttribute('aria-pressed'), 'true');
+  cambiar(doc.querySelector('[data-filtro-zona]'), 'chile');
+  assert.strictEqual(visibles().length, 0);
+  assert.strictEqual(doc.querySelector('[data-vacio]').hidden, false);
+  clic(doc.querySelector('[data-ver-todo]'));
+  assert.strictEqual(visibles().length, 25);
+
+  // «Ver la opción con una noche» lleva a una tarjeta que el filtro había escondido; «Grupos y eventos» abre su plegado.
+  clic(doc.querySelector('[data-filtro="dia"]'));
+  clic(doc.querySelector('a[href="/turismo.html#iruya-noche"]'));
+  assert.ok(visibles().includes(doc.getElementById('iruya-noche')));
+  clic(doc.querySelector('nav a[href="/turismo.html#eventos"]'));
+  assert.strictEqual(doc.getElementById('eventos').open, true);
+
+  for (let i = 0; i < 6; i += 1) clic(doc.querySelector('.personas [data-mas]'));
+  cambiar(doc.querySelector('[data-fecha]'), '2027-02-08');
+  const mensajes = todos('a[data-viaje]').map((a) => decodeURIComponent(new URL(a.href).search.slice('?text='.length)));
+  assert.strictEqual(new Set(mensajes).size, 25, 'cada viaje, su mensaje');
+  for (const m of mensajes) assert.match(m, /^Hola Lausof, quiero consultar este viaje\.\nViaje: .+\nPersonas: 8\nFecha: 08\/02\/2027$/);
+  for (const t of todos('[data-p="vehiculo"]')) assert.strictEqual(t.textContent, 'Combi');
+  assert.match(decodeURIComponent(doc.querySelector('.nav-cta').href), /Fecha: 08\/02\/2027\nPasajeros: 8\n/);
+});
+
+test('un enlace con data-mensaje toma el texto nuevo cuando la página avisa, con las personas y la fecha puestas', () => {
+  const { window: win } = new JSDOM('<div class="personas"><button data-menos></button><output></output><button data-mas></button></div><input type="date" data-fecha><a data-viaje href="https://wa.me/5493875269009?text=Viaje%3A%20Uno%0APersonas%3A%20%0AFecha%3A%20">Consultar</a>', { url: 'https://www.lausof.com/' });
+  const doc = win.document;
+  principal.iniciar(doc, win);
+  const a = doc.querySelector('a');
+  const mensaje = () => decodeURIComponent(a.getAttribute('href').split('?text=')[1]);
+  assert.strictEqual(mensaje(), 'Viaje: Uno\nPersonas: 2\nFecha: todavía sin fecha');
+  a.setAttribute('data-mensaje', 'Viaje: Dos & más\nPersonas: \nFecha: ');
+  doc.dispatchEvent(new win.Event('lausof:mensaje'));
+  assert.strictEqual(mensaje(), 'Viaje: Dos & más\nPersonas: 2\nFecha: todavía sin fecha');
+  doc.querySelector('[data-mas]').click();
+  assert.strictEqual(mensaje(), 'Viaje: Dos & más\nPersonas: 3\nFecha: todavía sin fecha', 'el contador sigue mandando sobre el texto nuevo');
 });

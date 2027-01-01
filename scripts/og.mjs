@@ -15,7 +15,7 @@
      node scripts/og.mjs              reescribe lo que falte o haya cambiado
      node scripts/og.mjs --comprobar  no escribe nada; sale con 1 si algo no coincide
 
-   La foto es real (biblioteca F0058, combi-sprinter-dique-lausof-v1, patente
+   La foto es real (biblioteca F0058, combi-sprinter-dique-lausof-v2, patente
    difuminada, aprobada el 06/11/2026), recortada a 1200×630 en JPEG: los
    scrapers de WhatsApp y Facebook manejan mal el WebP (tests/seo.test.js).
    Una foto que cambia, cambia de nombre (README, «Fotos responsive»): el
@@ -33,7 +33,7 @@ import { idiomaDe } from './prefill.mjs';
 
 const BASE = 'https://www.lausof.com/assets/';
 export const OG_COMPARTIDA = {
-  archivo: 'og-combi-dique.jpg',
+  archivo: 'og-combi-dique-v2.jpg',
   alt: {
     es: 'Combi de Lausof junto al dique, entre cerros verdes',
     en: 'Lausof minibus by a reservoir, with green hills behind',

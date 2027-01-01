@@ -161,13 +161,14 @@
   /**
    * La compra alojada en Apacheta (contrato §3.3), en la misma pestaña: la
    * dirección que el catálogo manda en `servicios[].reservar`, si es del mismo
-   * origen que SITIO, con `pasajeros` (R15), idioma y `desde`, la URL completa
+   * origen que SITIO, con `pasajeros` (R15), `forma` y `fecha` si se eligieron
+   * (los nombres de su lector, compra-alojada.ts), idioma y `desde`, la URL completa
    * de esta página (R8). null si el catálogo no manda una: Web nunca arma la
    * dirección de compra (Apacheta, 18/11: `reservar` llega en null mientras la
    * compra no exista; armada con la clave terminaba en su pantalla de ingreso).
    * Sin `desde` si el sitio no está en la lista de la empresa (`volver: false`).
    */
-  function urlReservar(servicio, ctx, { pasajeros = null } = {}) {
+  function urlReservar(servicio, ctx, { pasajeros = null, forma = null, fecha = null } = {}) {
     if (!servicio || typeof servicio.reservar !== 'string') return null;
     let url;
     try {
@@ -175,6 +176,9 @@
       if (url.origin !== new URL(ctx.sitio).origin) return null;
     } catch { return null; }
     if (pasajeros) url.searchParams.set('pasajeros', String(pasajeros));
+    // Sin `forma`, un viaje que se vende de las dos abre en Compartido, con otro precio que el que se eligió acá.
+    if (forma && compartidoDe(servicio)) url.searchParams.set('forma', forma);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fecha || '')) url.searchParams.set('fecha', fecha);
     url.searchParams.set('idioma', ctx.idioma);
     if (ctx.volver) url.searchParams.set('desde', `${ctx.origen}${ctx.desde}`);
     return url.toString();
@@ -185,8 +189,8 @@
    * WhatsApp de la página, que el script del chat intercepta si cargó (R6);
    * sin chat en la página, WhatsApp.
    */
-  function accionDe(servicio, ctx, pasajeros, texto, clase) {
-    const compra = urlReservar(servicio, ctx, { pasajeros });
+  function accionDe(servicio, ctx, pasajeros, texto, clase, forma = null) {
+    const compra = urlReservar(servicio, ctx, { pasajeros, forma });
     return compra ? { texto, clase, href: compra, chat: false } : { texto, clase, href: ctx.wa, chat: true };
   }
 
@@ -289,7 +293,7 @@
    */
   function zonaDe(servicio, entrada, n, ctx) {
     const nombre = typeof servicio.nombre === 'string' ? servicio.nombre : '';
-    const reservar = () => accionDe(servicio, ctx, n, t(ctx, 'tienda.card.reservar'), 'btn btn-reservar');
+    const reservar = (forma) => accionDe(servicio, ctx, n, t(ctx, 'tienda.card.reservar'), 'btn btn-reservar', forma);
     const presupuesto = (zona, voz) => ({
       tipo: voz ? 'presupuesto' : 'sin_precio', zona, info: '', voz, montos: 0,
       accion: accionDe(servicio, ctx, n, t(ctx, 'tienda.card.presupuesto'), 'btn btn-presupuesto'),
@@ -323,7 +327,106 @@
       total: x.total + (porDia ? ctx.textos['tienda.vivo.por_dia'] : ''),
       pp: pp ? t(ctx, 'tienda.vivo.pp', { monto: pp }) : '',
     });
-    return { tipo: 'precio', zona, info: infoDe(ctx, entrada, x), voz, montos: 1, accion: reservar() };
+    return { tipo: 'precio', zona, info: infoDe(ctx, entrada, x), voz, montos: 1, accion: reservar('privado') }; // el total que se ve es por vehículo
+  }
+
+  /* ---- la lista (scripts/lista.mjs) -------------------------------------- */
+
+  /** El precio por persona de un viaje que también se vende compartido, o null. Los montos, como llegan. */
+  function compartidoDe(servicio) {
+    const c = servicio && servicio.compartido;
+    if (!c || typeof c !== 'object') return null;
+    const x = { monto: texto(c.por_persona_texto), neto: texto(c.neto_texto), max: entero(c.pasajeros_max) };
+    return x.monto && x.neto && x.max >= 1 ? x : null;
+  }
+
+  const conMayuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /**
+   * El pie de una tarjeta de la lista para n personas: un solo precio. Por
+   * persona en los que se venden compartidos, hasta su máximo; por vehículo en
+   * los demás; «A medida» si el grupo no entra. null = la tarjeta queda con
+   * «Consultar», como en www. Puro.
+   */
+  function pieDeLista(servicio, entrada, n, ctx) {
+    if (!servicio || !servicio.precio || !ctx.mostrarPrecios) return null;
+    const tramos = tramosDe(servicio, entrada);
+    const comp = compartidoDe(servicio);
+    const reservar = t(ctx, 'tienda.card.reservar');
+    if (comp && n <= comp.max) {
+      return { quien: t(ctx, entrada.sinGuia ? 'tienda.lista.compartido' : 'tienda.lista.compartido_guia'), monto: comp.monto, por: t(ctx, 'tienda.lista.por_persona'), neto: comp.neto, boton: reservar, forma: 'compartido' };
+    }
+    if (!tramos.length) return null;
+    const x = n <= maximoDe(servicio, tramos) ? tramoPara(tramos, n) : null;
+    if (!x) return { quien: t(ctx, 'tienda.card.tramo.igual', { n }), monto: t(ctx, 'tienda.lista.a_medida'), por: '', neto: null, boton: t(ctx, 'tienda.card.presupuesto') };
+    return { quien: t(ctx, 'tienda.lista.tramo', { vehiculo: conMayuscula(x.vehiculo), min: x.min, max: x.max }), monto: x.total, por: t(ctx, 'tienda.lista.por_vehiculo'), neto: x.neto, boton: reservar, forma: 'privado' };
+  }
+
+  const pieDeListaHTML = (ctx, p) => `<p class="precio__quien">${escapar(p.quien)}</p><p class="precio__monto">${escapar(p.monto)}${p.por ? ` <small>${escapar(p.por)}</small>` : ''}</p>`
+    + (p.neto ? `<p class="precio__neto">${t(ctx, 'tienda.neto', { leyenda: escapar(ctx.leyenda), neto: `<span class="precio__cifra">${escapar(p.neto)}</span>` })}</p>` : '');
+
+  /**
+   * Pone el precio y «Reservar» en cada tarjeta de la lista. Lo de www queda en
+   * la página, oculto: vuelve si el viaje no tiene precio. El contador es el de
+   * js/principal.js, que avisa cada cambio con `lausof:personas`.
+   */
+  function iniciarLista(doc, win, config, catalogo, ctx) {
+    const visto = doc.querySelector('.personas output');
+    let n = personasValidas(visto && visto.textContent) || PERSONAS_DEFECTO;
+    const tarjetas = [...doc.querySelectorAll('.tarjeta[data-servicio]')].map((nodo) => {
+      const e = config.lista.find((x) => x.clave === nodo.getAttribute('data-servicio'));
+      const s = e && catalogo ? buscar(catalogo, e) : null;
+      return s ? { e, s, precio: nodo.querySelector('.precio'), wa: nodo.querySelector('a[data-viaje]') } : null;
+    }).filter(Boolean);
+    const campoFecha = doc.querySelector('input[data-fecha]'); // la portada no tiene
+    let conPrecio = 0;
+    function pintar() {
+      conPrecio = 0;
+      for (const c of tarjetas) {
+        const p = pieDeLista(c.s, c.e, n, ctx);
+        // Con la lista de respaldo (sin montos) el viaje igual se reserva: queda el vehículo de su grupo.
+        const compra = c.s.precio ? urlReservar(c.s, ctx, { pasajeros: n, forma: p && p.forma, fecha: campoFecha && campoFecha.value }) : null;
+        const rotulo = p ? p.boton : t(ctx, 'tienda.card.reservar');
+        if (p && !c.caja) {
+          c.caja = doc.createElement('div');
+          c.caja.className = 'precio';
+          c.precio.after(c.caja);
+        }
+        if (compra && !c.boton) {
+          c.boton = doc.createElement('a');
+          c.boton.className = 'boton boton--reservar';
+          c.wa.after(c.boton);
+        }
+        if (p) { c.caja.innerHTML = pieDeListaHTML(ctx, p); conPrecio += 1; }
+        if (compra) {
+          c.boton.setAttribute('href', compra);
+          c.boton.textContent = rotulo;
+          c.boton.setAttribute('aria-label', `${rotulo}: ${c.wa.getAttribute('aria-label').split(': ').slice(1).join(': ')}`);
+        }
+        c.precio.hidden = Boolean(p);
+        if (c.caja) c.caja.hidden = !p;
+        c.wa.hidden = Boolean(compra);
+        if (c.boton) c.boton.hidden = !compra;
+      }
+    }
+    pintar();
+    doc.addEventListener('lausof:personas', (ev) => { n = personasValidas(ev.detail) || n; pintar(); });
+    if (campoFecha) campoFecha.addEventListener('change', pintar);
+    // Sin ningún precio, la nota de la lista dice qué pasó; cada tarjeta sigue con «Consultar».
+    const nota = doc.querySelector('.lista__nota');
+    if (nota && !conPrecio) { nota.setAttribute('role', 'status'); nota.textContent = ctx.textos['tienda.estado.error']; }
+    if (!nota && !conPrecio) doc.querySelector('.grilla').insertAdjacentHTML('beforebegin', `<p class="lista__nota" role="status">${escapar(ctx.textos['tienda.estado.error'])}</p>`);
+    // Sin ninguna reserva, las frases que prometen precio o reserva vuelven a las de www.
+    if (!tarjetas.some((c) => c.boton && !c.boton.hidden)) {
+      const textos = doc.createTreeWalker(doc.querySelector('main'), 4 /* SHOW_TEXT */);
+      while (textos.nextNode()) {
+        const par = (config.promesas || []).find(([, a]) => a === textos.currentNode.data);
+        if (par) textos.currentNode.data = par[0];
+      }
+    }
+    const junto = nota || doc.querySelector('.cuantos');   // la portada no lleva nota: la marca va junto al contador
+    if (junto && conPrecio && ctx.chips) junto.insertAdjacentHTML('beforebegin', `<span class="tienda-chip">${escapar(ctx.textos['demo.chip.bloque'])}</span> `);
+    return { get conPrecio() { return conPrecio; } };
   }
 
   /**
@@ -557,6 +660,10 @@
     }
     const ctx = contexto(config, catalogo, mostrar, win.location.origin);
 
+    if (config.lista) iniciarLista(doc, win, config, catalogo, ctx);
+    // La página de un viaje (js/viaje.js) tiene su propio lugar para el precio y lo dibuja con lo que se leyó acá.
+    doc.dispatchEvent(new win.CustomEvent('lausof:catalogo', { detail: { catalogo, ctx: { ...ctx, nombres: config.viaje || {} } } }));
+
     // Un solo estado por página: cada bloque, el hub y el encabezado lo siguen (3c §3).
     const primerServicio = catalogo && config.bloques[0] && config.bloques[0].servicios[0] ? buscar(catalogo, config.bloques[0].servicios[0])
       : catalogo && config.hub && config.hub[0] ? buscar(catalogo, config.hub[0]) : null;
@@ -752,7 +859,7 @@
 
   const api = {
     escapar, normalizar, catalogoValido, buscar, tramosDe, maximoDe, tramoPara, personasIniciales, personasValidas,
-    urlReservar, zonaDe, textoVivo, contextoChat,
+    urlReservar, zonaDe, pieDeLista, textoVivo, contextoChat,
     tarjeta, bloque, renglonFinal, estadoError, lineaCabeza, contexto, leerGuardado, guardar, iniciar,
     PERSONAS_MAX, GUARDA_PERSONAS,
   };

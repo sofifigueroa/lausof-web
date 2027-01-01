@@ -9,7 +9,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { paginas, index, sinComentarios } = require('./util.js');
+const { conPlantilla, paginas, index, sinComentarios } = require('./util.js');
 
 const raiz = path.join(__dirname, '..');
 const leer = (r) => fs.readFileSync(path.join(raiz, r), 'utf8');
@@ -101,7 +101,7 @@ test('las páginas con galería cargan js/galeria.js y su hoja una sola vez; las
 // debajo y le quitan ancho de banda a la foto del encabezado (la LCP simulada
 // de turismo pasó de 3,53 s a 3,75 s y la de la flota de 1,73 s a 1,88 s).
 test('las fotos de abajo esperan a acercarse: tarjetas de turismo y galerías, nunca al load', () => {
-  const HUBS = ['turismo.html', 'en/tours-and-transfers.html', 'pt/passeios-e-traslados.html'];
+  const HUBS = ['en/tours-and-transfers.html', 'pt/passeios-e-traslados.html'];
   for (const [nombre, html] of Object.entries(paginas)) {
     const limpio = sinComentarios(html);
     const marcadas = (limpio.match(/\sdata-fotos-cerca[\s>]/g) || []).length;
@@ -114,6 +114,16 @@ test('las fotos de abajo esperan a acercarse: tarjetas de turismo y galerías, n
       for (const [, resto] of tarjetas) assert.match(resto, /\sdata-fotos-cerca/, `${nombre}: una tarjeta de circuito sin data-fotos-cerca`);
     }
   }
+  // La lista de viajes (scripts/lista.mjs): sus fotos esperan, salvo la primera, que en el teléfono se ve
+  // sin bajar la página. Esperando al JavaScript tardaba 3,0 s en aparecer (31/12/2026).
+  const fotos = [...sinComentarios(paginas['turismo.html']).matchAll(/<span class="tarjeta__foto"([^>]*)>(<picture[\s\S]*?<\/picture>|<span class="mapa)/g)];
+  assert.strictEqual(fotos.length, 15, 'turismo.html: tarjetas con foto o mapa');
+  const [[, attrsPrimera, primera], ...resto] = fotos;
+  assert.doesNotMatch(attrsPrimera, /data-fotos-cerca/, 'turismo.html: la primera foto espera al JavaScript');
+  assert.match(primera, /<img [^>]*fetchpriority="high"/);
+  assert.doesNotMatch(primera, /loading="lazy"/);
+  for (const [, attrs, que] of resto) if (que.startsWith('<picture')) assert.match(attrs, /\sdata-fotos-cerca/, 'turismo.html: una tarjeta sin data-fotos-cerca');
+  assert.match(leer('css/principal.css'), /html\.js \[data-fotos-cerca\]:not\(\.fotos-cerca\) img\{display:none\}/);
   assert.match(leer('css/turismo.css'), /html\.js \[data-fotos-cerca\]:not\(\.fotos-cerca\) img\{display:none\}/);
   const cerca = leer('js/fotos-cerca.js');
   assert.match(cerca, /IntersectionObserver/);
@@ -201,7 +211,7 @@ test('ninguna imagen se mueve sola sin un control para pausarla', () => {
 const fotosDe = (html) => [...sinComentarios(html).matchAll(/<img\s[^>]*>/g)]
   .map((m) => m[0]).filter((img) => !/assets\/logo-/.test(img));
 const cuerpoDe = (html) => sinComentarios(html).match(/<body([^>]*)>/)?.[1] || '';
-const HUBS_TURISMO = ['turismo.html', 'en/tours-and-transfers.html', 'pt/passeios-e-traslados.html'];
+const HUBS_TURISMO = ['en/tours-and-transfers.html', 'pt/passeios-e-traslados.html'];
 const HUBS_EMPRESAS = ['empresas-y-mineria.html', 'en/business-and-mining.html'];
 const PORTADAS = ['index.html', 'en/index.html', 'pt/index.html'];
 // Excepciones fechadas: el techo vale, pero hoy no se cumple por algo que
@@ -214,6 +224,9 @@ const EXCEPCIONES = {
 
 function techoDe(nombre, html) {
   if (EXCEPCIONES[nombre] !== undefined) return EXCEPCIONES[nombre];
+  if (nombre === 'turismo.html') return 16;             // los 25 viajes: apertura, una por viaje con foto, la empresa y el cierre
+  if (conPlantilla(html)) return Infinity;              // un viaje: lo cuida el test que sigue, por archivos y no por lugares
+  if (nombre === 'index.html') return 9;                // entrada, cinco destinos, dos puertas, Nosotros (01/01/2027)
   if (PORTADAS.includes(nombre)) return 5;              // héroe, 3 puertas, Nosotros
   if (HUBS_TURISMO.includes(nombre)) return 7;          // héroe + una por circuito
   if (HUBS_EMPRESAS.includes(nombre)) return 7;         // héroe + hasta 6 miniaturas
@@ -229,6 +242,27 @@ test('ninguna página pasa el techo de fotos de su tipo', () => {
     const techo = techoDe(nombre, html);
     assert.ok(n <= techo, `${nombre}: ${n} fotos, el techo de su tipo es ${techo}`);
   }
+});
+
+// Un viaje muestra muchas fotos, para recorrerlas. Lo que se
+// cuida no es cuántas veces aparece una foto sino cuánto se baja: una sola al entrar, y el resto a pedido.
+test('un viaje tiene muchas fotos y baja una sola al entrar', () => {
+  let vistas = 0;
+  for (const [nombre, html] of Object.entries(paginas).filter(([, h]) => conPlantilla(h))) {
+    vistas += 1;
+    const fotos = fotosDe(html);
+    assert.deepStrictEqual(fotos.filter((f) => !/ loading="lazy"/.test(f)).length, 1, `${nombre}: sólo la principal se pide al entrar`);
+    const archivos = new Set(fotos.map((f) => attr(f, 'src')).filter((s) => !s.includes('/mapas/')));
+    assert.ok(archivos.size <= 16, `${nombre}: ${archivos.size} fotos distintas`);
+    const galeria = html.match(/<dialog class="fotos" id="fotos"[\s\S]*?<\/dialog>/)[0];
+    const enGaleria = [...galeria.matchAll(/<li id="foto-([^"]+)">[\s\S]*?<figcaption><b>([^<]+)<\/b> ([^<]+)<\/figcaption>/g)];
+    assert.strictEqual(enGaleria.length, fotosDe(galeria).length, `${nombre}: cada foto de la galería dice qué lugar es`);
+    assert.ok(enGaleria.length >= 6 && enGaleria.length <= 12, `${nombre}: ${enGaleria.length} fotos en la galería`);
+    // Cada foto que se toca abre una que está.
+    for (const [, clave] of html.matchAll(/ data-foto-de="([^"]+)"/g)) assert.ok(enGaleria.some(([, c]) => c === clave), `${nombre}: no está #foto-${clave}`);
+    assert.ok(html.includes(`Ver ${enGaleria.length} fotos`), `${nombre}: el botón dice otra cantidad`);
+  }
+  assert.ok(vistas >= 6);
 });
 
 test('las excepciones fechadas sólo bajan: cuando una página cumple, sale de la lista', () => {
@@ -251,27 +285,28 @@ test('la página de flota tiene hasta 5 fotos por tipo y ningún tipo con galer�
   }
 });
 
-// Los nombres, el orden y el texto de cada tipo salen de la tabla «Qué
-// podemos mover» de la portada (index.html #flota), así la fila y sus fotos
-// se llaman igual. Si la tabla cambia, esta página tiene que acompañarla.
-test('la página de flota sigue los nombres, el orden y el texto de la tabla de la portada', () => {
-  const tabla = sinComentarios(index).match(/<section class="block alt" id="flota">[\s\S]*?<\/table>/)[0];
-  const filas = [...tabla.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
+// Los nombres, el orden y el texto de cada tipo salen de la lista
+// «Qué podemos mover» de la portada (index.html #flota), así el renglón y sus
+// fotos se llaman igual. Si la lista cambia, esta página tiene que acompañarla.
+test('la página de flota sigue los nombres, el orden y el texto de «Qué podemos mover» de la portada', () => {
+  // La portada dice «vehículos», «de» e «y» donde esta página dice «unidades» y una coma: el dato es el mismo.
+  const dato = (x) => x.toLowerCase().replace(/\.$/, '').replace(/ y /g, ', ').replace(/veh[ií]culos/g, 'unidades').replace('combis de ', 'combis ');
+  const tabla = sinComentarios(index).match(/<details class="plegado" id="flota">[\s\S]*?<\/dl>/)[0];
+  const filas = [...tabla.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)]
     .map(([, tipo, para]) => ({ tipo, para }))
     .filter((f) => f.tipo !== 'Comunicación');
   const bloques = [...flota.matchAll(/<h2 id="t-[^"]+">([^<]+)<\/h2>\s*<p>([^<]+)<\/p>/g)]
-    .map(([, h2, p]) => ({ h2, p }));
+    .map(([, h2, p]) => ({ h2, p: dato(p), tipo: dato(h2) }));
   // Taller y depósito van juntos en un bloque, con las dos filas en su texto.
   const esperados = [];
   for (const f of filas) {
     if (f.tipo === 'Taller propio' || f.tipo === 'Depósito con cámara frigorífica') continue;
-    esperados.push({ h2: f.tipo, p: f.para });
+    esperados.push({ tipo: dato(f.tipo), p: dato(f.para) });
   }
-  assert.deepStrictEqual(bloques.slice(0, esperados.length), esperados, 'nombres, orden o texto distintos de la tabla');
+  assert.deepStrictEqual(bloques.slice(0, esperados.length).map(({ tipo, p }) => ({ tipo, p })), esperados, 'nombres, orden o texto distintos de la tabla');
   const taller = bloques[esperados.length];
   assert.ok(taller && taller.h2 === 'Taller y depósito', 'falta el bloque «Taller y depósito» al final');
-  const minus = (t) => t.toLowerCase();
   for (const f of filas.filter((x) => /Taller propio|Depósito con cámara/.test(x.tipo))) {
-    assert.ok(minus(taller.p).includes(minus(`${f.tipo}: ${f.para}`)), `«Taller y depósito» no dice «${f.tipo}: ${f.para}»`);
+    assert.ok(taller.p.includes(dato(`${f.tipo}: ${f.para}`)), `«Taller y depósito» no dice «${f.tipo}: ${f.para}»`);
   }
 });

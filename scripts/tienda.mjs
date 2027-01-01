@@ -26,7 +26,10 @@
      hub-controles  bajo la bajada del hub: «Personas» (3c §3)
      hub-linea la línea de las tarjetas del hub que reservan un servicio más
                preciso que el viaje a pedido de www (HUB.lineas)
-     hub       cada tarjeta de circuito del hub de turismo
+     hub       cada tarjeta de circuito del hub de turismo (en/ y pt/)
+               La lista de turismo.html no tiene zonas: cada tarjeta lleva su
+               data-servicio y js/tienda.js le pone precio y «Reservar»; si el
+               catálogo falla, queda «Consultar», como en www.
      unidad    las frases que dicen en qué unidad se viaja (UNIDADES del mapa)
      barra     después de la barra del teléfono: WhatsApp · Reservar
      pie       fila legal del pie: «Botón de arrepentimiento», sólo si el
@@ -47,9 +50,12 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGINAS, HUB, SERVICIOS, UNIDADES, UNIDADES_HEAD, ofertaDe, idiomaDe } from './tienda-mapa.mjs';
+import { zonasDe as listasDe } from './lista.mjs';
+import { VIAJES } from './lista-datos.mjs';
 import { TEXTOS, texto } from './tienda-textos.mjs';
 import { eleccionesDe, porPersonaEn } from './tienda-elecciones.mjs';
 import { version } from './versiones.mjs';
+import { DATOS as DATOS_DE_VIAJE, conPlantilla, conViaje } from './viajes.mjs';
 
 const { buscar } = createRequire(import.meta.url)('../js/tienda.js');
 
@@ -178,9 +184,23 @@ function lugarDelBloque(html, archivo, despues) {
   return finDeSeccion(html, primera, archivo);
 }
 
+/**
+ * Lo que una página ofrece en el bloque «Precios y reserva». Las páginas de un
+ * viaje (scripts/viajes.mjs) no llevan ese bloque: tienen su propio lugar para
+ * elegir, el precio y «Reservar», y js/viaje.js lo dibuja.
+ */
+const ofertaEnBloque = (archivo, html) => (conPlantilla(html) ? null : ofertaDe(archivo));
+
+/** Los servicios de la página de un viaje, con su nombre en el catálogo: { clave: nombre }. */
+function serviciosDelViaje(archivo) {
+  const claves = DATOS_DE_VIAJE[archivo](true).opciones.flatMap((o) => (o.segunda ? o.segunda.items : [o])).map((x) => x.clave);
+  for (const c of claves) if (!SERVICIOS[c]) throw new Error(`${archivo}: «${c}» no está en tienda-mapa.mjs`);
+  return Object.fromEntries(claves.map((c) => [c, SERVICIOS[c].nombre]));
+}
+
 /** Qué zonas lleva un archivo, en el orden en que aparecen; las `unidad`, repartidas por el texto, se cuentan aparte. */
-export function zonasDe(archivo) {
-  const o = ofertaDe(archivo);
+export function zonasDe(archivo, html = '') {
+  const o = ofertaEnBloque(archivo, html);
   const lista = ['estilos'];
   if (o && o.cabeza) lista.push('cabeza', 'ir');
   if (o) o.bloques.forEach((_, i) => lista.push(i === 0 ? 'bloque' : `bloque-${i + 1}`));
@@ -199,7 +219,7 @@ export function ponerZonas(html, archivo) {
   const tiene = new Set([...html.matchAll(ZONA_RE)].map((m) => m[1]));
   const falta = (n) => !tiene.has(n);
   let out = html;
-  const o = ofertaDe(archivo);
+  const o = ofertaEnBloque(archivo, html);
   if (falta('estilos')) out = insertarEn(out, unaVez(out, /<\/head>/, archivo, '</head>').index, `  ${vacia('estilos')}\n`);
   if (o && o.cabeza && falta('cabeza')) {
     const inicio = unaVez(out, /<section class="page-head"/, archivo, 'el encabezado').index;
@@ -446,7 +466,7 @@ const conVitrinaEn = (p, archivo) => Boolean(p.sitio && p.elecciones.idiomas.inc
 export function contenidos(html, archivo, p) {
   const idioma = idiomaDe(archivo);
   const c = {};
-  let o = ofertaDe(archivo);
+  let o = ofertaEnBloque(archivo, html);
   // Una página cuyos servicios se consultan todos no promete precio ni reserva:
   // sin línea ni botón en el encabezado y con la barra de hoy.
   if (o && p.consultar.length && o.bloques[0].servicios.every((s) => p.consultar.includes(s.clave))) o = { ...o, tipo: 'presupuesto', cabeza: null, barra: false };
@@ -475,6 +495,8 @@ export function contenidos(html, archivo, p) {
     textos: textosDePagina(idioma, p.elecciones, conPrecio),
     bloques: [], cabeza: null, hub: null,
   };
+  // Las tarjetas de scripts/lista.mjs no llevan zona: js/tienda.js pone el precio en cada una.
+  const lista = listasDe(html).flatMap((z) => z.servicios.map((s) => s.clave));
 
   if (o && conVitrina) {
     const soloPresupuesto = o.tipo === 'evento' && p.elecciones.eventos === 'solo-presupuesto';
@@ -506,8 +528,13 @@ export function contenidos(html, archivo, p) {
     c.hub = HUB.circuitos.map((clave) => `<div class="tienda-hub" data-tienda-hub="${clave}"></div>`);
     base.hub = HUB.circuitos.map((clave) => entradaDe({ clave }, p.consultar));
   }
+  if (lista.length && conVitrina) base.lista = lista.map((clave) => ({ ...entradaDe({ clave }, p.consultar), ...(VIAJES[clave].sinGuia ? { sinGuia: true } : {}) }));
+  const promesas = (UNIDADES[archivo] || []).filter(([, , conCatalogo]) => conCatalogo).map(([de, a]) => [de, a]);
+  if (base.lista && promesas.length) base.promesas = promesas;
   if (UNIDADES[archivo] && conVitrina) c.unidad = UNIDADES[archivo].map(([, a]) => escapar(a).replace(/&lt;(\/?b)&gt;/g, '<$1>')); // sólo <b> pasa como etiqueta
-  if ((o || esHub) && conVitrina) {
+  const esViaje = conPlantilla(html);
+  if (esViaje && conVitrina) base.viaje = serviciosDelViaje(archivo);
+  if ((o || esHub || lista.length || esViaje) && conVitrina) {
     scripts.push(`<script type="application/json" id="tienda-config">${jsonEnHTML(base)}</script>`);
     despues.push(...VITRINA_JS());
   }
@@ -523,8 +550,8 @@ export function contenidos(html, archivo, p) {
  */
 export function transformarPagina(entrada, archivo, p) {
   if (!esPagina(entrada) || !p.activa) return entrada;
-  const html = ponerZonas(entrada, archivo);
-  const esperadas = zonasDe(archivo);
+  const html = ponerZonas(conPlantilla(entrada) && conVitrinaEn(p, archivo) ? conViaje(entrada, archivo, { precio: true }) : entrada, archivo);
+  const esperadas = zonasDe(archivo, html);
   const todas = [...html.matchAll(ZONA_RE)].map((m) => m[1]);
   const halladas = todas.filter((n) => n !== 'unidad');
   if (todas.length - halladas.length !== (UNIDADES[archivo] || []).length) throw new Error(`${archivo}: ${todas.length - halladas.length} zonas unidad`);

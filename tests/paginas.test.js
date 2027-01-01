@@ -145,7 +145,7 @@ const tramoDe = (html, desde, hasta) => {
   return html.slice(i, html.indexOf(hasta, i));
 };
 test('las puertas de la portada enlazan a sus páginas dedicadas', () => {
-  const puertas = tramoDe(index, '<section class="puertas"', '</section>');
+  const puertas = tramoDe(index, '<main>', '<section class="ancho pasos"');
   const enlaces = [
     'href="/turismo.html"',
     'href="/transporte-de-personal.html"',
@@ -157,7 +157,7 @@ test('las puertas de la portada enlazan a sus páginas dedicadas', () => {
     'href="/alquiler-autoelevadores.html"',
   ];
   for (const enlace of enlaces) {
-    assert.ok(puertas.includes(`<a ${enlace}`), `las puertas perdieron el enlace interno ${enlace}`);
+    assert.ok(puertas.includes(` ${enlace}`), `las puertas perdieron el enlace interno ${enlace}`);
   }
   const menu = tramoDe(index, '<!-- GENERADO:MENU', '<!-- /GENERADO:MENU -->');
   assert.ok(menu.includes('href="/logistica-minera.html"'), 'el menú de la portada perdió logística minera');
@@ -185,11 +185,12 @@ test('las 8 páginas de servicios especiales se enlazan desde el hub de su secci
 
 // El pie de la portada enlaza las páginas que no tienen tarjeta propia.
 test('el pie de la portada enlaza turismo, galería y depósito', () => {
-  assert.ok(index.includes('<a href="/turismo.html">Turismo en Salta →</a>'),
+  const pie = tramoDe(index, '<footer class="site"', '</footer>');
+  assert.ok(pie.includes('<a href="/turismo.html#circuitos">'),
     'el pie perdió el enlace a turismo');
-  assert.ok(index.includes('<a href="/galeria.html">Galería →</a>'),
+  assert.ok(pie.includes('<a href="/galeria.html">'),
     'el pie perdió el enlace a la galería');
-  assert.ok(index.includes('<a href="/deposito-galpon.html">Depósito y galpón →</a>'),
+  assert.ok(pie.includes('<a href="/deposito-galpon.html">'),
     'el pie perdió el enlace al depósito');
 });
 

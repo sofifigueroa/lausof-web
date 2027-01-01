@@ -198,13 +198,13 @@ test('G9: los enlaces de la demo no salen a www.lausof.com', async () => {
 test('O11: la respuesta del precio cambia sólo donde la vitrina existe', async () => {
   const { RESPUESTA_PRECIO, FAQ_PRECIO } = await importar('demo/textos.mjs');
   const { salida } = await armadoBase();
-  const cafayate = fs.readFileSync(path.join(salida, 'sitio', 'traslado-salta-cafayate.html'), 'utf8');
+  const cafayate = fs.readFileSync(path.join(salida, 'sitio', 'traslado-salta-jujuy.html'), 'utf8');
   const d = await demo;
   if (!d.zonaTienda(cafayate)) assert.match(cafayate, /<summary>¿Cuánto cuesta\?<\/summary>\s*<p>[^<]*la cotización se envía por escrito/);
   // Con la vitrina (simulada en el origen como la escribiría el generador), la
   // respuesta pasa a la de 4-textos §5. El ancla de la vitrina es #precios
   // (#reservar sigue siendo «Cómo reservar» en producción).
-  const paginasConVitrina = ['traslado-salta-cafayate.html', 'traslado-serenata-a-cafayate.html', 'en/salta-to-cafayate-transfer.html', 'pt/traslado-salta-cafayate.html'];
+  const paginasConVitrina = ['traslado-salta-jujuy.html', 'traslado-serenata-a-cafayate.html', 'en/salta-to-cafayate-transfer.html', 'pt/traslado-salta-cafayate.html'];
   const bloque = (atributos) => `<!-- GENERADO:TIENDA bloque -->\n<section class="block tienda" id="precios" ${atributos}></section>\n<!-- /GENERADO:TIENDA -->\n</main>`;
   // Sin el generador en la copia: O4 queda pendiente y la vitrina simulada no se
   // vuelve a llenar con la de scripts/tienda.mjs (que lleva data-tienda-con-precio).
@@ -225,11 +225,11 @@ test('O11: la respuesta del precio cambia sólo donde la vitrina existe', async 
   assert.strictEqual(doble.problemas.length, paginasConVitrina.length);
   assert.ok(doble.problemas.every((p) => p.endsWith('O11 enlaza a #precios y el ancla no es única o no está en la vitrina')), doble.problemas.join('\n'));
   const html = (rel) => fs.readFileSync(path.join(s2, 'sitio', rel), 'utf8');
-  assert.ok(html('traslado-salta-cafayate.html').includes(`<summary>¿Cuánto cuesta?</summary>\n          <p>${RESPUESTA_PRECIO.es.precio}</p>`));
+  assert.ok(html('traslado-salta-jujuy.html').includes(`<summary>¿Cuánto cuesta?</summary>\n          <p>${RESPUESTA_PRECIO.es.precio}</p>`));
   assert.ok(html('traslado-serenata-a-cafayate.html').includes(RESPUESTA_PRECIO.es.evento));
   assert.ok(html('en/salta-to-cafayate-transfer.html').includes(RESPUESTA_PRECIO.en.precio));
   assert.ok(html('pt/traslado-salta-cafayate.html').includes(RESPUESTA_PRECIO.pt.precio));
-  assert.doesNotMatch(html('traslado-salta-cafayate.html'), /<summary>¿Cuánto cuesta\?<\/summary>\s*<p>[^<]*la cotización se envía por escrito/);
+  assert.doesNotMatch(html('traslado-salta-jujuy.html'), /<summary>¿Cuánto cuesta\?<\/summary>\s*<p>[^<]*la cotización se envía por escrito/);
   // Cada página de la lista existe y tiene la pregunta (si no, O11 corta el armado).
   for (const rel of Object.keys(FAQ_PRECIO)) assert.ok(fs.existsSync(path.join(raiz, rel)), rel);
 });
@@ -306,7 +306,7 @@ test('foursa: el armado pasa las guardias, sin nada que diga «prueba», y la vi
   } finally { globalThis.fetch = deVerdad; }
   // Sin chat, la respuesta del precio que remite al chat no va: queda la de hoy.
   const respuesta = (h) => h.match(/<summary>¿Cuánto cuesta\?<\/summary>\s*<p>([\s\S]*?)<\/p>/)[1];
-  assert.strictEqual(respuesta(html('traslado-salta-cafayate.html')), respuesta(fs.readFileSync(path.join(raiz, 'traslado-salta-cafayate.html'), 'utf8')));
+  assert.strictEqual(respuesta(html('traslado-salta-jujuy.html')), respuesta(fs.readFileSync(path.join(raiz, 'traslado-salta-jujuy.html'), 'utf8')));
   // Ningún monto escrito en lo servido: los precios se leen en vivo.
   assert.doesNotMatch(html('traslado-salta-cafayate.html'), /ARS\s*[\d.]{4,}/);
 });

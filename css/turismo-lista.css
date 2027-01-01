@@ -1,0 +1,97 @@
+/* ==========================================================================
+   turismo.html: sólo lo propio de la página (diseño del 31/12/2026)
+   --------------------------------------------------------------------------
+   Va después de css/principal.css, que trae las tarjetas, los filtros, los
+   mapas, los plegados, el cierre y el pie. La hoja css/turismo.css sigue
+   siendo la de las páginas de ruta y las gemelas en inglés y portugués.
+   ========================================================================== */
+
+/* apertura: la foto entera y limpia; el texto, en su propia caja blanca */
+.apertura__foto{position:relative;height:clamp(150px,25vw,350px);overflow:hidden;background:var(--hielo)}
+.apertura__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.apertura>.ancho{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.apertura__texto{position:relative;flex:0 1 760px;margin-top:-92px;padding:30px 40px 18px 0;background:#fff}
+.apertura__texto::before{content:"";position:absolute;inset:0 100% 0 -50vw;width:50vw;background:#fff}
+main .apertura__frase{margin-top:12px;max-width:56ch;color:var(--tinta-2);text-wrap:pretty}
+.apertura__campos{display:flex;gap:12px;padding-bottom:18px}
+.apertura__campos select{width:158px}
+.apertura__campos input{width:142px}
+@media(max-width:1080px){
+  .apertura>.ancho{flex-direction:column;align-items:stretch;gap:0}
+  .apertura__texto{flex:none;margin-top:0;padding:20px 0 14px}
+  .apertura__texto::before{display:none}
+  .apertura__campos .campo{flex:1}
+  .apertura__campos :is(select,input){width:100%}
+}
+
+.lista{padding-top:22px}
+.lista__frase{color:var(--tinta-2);text-wrap:pretty}
+.lista__frase b{color:var(--tinta)}
+main .lista__vacio{display:flex;align-items:center;gap:18px;padding:48px 0}
+.grupo{padding-top:clamp(44px,5vw,72px)}
+.lista__vacio+.grupo{padding-top:26px}
+.grupo__cabeza{margin-bottom:26px}
+main .grupo__cabeza p{margin-top:8px;color:var(--tinta-2)}
+main .grupo__mas{margin-top:22px;color:var(--tinta-2)}
+
+/* en el escritorio, la foto ancha y la de al lado miden el mismo alto */
+@media(min-width:881px){
+  #un-dia .grilla:not(.es-filtrada) :is(.tarjeta--ancha,.tarjeta--alta) .tarjeta__foto{aspect-ratio:auto;height:clamp(300px,29vw,410px)}
+  .grilla:not(.es-filtrada) .tarjeta--ancha .tarjeta__linea{max-width:60ch}
+}
+.grilla--dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grilla--dos .tarjeta__foto{aspect-ratio:16/9}
+
+.fechas-viajar{margin-top:var(--seccion);padding-block:clamp(40px,4.5vw,64px);background:var(--hielo)}
+main .fechas-viajar__lista{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.fechas-viajar__lista a{display:flex;flex-direction:column;height:100%;padding:18px 20px;border-radius:var(--radio);background:#fff;color:inherit;text-decoration:none;line-height:1.35;transition:box-shadow .2s}
+.fechas-viajar__lista span{margin-top:4px;font-size:var(--t1);color:var(--tinta-2)}
+@media(hover:hover){.fechas-viajar__lista a:hover{box-shadow:var(--sombra)}}
+@media(max-width:880px){main .fechas-viajar__lista{grid-template-columns:1fr 1fr;gap:12px}}
+
+.confianza{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.confianza__foto{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radio);background:var(--hielo)}
+.confianza__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+main .confianza__datos{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:32px}
+.confianza__datos dt{font-weight:700}
+main .confianza__datos dd{margin-top:2px;color:var(--tinta-2);line-height:1.45}
+main .confianza__google{margin-top:30px;padding-top:20px;border-top:1px solid var(--linea)}
+.confianza__google a{color:var(--azul);text-underline-offset:3px}
+@media(max-width:880px){.confianza{grid-template-columns:1fr}.confianza__foto{aspect-ratio:16/10}.confianza__foto img{object-position:50% 34%}}
+
+.preparar{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 48px;padding-bottom:var(--seccion)}
+.preparar h2{max-width:12ch}
+main .preparar__mas{margin:14px 0 18px;color:var(--tinta-2);max-width:26ch}
+@media(max-width:880px){.preparar{grid-template-columns:1fr}.preparar h2,main .preparar__mas{max-width:none}}
+
+/* teléfono: la misma información en menos alto */
+@media(max-width:720px){
+  .apertura__foto{height:136px}
+  .apertura__campos{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,12fr);gap:8px;padding-bottom:6px}
+  .apertura__campos .campo{height:44px;padding-left:11px;gap:7px}
+  .apertura__campos :is(select,input){padding-right:6px;font-size:var(--t1)}
+  main .apertura__frase{margin-top:8px}
+  .lista{padding-top:14px}
+  .lista__vacio+.grupo{padding-top:18px}
+  .grupo{padding-top:32px}
+  .grupo__cabeza{margin-bottom:14px}
+  main .grupo__cabeza p{margin-top:6px;font-size:var(--t1);line-height:1.45}
+  main .grupo__mas{margin-top:14px;font-size:var(--t1)}
+  .grilla--dos{grid-template-columns:minmax(0,1fr)}
+  .fechas-viajar{margin-top:36px;padding-block:28px}
+  main .fechas-viajar__lista{gap:8px;margin-top:14px}
+  .fechas-viajar__lista a{padding:10px 12px}
+  #como-viajamos{padding-block:34px}
+  .confianza{gap:20px}
+  .confianza__foto{aspect-ratio:21/9}
+  main .confianza__datos{gap:14px 16px;margin-top:18px;font-size:var(--t1)}
+  .confianza__datos dt{line-height:1.3}
+  main .confianza__google{margin-top:18px;padding-top:14px}
+  .preparar{gap:16px;padding-bottom:34px}
+  .preparar>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+  .preparar>div:first-child h2{grid-column:1/-1}
+  main .preparar__mas{margin:0;font-size:var(--t1);line-height:1.4}
+  .preparar .plegado>summary{min-height:48px;padding:8px 0;font-size:var(--t2)}
+}
+/* sin JavaScript no hay barra de filtros: la lista respira sola */
+html:not(.js) .lista{padding-top:30px}

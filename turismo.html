@@ -18,7 +18,8 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/styles.css?v=5f11176e18">
-  <link rel="stylesheet" href="/css/turismo.css?v=df73c3c922">
+  <link rel="stylesheet" href="/css/principal.css?v=a70e37d72f">
+  <link rel="stylesheet" href="/css/turismo-lista.css?v=1f453d1c4e">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
@@ -31,7 +32,7 @@
   <!-- og:image en recorte de 1200×630 y SIEMPRE en JPEG: los scrapers de
        WhatsApp/Facebook manejan mal el WebP. Por ahora se reutiliza el de la
        portada; cuando haya un recorte propio de turismo, se cambia acá. -->
-  <meta property="og:image" content="https://www.lausof.com/assets/og-combi-dique.jpg">
+  <meta property="og:image" content="https://www.lausof.com/assets/og-combi-dique-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Combi de Lausof junto al dique, entre cerros verdes">
@@ -52,7 +53,7 @@
         "name": "Turismo en Salta y Jujuy: traslados en combi y 4x4 | Lausof",
         "description": "Traslados turísticos por Salta y Jujuy: Cafayate, Cachi, Humahuaca, Purmamarca, Salinas Grandes e Iruya, en combi con chofer o camioneta 4x4.",
         "inLanguage": "es",
-        "dateModified": "2026-10-10",
+        "dateModified": "2026-12-31",
         "isPartOf": { "@type": "WebSite", "url": "https://www.lausof.com/", "name": "Lausof SRL" },
         "about": { "@id": "https://www.lausof.com/#empresa" },
         "breadcrumb": { "@id": "https://www.lausof.com/turismo.html#breadcrumb" },
@@ -97,6 +98,8 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GHHRS5LDE7')</script>
   <script defer src="/js/contacto.js?v=d0b5cccf27"></script>
   <script defer src="/js/menu.js?v=82ceb2d2b4"></script>
+  <script defer src="/js/principal.js?v=73c42dd741"></script>
+  <script defer src="/js/mapas.js?v=b42ab68ba9"></script>
   <script defer src="/js/fotos-cerca.js?v=fbd9fd24f7"></script>
   <!-- GENERADO:EMPRESA — no editar a mano: editar scripts/empresa.mjs y correr `node scripts/empresa.mjs` -->
   <script type="application/ld+json" id="empresa">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.lausof.com/#empresa","name":"Lausof SRL","legalName":"LAUSOF S.R.L.","alternateName":"Lausof Transportes","brand":{"@type":"Brand","name":"Lausof Transportes"},"url":"https://www.lausof.com/","logo":"https://www.lausof.com/assets/logo-horizontal-web.png","telephone":"+54-9-387-526-9009","email":"transporte@lausof.com","taxID":"30-71146774-9","foundingDate":"2010","address":{"@type":"PostalAddress","streetAddress":"Junín 1334","addressLocality":"Salta","addressRegion":"Salta","postalCode":"A4400","addressCountry":"AR"},"identifier":{"@type":"PropertyValue","propertyID":"CNRT","name":"Habilitación CNRT","value":"60284"},"hasCertification":{"@type":"Certification","name":"Habilitación CNRT N.º 60284","certificationIdentification":"60284","issuedBy":{"@type":"GovernmentOrganization","name":"Comisión Nacional de Regulación del Transporte (CNRT)"}}}</script>
@@ -107,7 +110,7 @@
 <header class="topbar">
   <div class="wrap topbar-row">
     <a class="brand" href="/" aria-label="Lausof SRL — inicio">
-      <picture><source type="image/avif" srcset="/assets/logo-horizontal-web-400w.avif 400w, /assets/logo-horizontal-web-560w.avif 560w, /assets/logo-horizontal-web-640w.avif 640w, /assets/logo-horizontal-web.avif 760w" sizes="159px"><img src="/assets/logo-horizontal-web.webp" srcset="/assets/logo-horizontal-web-400w.webp 400w, /assets/logo-horizontal-web-560w.webp 560w, /assets/logo-horizontal-web-640w.webp 640w, /assets/logo-horizontal-web.webp 760w" alt="Transportes Lausof" width="760" height="221" sizes="159px"></picture>
+      <picture><source type="image/avif" srcset="/assets/logo-horizontal-web-400w.avif 400w, /assets/logo-horizontal-web-560w.avif 560w, /assets/logo-horizontal-web-640w.avif 640w, /assets/logo-horizontal-web.avif 760w" sizes="(max-width: 880px) 131px, 159px"><img src="/assets/logo-horizontal-web.webp" srcset="/assets/logo-horizontal-web-400w.webp 400w, /assets/logo-horizontal-web-560w.webp 560w, /assets/logo-horizontal-web-640w.webp 640w, /assets/logo-horizontal-web.webp 760w" alt="Transportes Lausof" width="760" height="221" sizes="(max-width: 880px) 131px, 159px"></picture>
     </a>
     <!-- El mismo menú que la home, porque desde acá se vuelve al sitio. -->
     <!-- GENERADO:MENU — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
@@ -128,324 +131,537 @@
     <!-- /GENERADO:MENU -->
     <a class="lang-switch" href="/en/tours-and-transfers.html" hreflang="en" lang="en" rel="alternate">English</a>
     <a class="lang-switch" href="/pt/passeios-e-traslados.html" hreflang="pt" lang="pt-BR" rel="alternate">Português</a>
-    <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Cotizar por WhatsApp</a>
+    <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
   </div>
 </header>
 
 <main>
-  <!-- 10/10/2026: la página se puso a la par de la gemela inglesa (tabla
-       de rutas, preguntas frecuentes, índice) y enlaza las páginas de
-       ruta. Texto nuevo en castellano neutro, con trato de usted. -->
-  <section class="page-head" aria-label="Presentación">
-    <div class="page-head-photo" role="presentation"><picture><source media="(max-width: 440px)" type="image/avif" srcset="/assets/turismo/ruta-68-cafayate-salta-lausof-movil-400w.avif 400w, /assets/turismo/ruta-68-cafayate-salta-lausof-movil-560w.avif 560w, /assets/turismo/ruta-68-cafayate-salta-lausof-movil-640w.avif 640w, /assets/turismo/ruta-68-cafayate-salta-lausof-movil.avif 900w" sizes="(max-width: 360px) 635px, (max-width: 400px) 588px, 565px" width="900" height="1067"><source media="(max-width: 440px)" type="image/webp" srcset="/assets/turismo/ruta-68-cafayate-salta-lausof-movil-400w.webp 400w, /assets/turismo/ruta-68-cafayate-salta-lausof-movil-560w.webp 560w, /assets/turismo/ruta-68-cafayate-salta-lausof-movil-640w.webp 640w, /assets/turismo/ruta-68-cafayate-salta-lausof-movil.webp 900w" sizes="(max-width: 360px) 635px, (max-width: 400px) 588px, 565px" width="900" height="1067"><source type="image/avif" srcset="/assets/turismo/ruta-68-cafayate-salta-lausof-400w.avif 400w, /assets/turismo/ruta-68-cafayate-salta-lausof-560w.avif 560w, /assets/turismo/ruta-68-cafayate-salta-lausof-640w.avif 640w, /assets/turismo/ruta-68-cafayate-salta-lausof-960w.avif 960w, /assets/turismo/ruta-68-cafayate-salta-lausof-1280w.avif 1280w, /assets/turismo/ruta-68-cafayate-salta-lausof.avif 1600w" sizes="(max-width: 720px) 959px, 100vw"><img src="/assets/turismo/ruta-68-cafayate-salta-lausof.webp" srcset="/assets/turismo/ruta-68-cafayate-salta-lausof-400w.webp 400w, /assets/turismo/ruta-68-cafayate-salta-lausof-560w.webp 560w, /assets/turismo/ruta-68-cafayate-salta-lausof-640w.webp 640w, /assets/turismo/ruta-68-cafayate-salta-lausof-960w.webp 960w, /assets/turismo/ruta-68-cafayate-salta-lausof-1280w.webp 1280w, /assets/turismo/ruta-68-cafayate-salta-lausof.webp 1600w" data-movil="/assets/turismo/ruta-68-cafayate-salta-lausof-movil.webp" data-movil-media="(max-width: 440px)" data-movil-sizes="(max-width: 360px) 635px, (max-width: 400px) 588px, 565px" alt="" width="1600" height="1067" sizes="(max-width: 720px) 959px, 100vw" fetchpriority="high"></picture></div>
-    <div class="wrap page-head-inner">
-      <p class="kicker on-dark">Turismo en Salta y Jujuy</p>
-      <h1>Traslados y combis con chofer por Salta y Jujuy.</h1>
-      <p class="lead">Salta enamora, y nosotros la recorremos todas las semanas. Somos una empresa familiar de transporte con base en Salta y hacemos los circuitos clásicos de Salta y Jujuy todo el año, no solo en temporada: traslados desde el aeropuerto, viajes de punto a punto y excursiones de uno o varios días, en combis de 19+1 plazas o camionetas 4x4 con chofer profesional. La reserva se hace directamente con nosotros.</p>
-      <div class="ctas">
-        <a class="btn btn-wa" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn btn-outline" href="#circuitos">Ver los circuitos</a>
+  <!-- 01/01/2027: diseño nuevo (web/paginas-principales-2026-12-28). Los viajes
+       salen de scripts/lista-datos.mjs; la página lista los 25 y sin
+       JavaScript se ven todos. Los precios nunca están acá. -->
+  <section class="apertura" aria-label="Presentación">
+    <!-- En el teléfono, sizes pide menos de lo que mide la foto: son los bytes que espera la primera pantalla. -->
+    <div class="apertura__foto"><picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-400w.avif 400w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-560w.avif 560w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-640w.avif 640w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-960w.avif 960w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-1280w.avif 1280w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1.avif 1600w" sizes="(max-width: 480px) 58vw, 100vw"><img src="/assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1.webp" srcset="/assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-400w.webp 400w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-560w.webp 560w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-640w.webp 640w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-960w.webp 960w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1-1280w.webp 1280w, /assets/fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1.webp 1600w" sizes="(max-width: 480px) 58vw, 100vw" width="1600" height="900" alt="Camino de cornisa entre cerros verdes y nubes" fetchpriority="high"></picture></div>
+    <div class="ancho">
+      <div class="apertura__texto">
+        <h1 class="t-pagina">Turismo en Salta: llevamos a conocer el Norte.</h1>
+        <p class="apertura__frase">Hacemos los circuitos clásicos de Salta y Jujuy todo el año, no solo en temporada. Excursiones privadas de día completo, traslados y combi con chofer.</p>
+      </div>
+      <div class="apertura__campos solo-js">
+        <label class="campo"><span class="campo__rotulo">Zona</span><select data-filtro-zona><option value="todas">Todas</option><option value="valles">Valles Calchaquíes</option><option value="quebrada">Jujuy, la Quebrada y Salinas</option><option value="puna">Puna salteña</option><option value="ciudad">Ciudad de Salta</option><option value="chile">Chile</option></select></label>
+        <label class="campo"><span class="campo__rotulo">Fecha</span><input type="date" data-fecha></label>
       </div>
     </div>
   </section>
 
-  <!-- GENERADO:MIGAS — no editar a mano: editar scripts/encabezado-datos.mjs y correr `node scripts/encabezado.mjs` -->
-  <nav class="crumbs wrap" aria-label="Ubicación">
-    <ol>
-      <li><a href="/">Inicio</a></li>
-      <li aria-current="page">Turismo en Salta y Jujuy</li>
-    </ol>
-  </nav>
-  <!-- /GENERADO:MIGAS -->
-
-  <!-- GENERADO:CONFIANZA — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
-  <div class="certs" aria-label="Habilitaciones">
-    <div class="wrap certs-row">
-      <span><b>Habilitación CNRT</b> N.º 60284</span>
-      <span><b>Habilitación AMT</b> para el transporte dentro de Salta</span>
-      <span><b>Agencia de turismo</b> habilitada</span>
-      <span><b>Seguro de pasajeros</b> vigente</span>
-      <span><b>Choferes profesionales</b> con psicofísico y ART al día</span>
-      <span><b>Factura A o B</b> — CUIT 30-71146774-9</span>
-      <span><b>Empresa familiar</b> desde 2010</span>
-      <span><a href="https://www.google.com/maps?cid=13700114490953273065" target="_blank" rel="noopener"><b>Reseñas en Google</b></a>: 4,9 de 5, con 9 reseñas (03/11/2026)</span>
+  <div class="filtros solo-js"><div class="ancho filtros__fila">
+    <div class="filtros__lista" role="group" aria-label="Tipo de viaje">
+      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="filtro" type="button" data-filtro="dia" aria-pressed="false">Un día</button>
+      <button class="filtro" type="button" data-filtro="varios" aria-pressed="false">Varios días</button>
+      <button class="filtro" type="button" data-filtro="traslados" aria-pressed="false">Traslados</button>
+      <button class="filtro" type="button" data-filtro="chile" aria-pressed="false">Chile y el tren</button>
+      <button class="filtro" type="button" data-filtro="chofer" aria-pressed="false">Vehículo con chofer</button>
     </div>
-  </div>
-  <!-- /GENERADO:CONFIANZA -->
+    <button class="filtros__sigue" type="button" tabindex="-1" aria-hidden="true"></button>
+    <span class="filtros__rotulo" aria-hidden="true">Personas</span>
+    <div class="personas" role="group" aria-label="Personas"><button type="button" data-menos aria-label="Una persona menos">−</button><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2.2c-4.2 0-8.5 2.1-8.5 5.3V21h17v-1.5c0-3.2-4.3-5.3-8.5-5.3z"/></svg><output aria-live="polite">2</output><button type="button" data-mas aria-label="Una persona más">+</button></div>
+  </div></div>
 
-  <nav class="jump wrap" aria-label="En esta página">
-    <span>En esta página</span>
-    <a href="#circuitos">Destinos</a>
-    <a href="#detalles">Aeropuerto y detalles de cada viaje</a>
-    <a href="#como-viajamos">Cómo viajamos</a>
-    <a href="#agencias">Para agencias</a>
-    <a href="#preguntas">Preguntas</a>
-  </nav>
+  <div class="ancho lista" id="circuitos" data-lista>
+    <p class="lista__frase"><b data-cuenta>25 viajes</b> con chofer. <span class="lista__nota">Hasta 4 personas, en camioneta 4x4; de 5 a 19, en combi.</span></p>
+    <p class="lista__vacio" data-vacio hidden>En esa zona hay viajes de otro tipo. <button class="boton boton--linea" type="button" data-ver-todo>Ver todos</button></p>
 
-  <section class="block" id="circuitos">
-    <div class="wrap">
-      <p class="kicker">Circuitos</p>
-      <h2>Destinos</h2>
-      <p class="sub">Cada grupo elige adónde ir y nosotros lo llevamos, con un chofer que conoce el camino.</p>
-
-      <div class="cards circuitos">
-        <article class="card circuito">
-          <div class="card-photo" data-fotos-cerca>
-            <picture><source type="image/avif" srcset="/assets/turismo/garganta-del-diablo-cafayate-lausof-400w.avif 400w, /assets/turismo/garganta-del-diablo-cafayate-lausof-560w.avif 560w, /assets/turismo/garganta-del-diablo-cafayate-lausof-640w.avif 640w, /assets/turismo/garganta-del-diablo-cafayate-lausof.avif 970w" sizes="(max-width: 720px) 123vw, (max-width: 960px) 54vw, 400px"><img src="/assets/turismo/garganta-del-diablo-cafayate-lausof.webp" srcset="/assets/turismo/garganta-del-diablo-cafayate-lausof-400w.webp 400w, /assets/turismo/garganta-del-diablo-cafayate-lausof-560w.webp 560w, /assets/turismo/garganta-del-diablo-cafayate-lausof-640w.webp 640w, /assets/turismo/garganta-del-diablo-cafayate-lausof.webp 970w" alt="Garganta del Diablo, en la Quebrada de las Conchas, camino a Cafayate, Salta" width="970" height="546" sizes="(max-width: 720px) 123vw, (max-width: 960px) 54vw, 400px" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="card-body">
-            <span class="tag">2 h 30 de manejo</span>
-            <h3>Cafayate y la Quebrada de las Conchas</h3>
-            <p>La Ruta 68, la Garganta del Diablo y los viñedos, con asfalto todo el camino.</p>
-            <a class="ruta-link" href="/traslado-salta-cafayate.html">Ver el viaje a Cafayate →</a>
-          </div>
-        </article>
-
-        <article class="card circuito">
-          <div class="card-photo" data-fotos-cerca>
-            <picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-400w.avif 400w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-560w.avif 560w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-640w.avif 640w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-960w.avif 960w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.avif 1280w" sizes="(max-width: 720px) 124vw, (max-width: 960px) 54vw, 400px"><img src="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp" srcset="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-400w.webp 400w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-560w.webp 560w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-640w.webp 640w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-960w.webp 960w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp 1280w" alt="Iglesia y galería de arcos de Cachi, de noche" width="1280" height="720" sizes="(max-width: 720px) 124vw, (max-width: 960px) 54vw, 400px" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="card-body">
-            <span class="tag">2 h 30 de manejo</span>
-            <h3>Cachi y la Cuesta del Obispo</h3>
-            <p>El camino de montaña a los Valles Calchaquíes, con tramos de ripio cerca del abra.</p>
-            <a class="ruta-link" href="/traslado-salta-cachi.html">Ver el viaje a Cachi →</a>
-          </div>
-        </article>
-
-        <article class="card circuito">
-          <div class="card-photo" data-fotos-cerca>
-            <picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-400w.avif 400w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-560w.avif 560w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-640w.avif 640w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-960w.avif 960w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1.avif 1280w" sizes="(max-width: 720px) 124vw, (max-width: 960px) 54vw, 400px"><img src="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1.webp" srcset="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-400w.webp 400w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-560w.webp 560w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-640w.webp 640w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1-960w.webp 960w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1.webp 1280w" alt="Purmamarca, al pie del cerro de los Siete Colores, en Jujuy" width="1280" height="960" sizes="(max-width: 720px) 124vw, (max-width: 960px) 54vw, 400px" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="card-body">
-            <span class="tag">2 h 50 hasta Purmamarca</span>
-            <h3>Quebrada de Humahuaca y Purmamarca</h3>
-            <p>El cerro de los Siete Colores, los pueblos de la Quebrada y el mirador del Hornocal.</p>
-            <a class="ruta-link" href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Ver el viaje a Purmamarca y Humahuaca →</a>
-          </div>
-        </article>
-
-        <article class="card circuito">
-          <div class="card-photo" data-fotos-cerca>
-            <picture><source type="image/avif" srcset="/assets/turismo/salinas-grandes-turismo-lausof-400w.avif 400w, /assets/turismo/salinas-grandes-turismo-lausof-560w.avif 560w, /assets/turismo/salinas-grandes-turismo-lausof.avif 751w" sizes="(max-width: 720px) 104vw, (max-width: 960px) 46vw, 342px"><img src="/assets/turismo/salinas-grandes-turismo-lausof.webp" srcset="/assets/turismo/salinas-grandes-turismo-lausof-400w.webp 400w, /assets/turismo/salinas-grandes-turismo-lausof-560w.webp 560w, /assets/turismo/salinas-grandes-turismo-lausof.webp 751w" alt="Salinas Grandes, en la altura de Salta y Jujuy" width="751" height="500" sizes="(max-width: 720px) 104vw, (max-width: 960px) 46vw, 342px" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="card-body">
-            <span class="tag">4 h 10 de manejo</span>
-            <h3>Salinas Grandes</h3>
-            <p>Por San Antonio de los Cobres o por Jujuy, en unidades preparadas para la altura.</p>
-            <a class="ruta-link" href="/salinas-grandes-desde-salta.html">Ver el viaje a Salinas Grandes →</a>
-          </div>
-        </article>
-
-        <article class="card circuito">
-          <div class="card-photo" data-fotos-cerca>
-            <picture><source type="image/avif" srcset="/assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-400w.avif 400w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-560w.avif 560w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-640w.avif 640w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-960w.avif 960w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-1280w.avif 1280w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1.avif 1600w" sizes="(max-width: 720px) 93vw, (max-width: 960px) 46vw, 342px"><img src="/assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1.webp" srcset="/assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-400w.webp 400w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-560w.webp 560w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-640w.webp 640w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-960w.webp 960w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-1280w.webp 1280w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1.webp 1600w" alt="Camioneta 4x4 de Lausof en un camino de ripio, entre cerros de altura" width="1600" height="1200" sizes="(max-width: 720px) 93vw, (max-width: 960px) 46vw, 342px" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="card-body">
-            <span class="tag">En dos días</span>
-            <h3>Iruya</h3>
-            <p>Un camino de ripio lento, en unidades preparadas, que rinde más en dos días.</p>
-          <a class="ruta-link" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20un%20viaje%20a%20Iruya%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener">Consultar el viaje a Iruya →</a>
+    <section class="grupo" id="un-dia" data-grupo="dia" aria-labelledby="un-dia-t">
+      <div class="grupo__cabeza"><h2 class="t-seccion" id="un-dia-t">Destinos para un día</h2></div>
+      <div class="grilla grilla--compacta">
+        <!-- GENERADO:LISTA grilla cafayate.ancha.grande.primera quebrada.alta.grande salinas_purma cachi hornocal sac_viaducto.alta city_tour.ancha salinas_sac valles_1d iruya_1d -->
+        <article class="tarjeta tarjeta--ancha es-grande" data-servicio="cafayate" data-zona="valles">
+          <span class="tarjeta__foto"><picture><source type="image/avif" srcset="/assets/turismo/garganta-del-diablo-cafayate-lausof-400w.avif 400w, /assets/turismo/garganta-del-diablo-cafayate-lausof-560w.avif 560w, /assets/turismo/garganta-del-diablo-cafayate-lausof-640w.avif 640w, /assets/turismo/garganta-del-diablo-cafayate-lausof.avif 970w" sizes="(max-width: 480px) 58vw, (max-width: 720px) 94vw, 860px"><img src="/assets/turismo/garganta-del-diablo-cafayate-lausof.webp" srcset="/assets/turismo/garganta-del-diablo-cafayate-lausof-400w.webp 400w, /assets/turismo/garganta-del-diablo-cafayate-lausof-560w.webp 560w, /assets/turismo/garganta-del-diablo-cafayate-lausof-640w.webp 640w, /assets/turismo/garganta-del-diablo-cafayate-lausof.webp 970w" sizes="(max-width: 480px) 58vw, (max-width: 720px) 94vw, 860px" width="970" height="546" alt="Paredes de roca rojiza en la Quebrada de las Conchas, camino a Cafayate" class="f-garganta" fetchpriority="high" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/traslado-salta-cafayate.html">Cafayate y la Quebrada de las Conchas</a></h3>
+            <p class="tarjeta__datos">Día completo · 2 h 30 hasta Cafayate</p>
+            <p class="tarjeta__linea">La Ruta 68, la Garganta del Diablo y los viñedos, con asfalto todo el camino.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Cafayate%20y%20la%20Quebrada%20de%20las%20Conchas%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Cafayate y la Quebrada de las Conchas"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
             </div>
-        </article>
-
-        <article class="card circuito">
-          <div class="card-photo" data-fotos-cerca>
-            <picture><source type="image/avif" srcset="/assets/turismo/san-antonio-de-los-cobres-puna-lausof-400w.avif 400w, /assets/turismo/san-antonio-de-los-cobres-puna-lausof-560w.avif 560w, /assets/turismo/san-antonio-de-los-cobres-puna-lausof-640w.avif 640w, /assets/turismo/san-antonio-de-los-cobres-puna-lausof.avif 900w" sizes="(max-width: 720px) 124vw, (max-width: 960px) 54vw, 400px"><img src="/assets/turismo/san-antonio-de-los-cobres-puna-lausof.webp" srcset="/assets/turismo/san-antonio-de-los-cobres-puna-lausof-400w.webp 400w, /assets/turismo/san-antonio-de-los-cobres-puna-lausof-560w.webp 560w, /assets/turismo/san-antonio-de-los-cobres-puna-lausof-640w.webp 640w, /assets/turismo/san-antonio-de-los-cobres-puna-lausof.webp 900w" alt="Combi de Lausof en San Antonio de los Cobres, en la Puna salteña" width="900" height="506" sizes="(max-width: 720px) 124vw, (max-width: 960px) 54vw, 400px" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="card-body">
-            <span class="tag">3 h de manejo</span>
-            <h3>San Antonio de los Cobres y la Puna</h3>
-            <p>La zona del Tren a las Nubes y del viaducto La Polvorilla, que conocemos por años de trabajo en la Puna.</p>
-            <a class="ruta-link" href="/traslado-salta-san-antonio-de-los-cobres.html">Ver el viaje a San Antonio de los Cobres →</a>
           </div>
         </article>
+        <article class="tarjeta tarjeta--alta es-grande" data-servicio="quebrada" data-zona="quebrada">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-400w.avif 400w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-560w.avif 560w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-640w.avif 640w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-960w.avif 960w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.avif 1280w" sizes="(max-width: 720px) 140vw, 620px"><img src="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.webp" srcset="/assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-400w.webp 400w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-560w.webp 560w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-640w.webp 640w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2-960w.webp 960w, /assets/fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.webp 1280w" sizes="(max-width: 720px) 140vw, 620px" width="1280" height="732" alt="Purmamarca, al pie del cerro de los Siete Colores, en Jujuy" class="f-purmamarca" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Quebrada de Humahuaca y Purmamarca</a></h3>
+            <p class="tarjeta__datos">Día completo · 2 h 50 hasta Purmamarca</p>
+            <p class="tarjeta__linea">El cerro de los Siete Colores, Tilcara y Humahuaca.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Quebrada%20de%20Humahuaca%20y%20Purmamarca%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Quebrada de Humahuaca y Purmamarca"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="salinas_purma" data-zona="quebrada">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/turismo/salinas-grandes-turismo-lausof-400w.avif 400w, /assets/turismo/salinas-grandes-turismo-lausof-560w.avif 560w, /assets/turismo/salinas-grandes-turismo-lausof.avif 751w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px"><img src="/assets/turismo/salinas-grandes-turismo-lausof.webp" srcset="/assets/turismo/salinas-grandes-turismo-lausof-400w.webp 400w, /assets/turismo/salinas-grandes-turismo-lausof-560w.webp 560w, /assets/turismo/salinas-grandes-turismo-lausof.webp 751w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px" width="751" height="500" alt="Un grupo y una camioneta sobre la sal, en las Salinas Grandes" class="f-salinas" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/salinas-grandes-desde-salta.html">Salinas Grandes</a></h3>
+            <p class="tarjeta__datos">Día completo · 4 h 10 hasta el salar</p>
+            <p class="tarjeta__linea">El salar, Purmamarca y la Cuesta de Lipán, que sube a unos 4.170 m.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salinas%20Grandes%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salinas Grandes"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="cachi" data-zona="valles">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-400w.avif 400w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-560w.avif 560w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-640w.avif 640w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-960w.avif 960w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.avif 1280w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px"><img src="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp" srcset="/assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-400w.webp 400w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-560w.webp 560w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-640w.webp 640w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1-960w.webp 960w, /assets/fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp 1280w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px" width="1280" height="720" alt="Iglesia y galería de arcos de Cachi, de noche" class="f-cachi" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/traslado-salta-cachi.html">Cachi y la Cuesta del Obispo</a></h3>
+            <p class="tarjeta__datos">Día completo · 2 h 30 hasta Cachi</p>
+            <p class="tarjeta__linea">El camino de montaña a los Valles Calchaquíes, con un tramo de ripio en la subida.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Cachi%20y%20la%20Cuesta%20del%20Obispo%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Cachi y la Cuesta del Obispo"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="hornocal" data-zona="quebrada">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/charter/charter-1-hornocal-v3-400w.avif 400w, /assets/charter/charter-1-hornocal-v3-560w.avif 560w, /assets/charter/charter-1-hornocal-v3-640w.avif 640w, /assets/charter/charter-1-hornocal-v3-960w.avif 960w, /assets/charter/charter-1-hornocal-v3.avif 1280w" sizes="(max-width: 720px) 300px, 560px"><img src="/assets/charter/charter-1-hornocal-v3.webp" srcset="/assets/charter/charter-1-hornocal-v3-400w.webp 400w, /assets/charter/charter-1-hornocal-v3-560w.webp 560w, /assets/charter/charter-1-hornocal-v3-640w.webp 640w, /assets/charter/charter-1-hornocal-v3-960w.webp 960w, /assets/charter/charter-1-hornocal-v3.webp 1280w" sizes="(max-width: 720px) 300px, 560px" width="1280" height="960" alt="Combi de Lausof frente a la Serranía del Hornocal, en Jujuy" class="f-hornocal" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Quebrada de Humahuaca y el Hornocal</a></h3>
+            <p class="tarjeta__datos">Día completo · 3 h 45 hasta Humahuaca</p>
+            <p class="tarjeta__linea">Los pueblos de la Quebrada y el mirador del Hornocal, a unos 4.350 m, por camino de ripio.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Quebrada%20de%20Humahuaca%20y%20el%20Hornocal%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Quebrada de Humahuaca y el Hornocal"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta--alta" data-servicio="sac_viaducto" data-zona="puna">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/galeria/lausof-combi-trenalasnubes-400w.avif 400w, /assets/galeria/lausof-combi-trenalasnubes-560w.avif 560w, /assets/galeria/lausof-combi-trenalasnubes-640w.avif 640w, /assets/galeria/lausof-combi-trenalasnubes.avif 768w" sizes="(max-width: 720px) 240px, 420px"><img src="/assets/galeria/lausof-combi-trenalasnubes.webp" srcset="/assets/galeria/lausof-combi-trenalasnubes-400w.webp 400w, /assets/galeria/lausof-combi-trenalasnubes-560w.webp 560w, /assets/galeria/lausof-combi-trenalasnubes-640w.webp 640w, /assets/galeria/lausof-combi-trenalasnubes.webp 768w" sizes="(max-width: 720px) 240px, 420px" width="768" height="1280" alt="Combi de Lausof al pie del viaducto La Polvorilla" class="f-polvorilla" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/traslado-salta-san-antonio-de-los-cobres.html">San Antonio de los Cobres y el viaducto La Polvorilla</a></h3>
+            <p class="tarjeta__datos">Día completo · 3 h hasta San Antonio</p>
+            <p class="tarjeta__linea">La Quebrada del Toro, el Abra Blanca y el viaducto, a más de 4.200 m.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20San%20Antonio%20de%20los%20Cobres%20y%20el%20viaducto%20La%20Polvorilla%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: San Antonio de los Cobres y el viaducto La Polvorilla"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta--ancha" data-servicio="city_tour" data-zona="ciudad">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/turismo/catedral-de-salta-atardecer-lausof-400w.avif 400w, /assets/turismo/catedral-de-salta-atardecer-lausof-560w.avif 560w, /assets/turismo/catedral-de-salta-atardecer-lausof-640w.avif 640w, /assets/turismo/catedral-de-salta-atardecer-lausof-960w.avif 960w, /assets/turismo/catedral-de-salta-atardecer-lausof.avif 1200w" sizes="(max-width: 720px) 240px, 860px"><img src="/assets/turismo/catedral-de-salta-atardecer-lausof.webp" srcset="/assets/turismo/catedral-de-salta-atardecer-lausof-400w.webp 400w, /assets/turismo/catedral-de-salta-atardecer-lausof-560w.webp 560w, /assets/turismo/catedral-de-salta-atardecer-lausof-640w.webp 640w, /assets/turismo/catedral-de-salta-atardecer-lausof-960w.webp 960w, /assets/turismo/catedral-de-salta-atardecer-lausof.webp 1200w" sizes="(max-width: 720px) 240px, 860px" width="1200" height="800" alt="Catedral de Salta al atardecer, frente a la plaza 9 de Julio" class="f-catedral" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre">City Tour Salta y San Lorenzo</h3>
+            <p class="tarjeta__datos">En la ciudad y sus alrededores</p>
+            <p class="tarjeta__linea">La ciudad y la villa de San Lorenzo, al pie de los cerros.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20City%20Tour%20Salta%20y%20San%20Lorenzo%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: City Tour Salta y San Lorenzo"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="salinas_sac" data-zona="puna quebrada">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-400w.avif 400w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-560w.avif 560w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-640w.avif 640w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-960w.avif 960w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2.avif 1280w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px"><img src="/assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2.webp" srcset="/assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-400w.webp 400w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-560w.webp 560w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-640w.webp 640w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2-960w.webp 960w, /assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2.webp 1280w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px" width="1280" height="960" alt="Combi de Lausof al costado de la ruta, frente a las Salinas Grandes" class="f-salar" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre">Vuelta a las Nubes</h3>
+            <p class="tarjeta__datos">Un día largo · por la Puna</p>
+            <p class="tarjeta__linea">San Antonio de los Cobres, las Salinas Grandes y Purmamarca, en un solo recorrido.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Vuelta%20a%20las%20Nubes%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Vuelta a las Nubes"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="valles_1d" data-zona="valles">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/pasajeros-4-ruta-v3-400w.avif 400w, /assets/pasajeros-4-ruta-v3-560w.avif 560w, /assets/pasajeros-4-ruta-v3-640w.avif 640w, /assets/pasajeros-4-ruta-v3.avif 834w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px"><img src="/assets/pasajeros-4-ruta-v3.webp" srcset="/assets/pasajeros-4-ruta-v3-400w.webp 400w, /assets/pasajeros-4-ruta-v3-560w.webp 560w, /assets/pasajeros-4-ruta-v3-640w.webp 640w, /assets/pasajeros-4-ruta-v3.webp 834w" sizes="(max-width: 720px) 200px, (max-width: 880px) 46vw, 420px" width="834" height="718" alt="Combi de Lausof en la Ruta 40, en la Quebrada de las Flechas" class="f-ruta40" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre">Vuelta a los Valles Calchaquíes en un día</h3>
+            <p class="tarjeta__datos">Un día largo · ripio en la Ruta 40</p>
+            <p class="tarjeta__linea">Cachi, la Ruta 40 y Cafayate, en una sola vuelta.</p>
+            <a class="tarjeta__otra enlace" href="/turismo.html#valles-noche">Ver la opción con una noche</a>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Vuelta%20a%20los%20Valles%20Calchaqu%C3%ADes%20en%20un%20d%C3%ADa%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Vuelta a los Valles Calchaquíes en un día"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="iruya_1d" data-zona="quebrada">
+          <span class="tarjeta__foto"><span class="mapa" data-ruta="iruya" data-rotulos="salta,purmamarca,humahuaca,iruya" data-tono="quebrada" data-alt="Recorrido de Salta a Iruya por la Quebrada de Humahuaca">Recorrido de Salta a Iruya por la Quebrada de Humahuaca</span></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre">Iruya en el día</h3>
+            <p class="tarjeta__datos">Un día largo · camino de ripio</p>
+            <p class="tarjeta__linea">Por la Quebrada de Humahuaca hasta el pueblo, entre montañas.</p>
+            <a class="tarjeta__otra enlace" href="/turismo.html#iruya-noche">Ver la opción con una noche</a>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Iruya%20en%20el%20d%C3%ADa%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Iruya en el día"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <!-- /GENERADO:LISTA -->
       </div>
-      <!-- Fechas con viaje propio: el hub de feriados y las páginas de evento
-           de la ola de octubre 2026 (blueprint de eventos §3.3). -->
-      <p class="sub">Fechas para viajar en grupo: <a href="/feriados-fines-de-semana-largos.html">feriados y fines de semana largos</a>, <a href="/traslado-carnaval-quebrada-de-humahuaca.html">Carnaval de la Quebrada</a> y <a href="/traslado-serenata-a-cafayate.html">Serenata a Cafayate</a>.</p>
-      <!-- Viajes internacionales (familia, 10/10/2026): Chile, Bolivia y otros
-           destinos. Página propia con los dos cruces y las fichas de datos. -->
-      <p class="sub">También cruzamos la frontera: <a href="/viajes-internacionales.html">viajes internacionales a Chile y Bolivia →</a> (<a href="/traslado-salta-san-pedro-de-atacama.html">San Pedro de Atacama</a> · <a href="/traslado-salta-uyuni.html">Uyuni</a>)</p>
-      <p class="sub">Entre Salta y Jujuy, puerta a puerta o al aeropuerto de Jujuy: <a href="/traslado-salta-jujuy.html">traslado de Salta a Jujuy →</a></p>
-      <p class="sub">¿Tiene el pasaje Solo Tren? Vea el <a href="/traslado-tren-a-las-nubes.html">traslado al Tren a las Nubes desde Salta</a>. ¿Viaja en la semana de más demanda del año? Vea <a href="/semana-santa-salta-jujuy.html">Semana Santa en Salta y Jujuy</a>.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="block alt" id="detalles">
-    <div class="wrap">
-      <p class="kicker">Planificación</p>
-      <h2>Traslados al aeropuerto y qué implica cada viaje</h2>
-      <p class="sub">La parte práctica: cómo es el camino, cuánto sube y qué unidad enviamos. Cada viaje puede ser un traslado solo de ida, un día completo o un recorrido de varios días.</p>
-      <!-- Alturas: las mismas fuentes que la gemela inglesa (San Antonio de
-           los Cobres 3.775 m; Salinas Grandes 3.450 m y Cuesta de Lipán
-           4.170 m, argentina.travel). Las distancias van sólo en las filas que
-           tienen página de ruta, con su fuente en
-           growth-2026-10/facts/turismo.md. -->
-      <table class="tabla-flota">
-        <thead>
-          <tr><th scope="col">Viaje</th><th scope="col">Camino, altura y unidad</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row"><a href="/traslado-aeropuerto-salta.html">Aeropuerto de Salta (Martín Miguel de Güemes) a los hoteles de la ciudad, ida y vuelta</a></th><td>Corto y asfaltado: unos 11 km. Combi o 4x4, según el grupo y el equipaje. Necesitamos el número de vuelo, la fecha y la hora.</td></tr>
-          <tr><th scope="row">Salta a Cafayate</th><td>Asfalto todo el camino por la ruta 68. Día completo con paradas en la Quebrada de las Conchas, o solo ida como traslado. Combi.</td></tr>
-          <tr><th scope="row">Salta a Cachi</th><td>Camino de montaña con la subida larga de la Cuesta del Obispo y ripio cerca del abra. Día completo. Combi o 4x4.</td></tr>
-          <tr><th scope="row"><a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Salta a Purmamarca, Tilcara y Humahuaca</a></th><td>Asfalto, en Jujuy: unos 188 km y 2 h 50 min hasta Purmamarca y unos 250 km hasta Humahuaca (estimación de Google Maps). Día completo, o dos si se suma el mirador del Hornocal, al que se sube por ripio desde Humahuaca.</td></tr>
-          <tr><th scope="row"><a href="/salinas-grandes-desde-salta.html">Salinas Grandes</a></th><td>El salar está a unos 3.450 m y el camino cruza un abra de unos 4.170 m. Por Purmamarca son unos 255 km desde Salta (estimación de Google Maps). Unidad preparada para la altura; la subida se hace sin apuro.</td></tr>
-          <tr><th scope="row">San Antonio de los Cobres y la Puna</th><td>El pueblo está a unos 3.775 m. Día completo desde Salta, o el primer tramo de un viaje más largo por la Puna. Combi o 4x4.</td></tr>
-          <tr><th scope="row">Iruya</th><td>Ripio, altura y camino lento. Lo hacemos en 4x4 o en una combi preparada para ripio, y funciona mejor en dos días que en uno.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="block" id="como-viajamos">
-    <div class="wrap">
-      <p class="kicker">Cómo viajamos</p>
-      <h2>Unidades con chofer, papeles al día</h2>
-      <ul class="como-viajamos">
-        <li>Combis de 19+1 plazas con chofer profesional</li>
-        <li>Camionetas 4x4 para ripio y altura</li>
-        <!-- "Alquiler de combi con chofer" es el vocabulario con el que busca
-             el cliente; el mismo giro ya está en la tarjeta de personal de la
-             home. -->
-        <li><a href="/alquiler-combi-con-chofer-salta.html">Alquiler de combi con chofer</a> por día, para excursiones y grupos</li>
-        <li>Habilitaciones CNRT y AMT vigentes</li>
-        <li>Agencia de turismo habilitada</li>
-        <li>Traslados entre el aeropuerto Martín Miguel de Güemes y el hotel, y grupos de eventos</li>
-        <li>Circuitos de uno o varios días</li>
-        <li>Viajes al exterior: San Pedro de Atacama en Chile, Uyuni en Bolivia y otros destinos</li>
-        <li>Disponibilidad según temporada: consulte sus fechas</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block alt agencias" id="agencias">
-    <div class="wrap">
-      <p class="kicker">Para agencias y empresas</p>
-      <h2>Traslados para agencias de turismo</h2>
-      <p>Somos agencia de turismo habilitada y trabajamos con otras agencias desde hace años: conocemos los tiempos de un receptivo, las paradas que valen la pena y lo que significa cumplir el horario. Operamos todo el año y no solo en temporada, y facturamos A con el CUIT 30-71146774-9.</p>
-      <p>Si su agencia arma programas en Salta o Jujuy y necesita unidades con chofer para la temporada, escríbanos y coordinamos los horarios. Cómo trabajamos en nombre de su agencia o de su hotel, y cómo cotizamos: <a href="/agencias-y-hoteles.html">transporte para agencias y hoteles</a>.</p>
-      <p>Si busca una camioneta 4x4 con chofer, vea <a href="/alquiler-4x4.html">camionetas 4x4 con chofer</a>.</p>
-      <a class="btn btn-wa" data-prefill="agencia" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quisiera%20consultar%20traslados%20para%20mi%20agencia%0AAgencia%3A%20%0AServicios%20que%20necesitan%3A%20%0ATemporada%20o%20fechas%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Cotizar por WhatsApp</a>
-    </div>
-  </section>
-
-  <section class="block" id="preguntas">
-    <div class="wrap">
-      <p class="kicker">Preguntas frecuentes</p>
-      <h2>Lo que nos preguntan antes de reservar</h2>
-      <div class="faq">
-        <details>
-          <summary>¿Es una excursión guiada?</summary>
-          <p>Puede serlo. El grupo viaja en una unidad privada, con un chofer profesional que conoce el camino y cuida el viaje, y con paradas a su elección. Si quiere sumar un guía de turismo habilitado, para todo el recorrido o para un lugar en particular, lo coordinamos: indíquelo al pedir la cotización.</p>
-        </details>
-        <details>
-          <summary>¿Atienden a pasajeros extranjeros?</summary>
-          <p>Sí. Los choferes trabajan en castellano; un chofer que hable inglés se puede pedir, sujeto a disponibilidad. Los mensajes en inglés se responden en inglés por correo o WhatsApp.</p>
-        </details>
-        <details>
-          <summary>¿Pueden buscarnos en el aeropuerto de Salta?</summary>
-          <p>Sí. Los traslados desde y hacia el aeropuerto Martín Miguel de Güemes y los hoteles son parte de lo que hacemos, en los dos sentidos, y también directo a Purmamarca o a la Quebrada. Envíenos el número de vuelo, la fecha, la hora, cuántos viajan y si llevan equipaje grande.</p>
-        </details>
-        <details>
-          <summary>¿En qué unidad vamos a viajar?</summary>
-          <p>En las rutas asfaltadas, una combi de 19+1 plazas. Donde el camino pasa a ser de ripio o sube a la Puna (Iruya, el Hornocal), usamos una camioneta 4x4 o una combi preparada para esos caminos. Se lo indicamos al cotizar, para que no haya sorpresas al momento de la búsqueda.</p>
-        </details>
-        <details>
-          <summary>¿Hasta qué altura llegan estos circuitos, y eso importa?</summary>
-          <p>Las Salinas Grandes están a unos 3.450 m y el camino cruza un abra de más de 4.000 m. San Antonio de los Cobres está a unos 3.775 m. Casi todos sienten la altura el primer día. Subimos despacio, paramos y, si alguien no se siente bien, volvemos. En las páginas de <a href="/salinas-grandes-desde-salta.html">Salinas Grandes</a> y de la <a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Quebrada de Humahuaca</a> están las recomendaciones de los CDC para viajar en altura.</p>
-        </details>
-        <details>
-          <summary>¿Cómo se calcula el precio?</summary>
-          <p>Cada viaje se cotiza según la ruta, las fechas, la cantidad de pasajeros y la unidad que necesita. Con esos datos, la cotización se envía por escrito.</p>
-        </details>
-        <details>
-          <summary>¿Con cuánta anticipación conviene escribir?</summary>
-          <p>Apenas tenga las fechas. Algunas semanas se completan con meses de anticipación y otras quedan libres, así que envíenos las fechas que está considerando y le decimos qué hay disponible.</p>
-        </details>
+    <section class="grupo" id="varios-dias" data-grupo="varios" aria-labelledby="varios-dias-t">
+      <div class="grupo__cabeza"><h2 class="t-seccion" id="varios-dias-t">Destinos para varios días</h2></div>
+      <div class="grilla grilla--compacta">
+        <!-- GENERADO:LISTA grilla valles_2d.alta.grande iruya_2d valles_3d -->
+        <article class="tarjeta tarjeta--alta es-grande" id="valles-noche" data-servicio="valles_2d" data-zona="valles">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/turismo/quebrada-de-las-flechas-angastaco-lausof-400w.avif 400w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-560w.avif 560w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-640w.avif 640w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof.avif 900w" sizes="(max-width: 720px) 94vw, 420px"><img src="/assets/turismo/quebrada-de-las-flechas-angastaco-lausof.webp" srcset="/assets/turismo/quebrada-de-las-flechas-angastaco-lausof-400w.webp 400w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-560w.webp 560w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof-640w.webp 640w, /assets/turismo/quebrada-de-las-flechas-angastaco-lausof.webp 900w" sizes="(max-width: 720px) 94vw, 420px" width="900" height="506" alt="Quebrada de las Flechas en Angastaco, Valles Calchaquíes" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre">Vuelta a los Valles Calchaquíes</h3>
+            <p class="tarjeta__datos">Con una noche en Cafayate o en Cachi</p>
+            <p class="tarjeta__linea">La Cuesta del Obispo, la Ruta 40 y la Quebrada de las Conchas, sin apuro.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Vuelta%20a%20los%20Valles%20Calchaqu%C3%ADes%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Vuelta a los Valles Calchaquíes"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" id="iruya-noche" data-servicio="iruya_2d" data-zona="quebrada">
+          <span class="tarjeta__foto"><span class="mapa" data-ruta="iruya" data-rotulos="salta,humahuaca,iruya" data-tono="quebrada" data-alt="Recorrido de Salta a Iruya por la Quebrada de Humahuaca">Recorrido de Salta a Iruya por la Quebrada de Humahuaca</span></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre">Iruya en dos días</h3>
+            <p class="tarjeta__datos">Con una noche en el pueblo</p>
+            <p class="tarjeta__linea">El camino es de ripio y lento: con una noche hay tiempo para el pueblo.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Iruya%20en%20dos%20d%C3%ADas%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Iruya en dos días"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="valles_3d" data-zona="valles">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/galeria/lausof-pasajeros-combi-cafayate-v3-400w.avif 400w, /assets/galeria/lausof-pasajeros-combi-cafayate-v3-560w.avif 560w, /assets/galeria/lausof-pasajeros-combi-cafayate-v3-640w.avif 640w, /assets/galeria/lausof-pasajeros-combi-cafayate-v3.avif 1032w" sizes="(max-width: 720px) 260px, 600px"><img src="/assets/galeria/lausof-pasajeros-combi-cafayate-v3.webp" srcset="/assets/galeria/lausof-pasajeros-combi-cafayate-v3-400w.webp 400w, /assets/galeria/lausof-pasajeros-combi-cafayate-v3-560w.webp 560w, /assets/galeria/lausof-pasajeros-combi-cafayate-v3-640w.webp 640w, /assets/galeria/lausof-pasajeros-combi-cafayate-v3.webp 1032w" sizes="(max-width: 720px) 260px, 600px" width="1032" height="774" alt="Combi de Lausof en los Valles Calchaquíes" class="f-valles3" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre">Vuelta a los Valles Calchaquíes en tres días</h3>
+            <p class="tarjeta__datos">Con dos noches en los Valles</p>
+            <p class="tarjeta__linea">Cachi, Molinos, Angastaco y Cafayate, por la Ruta 40.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Vuelta%20a%20los%20Valles%20Calchaqu%C3%ADes%20en%20tres%20d%C3%ADas%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Vuelta a los Valles Calchaquíes en tres días"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <!-- /GENERADO:LISTA -->
       </div>
+    </section>
+
+    <section class="grupo" id="traslados" data-grupo="traslados" aria-labelledby="traslados-t">
+      <div class="grupo__cabeza"><h2 class="t-seccion" id="traslados-t">Traslados</h2><p>Solo ida, de puerta a puerta y a cualquier hora, también para vuelos de madrugada.</p></div>
+      <div class="recorrido">
+        <div class="recorrido__mapa"><div class="mapa" data-ruta="aeropuerto,jujuy,purmamarca,tilcara,humahuaca,cafayate,cachi" data-rotulos="salta,jujuy,purmamarca,tilcara,humahuaca,cafayate,cachi" data-lados="salta:i,purmamarca:i,cachi:i,cafayate:i" data-tono="noche">Desde Salta: Jujuy, Purmamarca, Tilcara y Humahuaca al norte; Cachi y Cafayate al sur</div></div>
+        <div class="recorrido__lista">
+          <!-- GENERADO:LISTA renglones aeropuerto salta_jujuy tr_purmamarca tr_tilcara tr_humahuaca tr_cafayate tr_cachi -->
+          <article class="tarjeta tarjeta--fila" data-servicio="aeropuerto" data-zona="ciudad" data-en-mapa="aeropuerto">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-aeropuerto-salta.html">Aeropuerto – centro de Salta</a></h3>
+                <p class="tarjeta__datos">Unos 20 minutos · 11 a 13 km</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Aeropuerto%20%E2%80%93%20centro%20de%20Salta%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Aeropuerto – centro de Salta, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="salta_jujuy" data-zona="quebrada" data-en-mapa="jujuy">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-jujuy.html">Salta – San Salvador de Jujuy</a></h3>
+                <p class="tarjeta__datos">1 h 35 · 120 km por la autopista</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salta%20%E2%80%93%20San%20Salvador%20de%20Jujuy%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salta – San Salvador de Jujuy, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="tr_purmamarca" data-zona="quebrada" data-en-mapa="purmamarca">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Salta – Purmamarca</a></h3>
+                <p class="tarjeta__datos">2 h 50 · 188 km</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salta%20%E2%80%93%20Purmamarca%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salta – Purmamarca, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="tr_tilcara" data-zona="quebrada" data-en-mapa="tilcara">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Salta – Tilcara</a></h3>
+                <p class="tarjeta__datos">A 26 km de Purmamarca, hacia el norte</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salta%20%E2%80%93%20Tilcara%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salta – Tilcara, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="tr_humahuaca" data-zona="quebrada" data-en-mapa="humahuaca">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Salta – Humahuaca</a></h3>
+                <p class="tarjeta__datos">3 h 45 · 250 km</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salta%20%E2%80%93%20Humahuaca%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salta – Humahuaca, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="tr_cafayate" data-zona="valles" data-en-mapa="cafayate">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-cafayate.html">Salta – Cafayate</a></h3>
+                <p class="tarjeta__datos">2 h 30 · 190 km</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salta%20%E2%80%93%20Cafayate%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salta – Cafayate, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="tr_cachi" data-zona="valles" data-en-mapa="cachi">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-cachi.html">Salta – Cachi</a></h3>
+                <p class="tarjeta__datos">2 h 30 · 157 km</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Salta%20%E2%80%93%20Cachi%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Salta – Cachi, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <!-- /GENERADO:LISTA -->
+        </div>
+      </div>
+    </section>
+
+    <section class="grupo" id="chile-y-tren" data-grupo="chile" aria-labelledby="chile-y-tren-t">
+      <div class="grupo__cabeza"><h2 class="t-seccion" id="chile-y-tren-t">San Pedro de Atacama y el Tren a las Nubes</h2></div>
+      <div class="recorrido recorrido--derecha">
+        <div class="recorrido__mapa"><div class="mapa" data-ruta="atacama,cobres" data-rotulos="salta,purmamarca,jama,atacama,cobres" data-fin="atacama,cobres" data-lados="salta:b,purmamarca:d,jama:b,atacama:a,cobres:i" data-mx="96" data-my="56" data-tono="atacama">De Salta a San Pedro de Atacama por el Paso de Jama, y de Salta a San Antonio de los Cobres</div></div>
+        <div class="recorrido__lista">
+          <!-- GENERADO:LISTA renglones spa_ida_vuelta spa_ida tren_combo -->
+          <article class="tarjeta tarjeta--fila" data-servicio="spa_ida_vuelta" data-zona="chile" data-en-mapa="atacama">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-san-pedro-de-atacama.html">San Pedro de Atacama, ida y vuelta</a></h3>
+                <p class="tarjeta__datos">Con un día libre en San Pedro</p>
+                <p class="tarjeta__linea">El permiso internacional del vehículo lo tramitamos nosotros.</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20San%20Pedro%20de%20Atacama%2C%20ida%20y%20vuelta%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: San Pedro de Atacama, ida y vuelta"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="spa_ida" data-zona="chile" data-en-mapa="atacama">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-salta-san-pedro-de-atacama.html">San Pedro de Atacama, solo ida</a></h3>
+                <p class="tarjeta__datos">Un día completo de viaje</p>
+                <p class="tarjeta__linea">Por Purmamarca, la Cuesta de Lipán y el Paso de Jama.</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20San%20Pedro%20de%20Atacama%2C%20solo%20ida%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: San Pedro de Atacama, solo ida"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta--fila" data-servicio="tren_combo" data-zona="puna" data-en-mapa="cobres">
+            <div class="tarjeta__cuerpo">
+              <div class="tarjeta__que">
+                <h3 class="tarjeta__nombre"><a href="/traslado-tren-a-las-nubes.html">Traslado al Tren a las Nubes</a></h3>
+                <p class="tarjeta__datos">Ida y vuelta en el día</p>
+                <p class="tarjeta__linea">Lo llevamos a la estación de San Antonio de los Cobres y lo esperamos. El pasaje del tren se compra aparte.</p>
+              </div>
+              <div class="tarjeta__pie">
+                <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+                <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Traslado%20al%20Tren%20a%20las%20Nubes%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Traslado al Tren a las Nubes"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+              </div>
+            </div>
+          </article>
+          <!-- /GENERADO:LISTA -->
+        </div>
+      </div>
+      <p class="grupo__mas"><a class="enlace" href="/traslado-salta-uyuni.html">El viaje a Uyuni, en Bolivia,</a> es a consultar. <a class="enlace" href="/viajes-internacionales.html">Ver viajes internacionales</a></p>
+    </section>
+
+    <section class="grupo" id="con-chofer" data-grupo="chofer" aria-labelledby="con-chofer-t">
+      <div class="grupo__cabeza"><h2 class="t-seccion" id="con-chofer-t">Un vehículo para su grupo, por día o por horas</h2></div>
+      <div class="grilla grilla--dos grilla--compacta">
+        <!-- GENERADO:LISTA grilla charter_dia.alta charter_medio -->
+        <article class="tarjeta tarjeta--alta" data-servicio="charter_dia" data-zona="ciudad valles quebrada puna">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-400w.avif 400w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-560w.avif 560w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-640w.avif 640w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-960w.avif 960w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-1280w.avif 1280w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1.avif 1600w" sizes="(max-width: 720px) 240px, 640px"><img src="/assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1.webp" srcset="/assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-400w.webp 400w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-560w.webp 560w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-640w.webp 640w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-960w.webp 960w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1-1280w.webp 1280w, /assets/fotos/4x4/camioneta-4x4-amarok-ripio-de-altura-lausof-v1.webp 1600w" sizes="(max-width: 720px) 240px, 640px" width="1600" height="1200" alt="Camioneta 4x4 de Lausof en un camino de ripio de altura" class="f-amarok" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/alquiler-combi-con-chofer-salta.html">Vehículo con chofer por un día</a></h3>
+            <p class="tarjeta__datos">Hasta 250 km</p>
+            <p class="tarjeta__linea">El chofer y el vehículo quedan con el grupo y esperan en cada parada.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Veh%C3%ADculo%20con%20chofer%20por%20un%20d%C3%ADa%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Vehículo con chofer por un día"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta" data-servicio="charter_medio" data-zona="ciudad">
+          <span class="tarjeta__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-400w.avif 400w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-560w.avif 560w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-640w.avif 640w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-960w.avif 960w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-1280w.avif 1280w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.avif 1600w" sizes="(max-width: 720px) 260px, 640px"><img src="/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.webp" srcset="/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-400w.webp 400w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-560w.webp 560w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-640w.webp 640w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-960w.webp 960w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2-1280w.webp 1280w, /assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.webp 1600w" sizes="(max-width: 720px) 260px, 640px" width="1600" height="1067" alt="Combi de Lausof junto al dique, con cerros verdes" class="f-dique" loading="lazy" decoding="async"></picture></span>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__nombre"><a href="/alquiler-combi-con-chofer-salta.html">Vehículo con chofer por 4 horas</a></h3>
+            <p class="tarjeta__datos">Hasta 40 km</p>
+            <p class="tarjeta__linea">Para moverse por la ciudad y los alrededores.</p>
+            <div class="tarjeta__pie">
+              <div class="precio"><p class="precio__quien" data-p="quien">1 a 4 personas, con chofer</p><p class="precio__vehiculo" data-p="vehiculo">Camioneta 4x4</p></div>
+              <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20este%20viaje.%0AViaje%3A%20Veh%C3%ADculo%20con%20chofer%20por%204%20horas%0APersonas%3A%20%0AFecha%3A%20" target="_blank" rel="noopener" data-viaje aria-label="Consultar por WhatsApp: Vehículo con chofer por 4 horas"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a>
+            </div>
+          </div>
+        </article>
+        <!-- /GENERADO:LISTA -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Fechas con viaje propio: el hub de feriados y las páginas de evento. -->
+  <section class="fechas-viajar" aria-labelledby="fechas-t"><div class="ancho">
+    <h2 class="t-seccion" id="fechas-t">Fechas para viajar en grupo</h2>
+    <ul class="fechas-viajar__lista">
+      <li><a href="/traslado-carnaval-quebrada-de-humahuaca.html"><b>Carnaval de la Quebrada</b><span>6 al 9 de febrero de 2027</span></a></li>
+      <li><a href="/traslado-serenata-a-cafayate.html"><b>Serenata a Cafayate</b><span>25 al 27 de febrero de 2027</span></a></li>
+      <li><a href="/semana-santa-salta-jujuy.html"><b>Semana Santa en Salta y Jujuy</b><span>24 al 28 de marzo de 2027</span></a></li>
+      <li><a href="/feriados-fines-de-semana-largos.html"><b>Feriados y fines de semana largos</b><span>Calendario 2027</span></a></li>
+    </ul>
+  </div></section>
+
+  <section class="seccion" id="como-viajamos" aria-labelledby="confianza-t"><div class="ancho confianza">
+    <div class="confianza__foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2-400w.avif 400w, /assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.avif 622w" sizes="(max-width: 880px) 94vw, 520px"><img src="/assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.webp" srcset="/assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2-400w.webp 400w, /assets/fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.webp 622w" sizes="(max-width: 880px) 94vw, 520px" width="622" height="1280" alt="Minibús de Lausof sobre el salar con agua, reflejado en la superficie" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="t-seccion" id="confianza-t">Su tranquilidad viaja con nosotros</h2>
+      <!-- GENERADO:CONFIANZA — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
+      <dl class="confianza__datos">
+        <div><dt>Empresa familiar de Salta</dt> <dd>Desde 2010, por las rutas de Salta y Jujuy.</dd></div>
+        <div><dt>Agencia de turismo habilitada</dt> <dd>La reserva se hace directamente con nosotros.</dd></div>
+        <div><dt>Habilitación CNRT N.º&nbsp;60284</dt> <dd>De la Comisión Nacional de Regulación del Transporte, para viajes entre provincias.</dd></div>
+        <div><dt>Habilitación AMT</dt> <dd>De la Autoridad Metropolitana de Transporte, para viajes dentro de Salta.</dd></div>
+        <div><dt>Seguro de pasajeros vigente</dt></div>
+        <div><dt>Choferes profesionales</dt> <dd>Con licencia habilitante, examen psicofísico y ART al día.</dd></div>
+      </dl>
+      <p class="confianza__google"><span><a href="https://www.google.com/maps?cid=13700114490953273065" target="_blank" rel="noopener"><b>Reseñas en Google</b></a>: 4,9 de 5</span></p>
+      <!-- /GENERADO:CONFIANZA -->
+    </div>
+  </div></section>
+
+  <!-- Alturas y distancias del plegado «El camino y la altura»: las mismas
+       fuentes que la gemela inglesa (argentina.travel) y las páginas de ruta. -->
+  <section class="ancho preparar" id="preguntas" aria-labelledby="preguntas-t">
+    <div>
+      <h2 class="t-seccion" id="preguntas-t">Para preparar el viaje</h2>
+      <p class="preparar__mas">¿Tiene otra pregunta? Escríbanos.</p>
+      <a class="boton boton--consultar" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    </div>
+    <div>
+      <details class="plegado"><summary>¿Viaja un guía con el grupo?</summary><div class="plegado__cuerpo">
+        <p>El grupo viaja con un chofer profesional que conoce el camino y cuida el viaje, y con paradas a su elección. Si quiere sumar un guía de turismo habilitado, para todo el recorrido o para un lugar en particular, lo coordinamos: indíquelo al consultar. Según el viaje, el guía es el mismo chofer o una persona que va con él.</p>
+      </div></details>
+      <details class="plegado"><summary>¿En qué vehículo vamos a viajar?</summary><div class="plegado__cuerpo">
+        <p>De 1 a 4 personas, en camioneta 4x4. De 5 a 19, en una combi de 19+1 plazas: 19 pasajeros y el chofer. Para el ripio y la Puna, el vehículo va preparado para esos caminos. Para grupos más grandes, coordinamos más de un vehículo, para que viajen juntos.</p>
+      </div></details>
+      <details class="plegado"><summary>¿Pueden buscarnos en el aeropuerto de Salta?</summary><div class="plegado__cuerpo">
+        <p>Sí. Los traslados desde y hacia el aeropuerto Martín Miguel de Güemes y los hoteles son parte de lo que hacemos, en los dos sentidos, y también directo a Cafayate, a Purmamarca o a la Quebrada. Envíenos el número de vuelo, la fecha, la hora, cuántos viajan y si llevan equipaje grande.</p>
+      </div></details>
+      <details class="plegado"><summary>¿Cómo se calcula el precio?</summary><div class="plegado__cuerpo">
+        <p>El precio depende de la ruta, las fechas y la cantidad de personas. Con esos datos, la cotización se envía por escrito.</p>
+      </div></details>
+      <details class="plegado"><summary>¿Hasta qué altura se sube?</summary><div class="plegado__cuerpo">
+        <p>Las Salinas Grandes están a unos 3.450 m y el camino sube a más de 4.000 m. San Antonio de los Cobres está a unos 3.775 m. Casi todos sienten la altura el primer día. Subimos despacio, paramos y, si alguien no se siente bien, volvemos. En las páginas de <a href="/salinas-grandes-desde-salta.html">Salinas Grandes</a> y de la <a href="/traslado-salta-purmamarca-tilcara-humahuaca.html">Quebrada de Humahuaca</a> están las recomendaciones de los CDC para viajar en altura.</p>
+      </div></details>
+      <details class="plegado"><summary>¿Con cuánta anticipación conviene consultar?</summary><div class="plegado__cuerpo">
+        <p>Apenas tenga las fechas. Algunas semanas se completan con meses de anticipación y otras quedan libres, así que envíenos las fechas que está considerando y le decimos qué hay disponible.</p>
+      </div></details>
+      <details class="plegado"><summary>¿Reciben a viajeros de otros países?</summary><div class="plegado__cuerpo">
+        <p>Sí. Los choferes hablan castellano. Si prefiere un chofer que hable inglés, pídalo al consultar y le decimos si hay uno disponible para esa fecha. Los mensajes en inglés se responden en inglés por correo o WhatsApp.</p>
+      </div></details>
+      <details class="plegado" id="detalles"><summary>El camino y la altura de cada viaje</summary><div class="plegado__cuerpo">
+        <dl>
+          <dt>Aeropuerto de Salta</dt><dd>Corto y asfaltado. Necesitamos el número de vuelo, la fecha y la hora.</dd>
+          <dt>Cafayate</dt><dd>Asfalto todo el camino por la ruta 68. Día completo con paradas en la Quebrada de las Conchas, o solo ida como traslado.</dd>
+          <dt>Cachi</dt><dd>Camino de montaña con la subida larga de la Cuesta del Obispo y unos 15 km de ripio.</dd>
+          <dt>Purmamarca, Tilcara y Humahuaca</dt><dd>Asfalto, en Jujuy: unos 188 km y 2 h 50 min hasta Purmamarca y unos 250 km hasta Humahuaca (estimación de Google Maps). Al mirador del Hornocal se sube por ripio desde Humahuaca.</dd>
+          <dt>Salinas Grandes</dt><dd>El salar está a unos 3.450 m y el camino sube a unos 4.170 m. Por Purmamarca son unos 255 km desde Salta (estimación de Google Maps). El vehículo va preparado para la altura y la subida se hace sin apuro.</dd>
+          <dt>San Antonio de los Cobres y la Puna</dt><dd>El pueblo está a unos 3.775 m. Día completo desde Salta, o el comienzo de un viaje más largo por la Puna.</dd>
+          <dt>Iruya</dt><dd>Ripio, altura y camino lento. Funciona mejor en dos días que en uno.</dd>
+        </dl>
+      </div></details>
+      <details class="plegado" id="eventos"><summary>Grupos y eventos</summary><div class="plegado__cuerpo">
+        <p>Además de los circuitos, llevamos grupos a eventos con la misma combi y el mismo chofer de ida y de vuelta.</p>
+        <ul>
+          <li><a href="/charter-recitales.html">Combis a recitales y festivales</a></li>
+          <li><a href="/peregrinaciones-eventos.html">Peregrinaciones, casamientos y encuentros familiares</a></li>
+          <li><a href="/clubes-deportivos.html">Clubes y delegaciones deportivas</a></li>
+          <li><a href="/viajes-de-estudio.html">Viajes de estudio para colegios y universidades</a></li>
+          <li><a href="/golf-torneos.html">Delegaciones a torneos de golf</a></li>
+        </ul>
+      </div></details>
+      <details class="plegado" id="agencias"><summary>Para agencias de turismo y hoteles</summary><div class="plegado__cuerpo">
+        <p>Somos agencia de turismo habilitada y trabajamos con otras agencias desde hace años: conocemos los tiempos de un receptivo, las paradas que valen la pena y lo que significa cumplir el horario. Operamos todo el año y no solo en temporada, y facturamos A con el CUIT 30-71146774-9.</p>
+        <p>Si su agencia arma programas en Salta o Jujuy y necesita vehículos con chofer para la temporada, escríbanos y coordinamos los horarios. Cómo trabajamos en nombre de su agencia o de su hotel, y cómo cotizamos: <a href="/agencias-y-hoteles.html">transporte para agencias y hoteles</a>.</p>
+        <p>Si busca una camioneta 4x4 con chofer, vea <a href="/alquiler-4x4.html">camionetas 4x4 con chofer</a>.</p>
+        <p><a class="boton boton--consultar" data-prefill="agencia" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quisiera%20consultar%20traslados%20para%20mi%20agencia%0AAgencia%3A%20%0AServicios%20que%20necesitan%3A%20%0ATemporada%20o%20fechas%3A%20" target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar por WhatsApp</a></p>
+      </div></details>
     </div>
   </section>
-
-  <!-- Eventos y ocasiones: cada viaje en grupo a un evento tiene su página
-       propia, y esta es la página desde la que un grupo llega a ellas. Antes
-       turismo sólo enlazaba a la portada y a su gemela inglesa (análisis del
-       10/10, ítem 8). Va en "alt" y la sección de comida pasa a fondo blanco
-       para que las bandas sigan alternando. -->
-  <section class="block alt" id="eventos">
-    <div class="wrap">
-      <p class="kicker">Eventos y ocasiones</p>
-      <h2>Cuando el grupo viaja por un evento</h2>
-      <p class="sub">Además de los circuitos, llevamos grupos a eventos con la misma combi y el mismo chofer de ida y de vuelta. Cada caso tiene su página:</p>
-      <ul class="como-viajamos">
-        <li><a href="/charter-recitales.html">Combis a recitales y festivales</a></li>
-        <li><a href="/peregrinaciones-eventos.html">Peregrinaciones, casamientos y encuentros familiares</a></li>
-        <li><a href="/clubes-deportivos.html">Clubes y delegaciones deportivas</a></li>
-        <li><a href="/viajes-de-estudio.html">Viajes de estudio para colegios y universidades</a></li>
-        <li><a href="/golf-torneos.html">Delegaciones a torneos de golf</a></li>
-      </ul>
-    </div>
-  </section>
-
 
   <!-- GENERADO:CIERRE — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
-  <section class="block cta-final">
-    <div class="wrap">
-      <picture><source type="image/avif" srcset="/assets/logo-insignia-web.avif 340w" sizes="132px"><img src="/assets/logo-insignia-web.webp" srcset="/assets/logo-insignia-web.webp 340w" alt="" width="340" height="340" loading="lazy" sizes="132px" decoding="async"></picture>
-      <h2>¿Armamos el próximo viaje?</h2>
-      <p>Cuéntenos el destino, las fechas, dónde empieza y termina el viaje, cuántas personas viajan y un nombre de contacto. Con eso le enviamos la cotización.</p>
-      <div class="cta-botones">
-        <a class="btn btn-wa" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn btn-ghost" href="mailto:transporte@lausof.com?subject=Pedido%20de%20cotizaci%C3%B3n%20%E2%80%94%20turismo%20en%20Salta%20y%20Jujuy&amp;body=Destino%20o%20excursi%C3%B3n%3A%0D%0AFecha%3A%0D%0APasajeros%3A%0D%0ALugar%20de%20salida%3A%0D%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%0D%0A"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.24l-8 4.76-8-4.76V6l8 4.75L20 6v2.24z"/></svg>Cotizar por correo</a>
+  <section class="block cta-final" id="contacto">
+    <div class="wrap"><div class="cierre-caja">
+      <div class="cierre-texto">
+        <h2>¿Armamos el próximo viaje?</h2>
+        <p>Cuéntenos el destino, las fechas y cuántas personas viajan.</p>
+        <div class="cta-botones">
+          <a class="btn btn-wa" href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+5493875269009"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>387 526-9009</a>
+        </div>
+        <p><a href="mailto:transporte@lausof.com?subject=Pedido%20de%20cotizaci%C3%B3n%20%E2%80%94%20turismo%20en%20Salta%20y%20Jujuy&amp;body=Destino%20o%20excursi%C3%B3n%3A%0D%0AFecha%3A%0D%0APasajeros%3A%0D%0ALugar%20de%20salida%3A%0D%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%0D%0A">transporte@lausof.com</a></p>
       </div>
-    </div>
+      <div class="cierre-foto" data-fotos-cerca><picture><source type="image/avif" srcset="/assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1-400w.avif 400w, /assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1-560w.avif 560w, /assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1.avif 725w" sizes="(max-width: 880px) 94vw, 520px"><img src="/assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1.webp" srcset="/assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1-400w.webp 400w, /assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1-560w.webp 560w, /assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1.webp 725w" sizes="(max-width: 880px) 94vw, 520px" width="725" height="1599" alt="Vicuñas en una ladera de la Puna" loading="lazy" decoding="async"></picture></div>
+    </div></div>
   </section>
   <!-- /GENERADO:CIERRE -->
 </main>
 
-<footer class="site" id="contacto">
+<footer class="site">
   <!-- GENERADO:CONTACTO — no editar a mano: editar scripts/bloques.mjs (o empresa.mjs, bloques-datos.mjs) y correr `node scripts/bloques.mjs` -->
-  <div class="wrap foot-grid">
-    <div>
-      <p>Transporte y logística en Salta y el norte argentino.<br>Junín 1334 / Siria 1333 — Salta Capital (4400)</p>
-      <p>Instagram <a href="https://www.instagram.com/lausofsrl" target="_blank" rel="noopener">@lausofsrl</a> · Facebook <a href="https://www.facebook.com/lausoftransportes" target="_blank" rel="noopener">@lausoftransportes</a></p>
-      <p><a href="/en/tours-and-transfers.html" hreflang="en" lang="en">English</a> · <a href="/pt/passeios-e-traslados.html" hreflang="pt" lang="pt-BR">Português</a></p>
-      <p><a href="/flota-en-venta.html">Flota en venta →</a></p>
-      <!-- GENERADO:CRUCE — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
-      <p><a href="/empresas-y-mineria.html">Empresas y minería →</a></p>
-      <!-- /GENERADO:CRUCE -->
+  <div class="wrap pie-principal">
+    <div class="pie-marca"><picture><source type="image/avif" srcset="/assets/logo-insignia-web.avif 340w" sizes="104px"><img src="/assets/logo-insignia-web.webp" srcset="/assets/logo-insignia-web.webp 340w" sizes="104px" width="340" height="340" alt="" loading="lazy" decoding="async"></picture><p>Empresa familiar de transporte y logística. Junín 1334 / Siria 1333, Salta Capital (4400).</p></div>
+    <!-- GENERADO:PIE — no editar a mano: editar scripts/menu.mjs y correr `node scripts/bloques.mjs` -->
+    <div><b>Turismo y traslados</b><ul><li><a href="/turismo.html#circuitos">Excursiones y traslados</a></li><li><a href="/viajes-internacionales.html">Chile y Bolivia</a></li><li><a href="/feriados-fines-de-semana-largos.html">Feriados y fiestas</a></li><li><a href="/turismo.html#eventos">Grupos y eventos</a></li><li><a href="/agencias-y-hoteles.html">Agencias y hoteles</a></li><li><a href="/alquiler-4x4.html#viajeros">4x4 con chofer</a></li><li><a href="/traslado-aeropuerto-salta.html">Aeropuerto</a></li></ul></div>
+    <div><b>Empresas y minería</b><ul><li><a href="/transporte-de-personal.html">Transporte de personal</a></li><li><a href="/transporte-de-personal-obras-de-litio.html">Obras de litio</a></li><li><a href="/logistica-minera.html">Logística minera</a></li><li><a href="/traslados-empresas.html">Traslados corporativos</a></li><li><a href="/cargas-refrigeradas.html">Cargas refrigeradas</a></li><li><a href="/deposito-galpon.html">Depósito y cámara de frío</a></li></ul>
+          <!-- GENERADO:CRUCE — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
+        <p><a href="/empresas-y-mineria.html">Ver todo</a></p>
+        <!-- /GENERADO:CRUCE -->
     </div>
+    <!-- /GENERADO:PIE -->
     <div>
-      <b>Teléfono</b>
+      <b>Contacto</b>
       <ul>
-        <li><a href="tel:+5493875269009">387 526-9009</a> — llamadas y <a href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
-      </ul>
-    </div>
-    <div>
-      <b>Correo</b>
-      <ul>
+        <li><a href="tel:+5493875269009">387 526-9009</a></li>
+        <li><a href="https://wa.me/5493875269009?text=Hola%20Lausof%2C%20quiero%20consultar%20disponibilidad%20para%20turismo%0ADestino%20o%20excursi%C3%B3n%3A%20%0AFecha%3A%20%0APasajeros%3A%20%0ALugar%20de%20salida%3A%20%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:transporte@lausof.com?subject=Pedido%20de%20cotizaci%C3%B3n%20%E2%80%94%20turismo%20en%20Salta%20y%20Jujuy&amp;body=Destino%20o%20excursi%C3%B3n%3A%0D%0AFecha%3A%0D%0APasajeros%3A%0D%0ALugar%20de%20salida%3A%0D%0ASolo%20ida%20o%20ida%20y%20vuelta%3A%0D%0A">transporte@lausof.com</a></li>
+        <li><a href="https://www.instagram.com/lausofsrl" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/lausoftransportes" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="/galeria.html">Galería</a></li>
+        <li><a href="/flota-en-venta.html">Flota en venta</a></li>
       </ul>
     </div>
   </div>
   <!-- /GENERADO:CONTACTO -->
-  <div class="wrap proveedores">
-    <!-- GENERADO:FACTURACION — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
-    <b>Datos de facturación</b>
-    <ul>
-      <li>Razón social: Lausof S.R.L.</li>
-      <li>CUIT: 30-71146774-9</li>
-      <li>Emitimos factura A o B.</li>
-    </ul>
-    <!-- /GENERADO:FACTURACION -->
-  </div>
-
   <div class="wrap legal">
     <!-- GENERADO:LEGAL — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->
     <p class="legal-enlaces"><a href="/privacidad.html">Privacidad</a></p>
-    <span>© Lausof SRL · CUIT 30-71146774-9 · Salta Capital, Argentina</span>
-    <span>Empresa familiar de transporte y logística · Noroeste argentino</span>
+    <span>Lausof S.R.L. · CUIT 30-71146774-9 · Emitimos factura A o B</span>
     <!-- /GENERADO:LEGAL -->
   </div>
 </footer>

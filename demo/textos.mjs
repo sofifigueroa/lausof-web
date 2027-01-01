@@ -54,10 +54,7 @@ export const RESPUESTA_PRECIO = {
 export const FAQ_PRECIO = {
   'alquiler-combi-con-chofer-salta.html': 'precio',
   'traslado-aeropuerto-salta.html': 'precio',
-  'traslado-salta-cachi.html': 'precio',
-  'traslado-salta-cafayate.html': 'precio',
   'traslado-salta-jujuy.html': 'precio',
-  'traslado-salta-san-pedro-de-atacama.html': 'precio',
   'traslado-salta-uyuni.html': 'precio',
   'feriados-fines-de-semana-largos.html': 'evento',
   'traslado-carnaval-quebrada-de-humahuaca.html': 'evento',

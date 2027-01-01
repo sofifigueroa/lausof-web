@@ -2,14 +2,15 @@
 // (plan SEO 03/11/2026, §3 #1: las páginas de ruta y de eventos inician el
 // 47 % de los contactos, y toda agencia que gana muestra su cantidad de
 // reseñas). Se permite UN renglón: el enlace simple al perfil real, con el
-// puntaje y la cantidad que Google muestra en público y la fecha de lectura.
+// puntaje que Google muestra en público. En español, sin la fecha y sin la
+// cantidad mientras no pase de 50.
 // Lo que sigue vedado (BUILD-BRIEF): reseñas inventadas o citadas, puntajes
 // que no sean los de Google, y cualquier marcado de reseñas en el JSON-LD.
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { paginas, sinComentarios, RESENAS, RENGLON_RESENAS, sinEnlaceResenas } = require('./util.js');
+const { conPlantilla, paginas, sinComentarios, RESENAS, RENGLON_RESENAS, sinEnlaceResenas } = require('./util.js');
 
 // Páginas de ruta y de eventos, por nombre: una página nueva de ruta o de
 // evento entra sola.
@@ -30,10 +31,13 @@ test('la lista de páginas de ruta y de eventos no quedó vacía', () => {
 
 for (const nombre of conEnlace) {
   test(`${nombre}: enlaza las reseñas de Google una vez, en la franja junto a los botones`, () => {
-    const html = sinComentarios(paginas[nombre]);
+    const html0 = paginas[nombre];
+    const html = sinComentarios(html0);
     const renglones = html.match(RENGLON_RESENAS) || [];
     assert.strictEqual(renglones.length, 1, 'se espera un solo renglón de reseñas, con el formato aprobado');
     assert.strictEqual(html.split(`href="${RESENAS}"`).length - 1, 1, 'el perfil de Google se enlaza más de una vez');
+    // En la página de un viaje, bajo la lista de confianza.
+    if (conPlantilla(html0)) { assert.match(html, /<p class="confianza__google"><span><a href/); return; }
     // En la franja de habilitaciones, que va inmediatamente debajo de los
     // botones del encabezado.
     const franja = html.match(/<div class="certs"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/);
@@ -57,14 +61,14 @@ for (const [nombre, html] of Object.entries(paginas)) {
   });
 }
 
-test('el puntaje y la cantidad son los mismos en todas las páginas', () => {
+test('el puntaje es el mismo en todas las páginas; en español, sin cantidad ni fecha', () => {
   const valores = new Set();
   for (const html of Object.values(paginas)) {
     for (const r of html.match(RENGLON_RESENAS) || []) {
-      valores.add(r.replace(/.*<\/a>(?:: |<\/b>)/, '').replace(/<\/(?:span|li)>$/, '').replace('4.9 out of 5 from 9 reviews (November 3, 2026)', '4,9 de 5, con 9 reseñas (03/11/2026)').replace('4,9 de 5, com 9 avaliações (03/11/2026)', '4,9 de 5, con 9 reseñas (03/11/2026)'));
+      valores.add(r.replace(/.*<\/a>(?:: |<\/b>)/, '').replace(/<\/(?:span|li)>$/, '').replace('4.9 out of 5 from 9 reviews (November 3, 2026)', '4,9 de 5').replace('4,9 de 5, com 9 avaliações (03/11/2026)', '4,9 de 5'));
     }
   }
-  assert.deepStrictEqual([...valores], ['4,9 de 5, con 9 reseñas (03/11/2026)']);
+  assert.deepStrictEqual([...valores], ['4,9 de 5']);
 });
 
 test('ninguna página marca reseñas ni puntajes en el JSON-LD', () => {

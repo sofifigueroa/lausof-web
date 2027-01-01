@@ -24,7 +24,7 @@ lausof-web/
     ├── *.webp                    # fotos del sitio (calidad 80; el JPEG original queda al lado)
     ├── *-400w.webp, *.avif, …    # variantes generadas por scripts/imagenes.mjs (no se editan a mano)
     ├── *.jpg                     # originales, fuente de futuros recortes; el HTML no los usa
-    ├── og-combi-dique.jpg / og-flota-v2.jpg  # 1200×630 para las previews de WhatsApp/Facebook (og:image va SIEMPRE en JPEG: los scrapers no toman bien WebP)
+    ├── og-combi-dique-v2.jpg / og-flota-v3.jpg  # 1200×630 para las previews de WhatsApp/Facebook (og:image va SIEMPRE en JPEG: los scrapers no toman bien WebP)
     ├── favicon-96.png            # favicon liviano
     ├── apple-touch-icon.png      # 180×180 sobre fondo blanco
     ├── logo-horizontal.png       # original
@@ -56,6 +56,19 @@ lausof-web/
   y se anota en `en_uso` de `assets/fotos/biblioteca.json` (archivo, si se ve un
   vehículo, fecha y `sha256`). `tests/biblioteca.test.js` corta si una página
   usa una foto que no está anotada o que cambió después de revisada.
+- **El retoque ocupa sólo la patente**. Nunca un borrón sobre el frente del vehículo: se saca de la foto original
+  y la patente queda lisa, con su color, su marco y su ángulo, sin caracteres. Una
+  patente que no se lee (barro, lejos) no se toca. Los originales y las medidas de
+  cada retoque quedan **fuera del repo, que es público**. Ese día se rehicieron 58
+  fotos con nombre nuevo: la lista es `RENOMBRADAS` en `scripts/fotos-renombradas.mjs`.
+  Después de unir una rama que todavía nombre una foto vieja, correr
+  `node scripts/fotos-renombradas.mjs`: cambia las referencias en los tres idiomas,
+  borra lo viejo y arma recortes, variantes y sitemap (`tests/fotos-renombradas.test.js`).
+- **Personas: primero recortar.** Si una persona desconocida se reconoce, se la saca
+  del cuadro recortando; si no se puede, un desenfoque chico y suave sobre la cara,
+  nunca un rectángulo sobre el cuerpo. Una foto recortada lleva nombre nuevo y su
+  medida en `MEDIDAS` del mismo script, que corrige `width`/`height` en las páginas
+  (Purmamarca, 31/12/2026: 1280×960 → 1280×732).
 
 ## Fotos responsive (AVIF + WebP en varios anchos)
 
@@ -181,11 +194,11 @@ su nota del 05/11 sobre autoplay o manual por lugar; textos en 4-textos.md §2).
   con el mouse y el foco, nada en teléfonos ni con movimiento reducido, y se
   cambia el test para exigir ese control.
 - **Página de flota** (`galeria.html`): un bloque por tipo de unidad, con el
-  nombre, el orden y el texto de la tabla «Qué podemos mover» de la portada
+  nombre, el orden y el texto de «Qué podemos mover» de la portada
   (el test los compara). Hasta 5 fotos por tipo, elegidas a mano; ninguna
   página muestra todas las fotos que hay. Un tipo sin foto propia y limpia va
   sin galería, sin «próximamente».
-- **Techos de fotos por página** (`tests/galeria.test.js`): portadas 5, hubs 7,
+- **Techos de fotos por página** (`tests/galeria.test.js`): portada en español 9, las otras dos 5, hubs 7,
   páginas de servicio y de ruta 6 (encabezado + una galería de ≤5), flota ≤5
   por tipo. `golf-torneos.html` es la única excepción fechada (caras sin
   permiso, fase 2) y sólo puede bajar.
@@ -210,23 +223,23 @@ su nota del 05/11 sobre autoplay o manual por lugar; textos en 4-textos.md §2).
   protocolo de DevTools, sin dependencias. En la PC de pruebas va por el gate:
   `~/.lausof-fleet/remote-gate.sh --no-db --require-clean <worktree> -- node scripts/galeria-navegador.mjs`.
 - **Patentes de la fase 1**, difuminadas en `.jpg`, `.webp` y variantes:
-  `refrigerados-3-interior-v2`, `refrigerados-4-trasera-v2`, `pasajeros-4-ruta-v2`,
-  `4x4-1-salinas-v2`, `4x4-3-cerros-v2`, `pasajeros-3-taller-v2`, `pasajeros-5-flota-v2`
-  y `galeria/lausof-salinasgrandes-combis-v2`. Las variantes se rehicieron con
+  `refrigerados-3-interior-v3`, `refrigerados-4-trasera-v3`, `pasajeros-4-ruta-v3`,
+  `4x4-1-salinas-v3`, `4x4-3-cerros-v3`, `pasajeros-3-taller-v3`, `pasajeros-5-flota-v3`
+  y `galeria/lausof-salinasgrandes-combis-v3`. Las variantes se rehicieron con
   los mismos parámetros de `scripts/imagenes.mjs`, que no regenera lo que ya
   existe. El 28/12/2026 se sumaron, con el mismo método,
-  `galeria/lausof-pasajeros-combi-cafayate-v2` (12 páginas) y su vista previa
-  `eventos/og-serenata-cafayate-v2.jpg`; y el mismo día las últimas 15 en uso con
-  patente legible (25 páginas), todas a `-v2`: `cargas-5-flota`, `mineria-personal`,
+  `galeria/lausof-pasajeros-combi-cafayate-v3` (12 páginas) y su vista previa
+  `eventos/og-serenata-cafayate-v3.jpg`; y el mismo día las últimas 15 en uso con
+  patente legible (25 páginas), todas a `-v2` (hoy `-v3`): `cargas-5-flota`, `mineria-personal`,
   `nosotros-flota-mixta-lausof`, `charter/charter-1-hornocal`,
   `clubes/clubes-minibus-nieve-lausof`, `clubes/clubes-minibus-ruta-noa-lausof`,
   `galeria/lausof-combis-vehiculos-turismo-salta`, `galeria/lausof-minibus-nieve`,
   `unidades/sprinter-2019`, `unidades/amarok-v6-2023` y las vistas previas
   `og-flota`, `og-mineria`, `og-charter`, `og-clubes` y `og-empresas`. También el 28/12, las cinco
-  que se leían en parte (13 páginas): `charter/charter-3-minibus-v2`,
-  `clubes/clubes-minibus-delegaciones-lausof-v2`, `personal/personal-1-lacaldera-v2` y
-  las vistas previas `og-alquiler-4x4-v2` y `og-producciones-v2`, que ahora salen de
-  `4x4-1-salinas-v2`, ya difuminada (`charter-3-minibus` y la de clubes son la misma foto).
+  que se leían en parte (13 páginas): `charter/charter-3-minibus-v3`,
+  `clubes/clubes-minibus-delegaciones-lausof-v3`, `personal/personal-1-lacaldera-v3` y
+  las vistas previas `og-alquiler-4x4-v3` y `og-producciones-v3`, que ahora salen de
+  `4x4-1-salinas-v3` (`charter-3-minibus` y la de clubes son la misma foto).
 - **Una foto que cambia, cambia de nombre.** `/assets/*` se sirve un año como
   `immutable` (`_headers`): si se reescriben los bytes de un archivo con el
   mismo nombre, quien ya lo vio sigue viendo el viejo. Al difuminar o
@@ -261,8 +274,8 @@ las patentes difuminadas. Cada una se revisó a tamaño completo antes de entrar
   cargas refrigeradas ES/EN; la tira de Salinas Grandes ES/EN/PT; la foto de
   autoelevadores. Además, dos fotos con insignia salieron por su gemela limpia
   que ya estaba en el repo: `galeria/lausof-4x4-salinasgrandes` →
-  `4x4-1-salinas-v2` y `galeria/lausof-combi-ruta40-cachi-cafayate` →
-  `pasajeros-4-ruta-v2`.
+  `4x4-1-salinas-v3` y `galeria/lausof-combi-ruta40-cachi-cafayate` →
+  `pasajeros-4-ruta-v3`.
 - **Lote 2 (06/11/2026):** Lautaro aprobó 64; entran al repo sólo las 8 que
   van en una página (las demás quedan en la biblioteca de Drive y en
   `web/imagenes-2026-11-05/curaduria-2/`; tabla de lugares y motivos en
@@ -271,7 +284,7 @@ las patentes difuminadas. Cada una se revisó a tamaño completo antes de entrar
   la Amarok en ripio de altura (F0042), y `turismo/purmamarca-cerro-siete-colores-lausof`
   de 20 de sus 23 → Purmamarca y el cerro de los Siete Colores (F0083; queda
   en peregrinaciones y en la tarjeta de Uyuni de viajes internacionales ES/EN,
-  donde la vieja muestra las combis y la nueva sería sólo paisaje). `4x4-3-cerros-v2` (insignia)
+  donde la vieja muestra las combis y la nueva sería sólo paisaje). `4x4-3-cerros-v3` (insignia)
   → la camioneta con baliza (F0254). `refrigerados-1-lateral` (722 px) → el
   mismo Iveco de costado a 1280 px (F0183), en las portadas y producciones. La
   página de flota suma la galería del camión 4x4 refrigerado (F0193, F0145,
@@ -564,7 +577,7 @@ y la parte 4x4 de `tests/alquiler-mineria.test.js`.
 - **Pendiente fuera del código:** el logo (`logo-horizontal*`) todavía dice
   "Pasajeros | Cargas | Remolques" en la imagen (el `alt` ya es "Transportes
   Lausof"). Hace falta una versión nueva. (`og-portada.jpg`, con los camiones
-  pintados con "Auxilio mecánico", se reemplazó por `og-combi-dique.jpg` en v10
+  pintados con "Auxilio mecánico", se reemplazó por `og-combi-dique-v2.jpg` en v10
   y se borró del repo el 09/11/2026.)
 
 ## Mensajes pre-armados de WhatsApp y correo
@@ -645,7 +658,7 @@ y `3a-wireframes/`, textos `4-textos.md`, decisiones `DECISION-2026-11-05.md`).
   `/js/menu.js` sólo cierra lo abierto al tocar afuera, con Escape o al elegir
   un enlace. En el teléfono (≤880 px) el idioma se ve como código (ES, EN, PT)
   para que entre el botón «Menú».
-- **Portadas**: un H1 sólo de transporte de pasajeros y las tres líneas como
+- **Portadas en inglés y portugués** (la española: «Páginas principales»): un H1 sólo de transporte de pasajeros y las tres líneas como
   tres puertas en la primera pantalla (1440×900 y 390 px), con la barra de
   afirmaciones debajo. El texto nuevo va en registro impersonal (las páginas
   viejas siguen en voseo, decisión d). Lo vigila `tests/portadas.test.js`.
@@ -792,10 +805,92 @@ node scripts/viaje.mjs --comprobar  # sale con 1 si algo no coincide
 - **La vitrina**: el bloque es una sección hermana; en 4x4 queda antes de
   `#para-quien`, y el segundo bloque de la vitrina sigue después de esa sección.
 
+## Páginas principales (01/01/2027)
+
+El diseño nuevo de turismo y de la portada en español. Una página lo
+lleva si está en `PRINCIPALES` (`scripts/menu.mjs`): carga
+`css/principal.css` después de `styles.css`, `js/principal.js` y, si dibuja
+recorridos, `js/mapas.js`. Lo propio de cada una va en su hoja
+(`css/turismo-lista.css`, `css/portada.css`). Las demás páginas no cambian, ni las
+portadas en inglés y portugués.
+
+```bash
+node scripts/lista.mjs              # escribe las tarjetas de la zona LISTA; después: imagenes y versiones
+node scripts/lista.mjs --comprobar  # sale con 1 si algo no coincide
+```
+
+- **Las tarjetas** salen de `scripts/lista-datos.mjs`, un renglón por viaje
+  con la clave del catálogo. La zona dice cuáles van y cómo:
+  `<!-- GENERADO:LISTA grilla cafayate.ancha.grande hornocal -->`. Lo que una
+  tarjeta cambia en la portada (foto, línea, mapa) está en `EN_PORTADA`.
+- **La primera pantalla en el teléfono**: la foto de arriba y la primera tarjeta
+  de turismo (clase `primera` de la zona) se piden con el HTML; las demás esperan a
+  `js/fotos-cerca.js`. Su `sizes` dice menos de lo que mide la foto en pantallas de
+  hasta 480 px, a propósito: baja la de 640 px, la mitad de bytes.
+- **Las reseñas citadas** de la portada están en `CITAS_PORTADA` (`empresa.mjs`).
+- **El Carnaval** (`#carnaval` de la portada) no está en el catálogo: se escribe
+  a mano en `index.html` y siempre se consulta. Pasada la fecha, se cambia o se saca.
+- **Lo generado que cambia en una principal**: el cierre (con `foto` en
+  `bloques-datos.mjs`, o sin foto y pegado al pie), el pie de cuatro columnas, la confianza
+  (`CONFIANZA_PRINCIPAL` y `CONFIANZA_PORTADA` en `empresa.mjs`) y la línea legal.
+- **Sin JavaScript** se ven todos los viajes y cada «Consultar» abre WhatsApp
+  con el viaje escrito. `js/principal.js` suma personas, fecha y filtros.
+- **Precios**: en www, ninguno. En la copia, `scripts/tienda.mjs` pasa a la
+  página la lista de sus viajes y `js/tienda.js` pone en cada tarjeta un solo
+  precio y «Reservar», leídos del catálogo en vivo. Si no responde, queda
+  «Consultar». Los textos que cambian con precio están en `UNIDADES`
+  (`tienda-mapa.mjs`); los que llevan `true` prometen precio o reserva y, si el
+  catálogo no responde, vuelven a los de www.
+- **Reglas de texto**, para toda página en español con este
+  diseño: sin «con chofer» en los títulos grandes; sin aclarar quién atiende el
+  teléfono; el puntaje de Google sin fecha y sin cantidad hasta pasar de 50; sin
+  comparar Compartido con Privado; ningún otro medio de transporte ni otro operador («Cómo ir
+  de Salta a…» se contesta con el camino y nuestras formas de viajar, `comoIr` en
+  `scripts/viajes/comunes.mjs`); y el guía puede ser el mismo chofer o ir con él. Las
+  vigila el final de `tests/registro.test.js`; una página que entra en `PRINCIPALES`
+  se revisa sola.
+- **Tests**: `tests/principal.test.js` (reglas y tarjetas),
+  `tests/portadas.test.js` (bloques y textos de la portada) y el final de
+  `tests/tienda-dom.test.js` (la página en los dos estados; necesita jsdom).
+
+### Las páginas de un viaje
+
+Cafayate, Salinas Grandes, Quebrada, Cachi, San Antonio y San Pedro salen de una
+sola plantilla: `scripts/viajes.mjs` escribe todo el `<main>` (zona PLANTILLA)
+con los datos de `scripts/viajes/<viaje>.mjs`. Lo que se repite está en
+`comunes.mjs`; los mapas, en `scripts/viajes-mapa.mjs`.
+
+```bash
+node scripts/viajes.mjs              # escribe las seis; después: acciones, imagenes y versiones
+node scripts/viajes.mjs --comprobar  # sale con 1 si algo no coincide
+```
+
+- **Un viaje nuevo**: los pasos están arriba de `scripts/viajes.mjs`.
+- **Elegir** (cómo viajar, personas, fecha) es `js/viaje.js`: muestra lo de esa
+  elección y la pone en el WhatsApp. Cada forma tiene su ancla
+  (`#solo-ida`, `#hornocal`). Sin JavaScript se lee todo, con el nombre de cada una.
+- **Los dos estados**: los datos son una función de `si`, verdadero sólo en la
+  copia. En www no hay precio, «Reservar» ni «Compartido»; en la copia salen del
+  catálogo en vivo, y si no responde queda WhatsApp.
+- **La foto principal** declara `sizes` de 70vw en el teléfono, a propósito: baja
+  el archivo de 560 px y no el de 960, y aparece hasta 0,7 s antes. Tiene que ser
+  apaisada: de una vertical se ve sólo una franja (San Antonio usa un recorte).
+- **Las fotos**: `scripts/viajes/fotos.mjs` dice qué fotos lleva la galería de
+  cada viaje, en qué paso va cada una y **qué lugar es**. Una foto entra con el lugar
+  probado; si no se sabe, el epígrafe no lo afirma, y un paso sin foto propia va
+  sin foto. Al entrar se baja una sola; el resto, al acercarse o al abrir la galería.
+  Sin JavaScript la galería es una tira al final de la página.
+- **El mapa** es un SVG escrito en el HTML, con el camino real (`scripts/viajes/geografia.mjs`,
+  OpenStreetMap) sobre el relieve real (`scripts/relieve.py`, SRTM). Qué dibuja cada uno
+  está en `scripts/viajes/mapas.mjs`. La licencia de OpenStreetMap pide el crédito
+  que va debajo: no se saca. Un pin por paso: `pines` y `pasos` van en el mismo orden.
+- **Tests**: `tests/viajes.test.js` (lo que cada página no puede perder y las
+  reglas) y `tests/viajes-dom.test.js` (elegir, en los dos estados; necesita jsdom).
+
 ## Tarjetas de destino (08/11/2026)
 
 Ronda 8 (`~/lausof/web/rondas-2026-11-07/`). Las tarjetas de los hubs
-(`<article class="card circuito">` en turismo ES/EN/PT y viajes
+(`<article class="card circuito">` en turismo EN/PT y viajes
 internacionales ES/EN) siguen el patrón de las tarjetas de Norte Travel:
 foto, una etiqueta corta, el título, una línea y «Ver el viaje a … →» (o
 «Consultar … →» cuando el destino no tiene página, como Iruya).
@@ -852,7 +947,7 @@ Diseño, textos y contratos en `~/lausof/web/demo-reservas-2026-11-06/` (3a, rev
 - **Apagada en producción.** `scripts/entorno.mjs` → `tienda.activa = false`: ninguna página del repo lleva la vitrina ni sus zonas. Se enciende sólo en la copia de la demo: `scripts/demo.mjs armar` (O4) llama a `generarTienda({ raiz, perfil, enlaces })` de `scripts/tienda.mjs` (`enlaces` = los del catálogo, que `armar` pide porque el generador no usa la red), que marca en cada página sus zonas `<!-- GENERADO:TIENDA <nombre> -->` y escribe sólo dentro.
 - **Cómo se ve.** Cada bloque «Precios y reserva» lleva un contador «Personas − 2 +»; cada tarjeta muestra **un** total para esa cantidad, en pesos («Para 1 a 4 personas · ARS {total}», el texto del catálogo tal cual), su neto y la línea por persona (S1). **Sólo pesos** (Lautaro 06/11, D13; 3e §5 A): sin «Ver en», sin «Aprox.», sin nota del cambio; Mercado Pago cobra ARS y el banco de la tarjeta convierte. El vehículo es información («En 4x4 con chofer.»), nunca una elección. Más personas que el vehículo más grande: «Pedir presupuesto» con la cantidad. El hub de turismo tiene un contador para sus seis tarjetas. El HTML trae el contador inerte sobre un esqueleto del mismo alto (la zona de precio, 118 px), así nada se corre al llegar los precios.
 - **Web no guarda, calcula, divide ni convierte precios.** `js/tienda.js` lee `GET {sitio}/api/publico/lausof/catalogo` en el navegador, después del `load` (para no correr el LCP), y elige cuál de los `precio.tramos[]` mostrar según el contador; imprime `total_texto`, `neto_texto` y `por_persona_texto[n]` tal como llegan. Si el catálogo trae `monedas` o `aprox`, se ignoran (`tests/tienda.test.js`, la guardia «sólo pesos»). Tramos con huecos o sin neto: sin montos (falla cerrado). Sin el visto de `js/precios-host.js` no muestra montos. Si el catálogo no responde (o no hay JavaScript, por `<noscript>`), o llega sin montos: el aviso y WhatsApp, también en el hub de turismo, donde las tarjetas siguen. El catálogo se pide con `?idioma=` de la página: nombres y vehículos llegan en ese idioma.
-- **«Reservar»** (y «Pedir presupuesto») va a la dirección que manda el catálogo en `servicios[].reservar` (mismo origen que SITIO), en la misma pestaña, con `pasajeros=<n>&idioma=…&desde=<página>` y sin `moneda`. Con `reservar: null` (así desde el 18/11, pedido de Apacheta: la compra todavía no existe) abre el chat: el WhatsApp de la página con `data-asistente-abrir`; sin chat, WhatsApp. **Web nunca arma una dirección de Apacheta** (`/reservar?servicio=<clave>` o `/cancelar` terminaban en su pantalla de ingreso).
+- **«Reservar»** (y «Pedir presupuesto») va a la dirección que manda el catálogo en `servicios[].reservar` (mismo origen que SITIO), en la misma pestaña, con `pasajeros=<n>&idioma=…&desde=<página>` y sin `moneda`. En un viaje que se vende de las dos formas suma `forma=compartido|privado`, la del precio que se ve (sin ella la página de reserva abre en Compartido), y si el visitante eligió día, `fecha=AAAA-MM-DD`. Con `reservar: null` (así desde el 18/11, pedido de Apacheta: la compra todavía no existe) abre el chat: el WhatsApp de la página con `data-asistente-abrir`; sin chat, WhatsApp. **Web nunca arma una dirección de Apacheta** (`/reservar?servicio=<clave>` o `/cancelar` terminaban en su pantalla de ingreso).
 - **Lo que el chat sabe de la tarjeta** (contrato vitrina → chat v1 de Apacheta, `~/lausof/software/requirements/fleet/handoffs/contrato-vitrina-chat-2411.md` §1, 25/11): cada enlace con `data-asistente-abrir` lleva `data-asistente-v="1"`, `data-asistente-servicio` = la `clave` de ese servicio tal como llega en el catálogo (su `id` si no trae clave; nunca una lista escrita), `data-asistente-pasajeros` = el número del contador, sólo si el bloque muestra el contador (se actualiza en cada cambio: su `boton.js` lee los atributos al hacer clic), y `data-asistente-idioma` = el idioma de la página. Nunca `data-asistente-fecha` (la vitrina no elige día), ni precio, nombre o datos de la persona; `desde` lo pone su `boton.js`. El renglón «¿Otro recorrido?» lleva sólo `v` e `idioma`. Pruebas: `tests/tienda.test.js` y `tests/tienda-dom.test.js` («chat con contexto»).
 - **«Botón de arrepentimiento»** del pie (todas las páginas): a `enlaces.cancelar` del catálogo, que lee `armar`; con `null` (hoy), el pie no lo lleva.
 - **Lo que se recuerda** (en try/catch; si el navegador no deja, 2 personas): las personas en `sessionStorage` `lausof.personas`. Nada más: ni moneda ni `lausof.moneda`.

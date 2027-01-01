@@ -75,6 +75,20 @@ export const EMPRESAS = {
 };
 
 export const PORTADAS = ['index.html', 'en/index.html', 'pt/index.html'];
+/* Las páginas con el diseño del 31/12/2026: cargan css/principal.css y
+   js/principal.js, y su pie es el de cuatro columnas (scripts/bloques.mjs,
+   piePrincipal), con las dos secciones y sin la fila de facturación, que va
+   en la línea legal. Sumar una página acá y correr este script y bloques.mjs. */
+export const PRINCIPALES = [
+  'index.html',
+  'turismo.html',
+  'traslado-salta-cafayate.html',
+  'salinas-grandes-desde-salta.html',
+  'traslado-salta-purmamarca-tilcara-humahuaca.html',
+  'traslado-salta-cachi.html',
+  'traslado-salta-san-antonio-de-los-cobres.html',
+  'traslado-salta-san-pedro-de-atacama.html',
+];
 export const INSTITUCIONAL = ['flota-en-venta.html', 'galeria.html', '404.html', 'en/404.html',
   'privacidad.html', 'en/privacy.html', 'pt/privacidade.html'];
 
@@ -221,6 +235,7 @@ export const PIE_DATOS = {
     titulo: 'Datos de facturación',
     items: ['Razón social: Lausof S.R.L.', `CUIT: ${FICHA.taxID}`, 'Emitimos factura A o B.'],
     legal: [`© Lausof SRL · CUIT ${FICHA.taxID} · Salta Capital, Argentina`, 'Empresa familiar de transporte y logística · Noroeste argentino'],
+    legalPrincipal: [`Lausof S.R.L. · CUIT ${FICHA.taxID} · Emitimos factura A o B`],
     privacidad: ['Privacidad', '/privacidad.html'],
   },
   en: {
@@ -324,6 +339,24 @@ export function zonaPie(pagina) {
   ].map((l) => `  ${l}`).join('\n');
 }
 
+/** Las dos columnas de sección del pie de las PRINCIPALES: turismo entero y lo
+    más pedido de empresas. El enlace a la otra sección (GENERADO:CRUCE) es el
+    «Ver todo» de su columna. La escribe bloques.mjs dentro de CONTACTO. Pura. */
+export function columnasPrincipal(pagina) {
+  const t = MENU[idiomaDe(pagina)];
+  const [personal, cargas] = t.empresas.columnas.map(([, items]) => items);
+  const deEmpresas = [...personal.slice(0, 4), ...cargas.slice(0, 2)];
+  const cruce = zonaCruce(pagina);
+  return [
+    '<!-- GENERADO:PIE — no editar a mano: editar scripts/menu.mjs y correr `node scripts/bloques.mjs` -->',
+    `<div><b>${escapar(t.turismo.titulo)}</b>${lista(t.turismo.items, t)}</div>`,
+    `<div><b>${escapar(t.empresas.titulo)}</b>${lista(deEmpresas, t)}`,
+    cruce || `<p>${enlace([t.verTodo, t.empresas.hub], t)}</p>`,
+    '</div>',
+    '<!-- /GENERADO:PIE -->',
+  ];
+}
+
 /** El enlace del pie al hub de la otra sección (3a §3.4, T2 y B1), o null
     si la página no es de turismo ni de empresas. Pura. */
 export function zonaCruce(pagina) {
@@ -332,7 +365,8 @@ export function zonaCruce(pagina) {
   const t = MENU[idiomaDe(pagina)];
   const otra = t[seccion === 'turismo' ? 'empresas' : 'turismo'];
   // El hub de empresas no existe en portugués: su título ya dice «(em espanhol)».
-  const enlaceOtra = enlace([`${otra.titulo} →`, otra.hub, otra.es], { enEspanol: '' });
+  const texto = PRINCIPALES.includes(pagina) ? t.verTodo : `${otra.titulo} →`;
+  const enlaceOtra = enlace([texto, otra.hub, otra.es], { enEspanol: '' });
   return [
     '<!-- GENERADO:CRUCE — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->',
     `<p>${enlaceOtra}</p>`,
@@ -364,7 +398,7 @@ export function zonaLegal(pagina) {
   return [
     '<!-- GENERADO:LEGAL — no editar a mano: editar scripts/menu.mjs y correr `node scripts/menu.mjs` -->',
     `<p class="legal-enlaces"><a href="${href}"${actual}>${escapar(texto)}</a></p>`,
-    ...d.legal.map((l) => `<span>${escapar(l)}</span>`),
+    ...(PRINCIPALES.includes(pagina) ? d.legalPrincipal : d.legal).map((l) => `<span>${escapar(l)}</span>`),
     '<!-- /GENERADO:LEGAL -->',
   ].map((l) => `    ${l}`).join('\n');
 }
@@ -408,11 +442,12 @@ const SCRIPT_CONTACTO = lineaScript('contacto.js');
 /** La página con el menú, los atributos de <body> y el script al día. Pura e idempotente. */
 export function conMenu(html, pagina) {
   let nuevo = html.replace(/<body\b[^>]*>/, `<body ${atributosBody(pagina).map(([k, v]) => `${k}="${v}"`).join(' ')}>`);
-  if (PORTADAS.includes(pagina)) nuevo = nuevo.replace(ZONA_PIE, () => zonaPie(pagina));
+  if (PORTADAS.includes(pagina) && !PRINCIPALES.includes(pagina)) nuevo = nuevo.replace(ZONA_PIE, () => zonaPie(pagina));
   nuevo = nuevo.replace(FACTURACION, (_, apertura) => `${apertura}\n${zonaFacturacion(pagina)}`);
   nuevo = nuevo.replace(LEGAL, (fila, apertura, cierre) => `${apertura}\n${conTienda(zonaLegal(pagina), fila)}${cierre}`);
-  const cruce = zonaCruce(pagina);
-  nuevo = nuevo.replace(ZONA_CRUCE, '');
+  // En las PRINCIPALES el enlace a la otra sección va en su columna y lo escribe bloques.mjs.
+  const cruce = PRINCIPALES.includes(pagina) ? null : zonaCruce(pagina);
+  if (!PRINCIPALES.includes(pagina)) nuevo = nuevo.replace(ZONA_CRUCE, '');
   if (cruce) {
     if (!PRIMERA_COLUMNA_PIE.test(nuevo)) throw new Error(`${pagina}: no encuentro la primera columna del pie para el enlace a la otra sección`);
     nuevo = nuevo.replace(PRIMERA_COLUMNA_PIE, (_, columna, cierre) => `${columna.replace(/[ \t]+$/, '')}\n${cruce}${cierre}`);

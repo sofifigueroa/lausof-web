@@ -8,6 +8,7 @@
 
      CONFIANZA  la franja de habilitaciones (div.certs), una por familia de
                 página e idioma (FRANJAS en scripts/empresa.mjs)
+                (en las PRINCIPALES, la lista de CONFIANZA_PRINCIPAL)
      CIERRE     el bloque de cierre (section.cta-final): título y textos de
                 cada página (scripts/bloques-datos.mjs), botones iguales por
                 idioma. Reemplaza las copias por familia (cta-charter,
@@ -56,11 +57,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { raiz, paginas } from './rutas-raiz.mjs';
-import { FRANJAS, PRUEBAS_HUB, TEXTOS_BLOQUES, ACCIONES, BARRAS, accionDe, REDES, TEL_HREF, WA_VENTAS, RESENAS_GOOGLE, datoResenas } from './empresa.mjs';
+import { FRANJAS, CONFIANZA_PRINCIPAL, CONFIANZA_PORTADA, CITAS_PORTADA, PRUEBAS_HUB, TEXTOS_BLOQUES, ACCIONES, BARRAS, accionDe, REDES, TEL_HREF, WA_VENTAS, RESENAS_GOOGLE, datoResenas } from './empresa.mjs';
 import { PAGINAS as TIPO_DE, idiomaDe, armarWa, armarMailto, waDePagina } from './prefill.mjs';
-import { zonaCruce, seccionDe, PORTADAS } from './menu.mjs';
+import { zonaCruce, columnasPrincipal, seccionDe, PORTADAS, PRINCIPALES } from './menu.mjs';
 import { PAGINAS as DATOS, PIE_PORTADAS } from './bloques-datos.mjs';
 import { AVISOS } from './privacidad.mjs';
+import { procesarHtml } from './imagenes.mjs';
 
 export const ZONAS = ['CONFIANZA', 'CIERRE', 'CONTACTO', 'BARRA', 'RESENA', 'PRUEBA'];
 
@@ -104,14 +106,34 @@ export function familiaDe(pagina) {
 
 const ROTULO_RESENAS = { es: 'Reseñas en Google', en: 'Google reviews', pt: 'Avaliações no Google' };
 const enlaceResenas = (texto) => `<a href="${RESENAS_GOOGLE.url}" target="_blank" rel="noopener">${texto}</a>`;
-const renglonResenas = (idioma) => `<span>${enlaceResenas(`<b>${ROTULO_RESENAS[idioma]}</b>`)}: ${datoResenas(idioma)}</span>`;
+export const renglonResenas = (idioma) => `<span>${enlaceResenas(`<b>${ROTULO_RESENAS[idioma]}</b>`)}: ${datoResenas(idioma)}</span>`;
 
 /** ¿La página ya muestra el puntaje fuera del cierre? */
 const resenaFueraDelCierre = (html) => html.replace(zonaRe('CIERRE'), '').includes(RESENAS_GOOGLE.url);
 /** Páginas que no venden: sin puntaje (las de privacidad y las 404). */
 const sinPuntaje = (pagina) => Object.values(AVISOS).includes(pagina) || pagina.endsWith('404.html');
 
+/** Las reseñas citadas de la portada, con el enlace donde se comprueban. Sin marcado de reseñas. */
+function citas(idioma) {
+  const { titulo, lista } = CITAS_PORTADA[idioma];
+  return ['<div class="resenas" id="clientes">', `  <h3>${titulo}</h3>`,
+    ...lista.map(([texto, quien]) => `  <blockquote class="cita"><span class="estrellas" role="img" aria-label="5 estrellas">★★★★★</span><p>"${texto}"</p><footer>${quien} · Google</footer></blockquote>`),
+    `  <p class="confianza__google">${renglonResenas(idioma)}</p>`, '</div>'];
+}
+
+/** La confianza de las PRINCIPALES: cada reclamo con lo que significa, y el puntaje de Google. */
+function confianzaPrincipal(pagina) {
+  const idioma = idiomaDe(pagina);
+  const items = (PORTADAS.includes(pagina) ? CONFIANZA_PORTADA : CONFIANZA_PRINCIPAL)[idioma];
+  if (!items) throw new Error(`${pagina}: no hay confianza de las principales en ${idioma} (scripts/empresa.mjs, CONFIANZA_PRINCIPAL)`);
+  return ['<dl class="confianza__datos">',
+    ...items.map(([que, detalle]) => `  <div><dt>${que}</dt>${detalle ? ` <dd>${detalle}</dd>` : ''}</div>`),
+    '</dl>',
+    ...(PORTADAS.includes(pagina) ? citas(idioma) : [`<p class="confianza__google">${renglonResenas(idioma)}</p>`])];
+}
+
 export function franja(pagina) {
+  if (PRINCIPALES.includes(pagina)) return confianzaPrincipal(pagina);
   const idioma = idiomaDe(pagina);
   const f = FRANJAS[familiaDe(pagina)]?.[idioma];
   if (!f) throw new Error(`${pagina}: no hay franja para la familia ${familiaDe(pagina)} en ${idioma} (scripts/empresa.mjs, FRANJAS)`);
@@ -126,9 +148,10 @@ function enlaces(html, pagina) {
   const idioma = idiomaDe(pagina);
   const tipo = TIPO_DE[pagina];
   if (!tipo) throw new Error(`${pagina}: sin tipo en scripts/prefill.mjs (PAGINAS)`);
-  const w = waDePagina(html, pagina);
-  if (!w) throw new Error(`${pagina}: ningún WhatsApp fuera de las zonas del que tomar número y primera línea`);
   const d = DATOS[pagina] || {};
+  // Las páginas que una plantilla escribe enteras (scripts/viajes.mjs) no tienen un WhatsApp fuera de las zonas: dan su primera línea en `apertura`.
+  const w = waDePagina(html, pagina) || (d.apertura && { numero: TEL_HREF.replace(/\D/g, ''), apertura: d.apertura });
+  if (!w) throw new Error(`${pagina}: ningún WhatsApp fuera de las zonas del que tomar número y primera línea`);
   return { idioma, tipo, wa: escaparAttr(armarWa(w.numero, w.apertura, tipo, idioma)), numero: w.numero, mail: escaparAttr(armarMailto(d.asunto, tipo, idioma)) };
 }
 
@@ -146,6 +169,8 @@ export function cierre(html, pagina) {
   // y el correo es el canal que responde en inglés (en/warehouse.html, 05/11/2026).
   const botones = idioma === 'en' && familiaDe(pagina) === 'empresas' ? [botonCorreo, botonWa] : [botonWa, botonCorreo];
   const nota = c.nota || t.cierreNota;
+  if (PRINCIPALES.includes(pagina) && !c.foto) return cierreLlano(c, { idioma, wa, mail });
+  if (c.foto) return cierreConFoto(c, { idioma, wa, mail, nota }, pagina);
   return [
     `<section class="block cta-final"${c.id ? ` id="${c.id}"` : ''}>`,
     '  <div class="wrap">',
@@ -157,6 +182,48 @@ export function cierre(html, pagina) {
     ...botones.map((b) => `      ${b}`),
     '    </div>',
     ...(nota ? [`    <p class="routing">${nota}</p>`] : []),
+    '  </div>',
+    '</section>',
+  ];
+}
+
+/** El cierre de las PRINCIPALES (css/principal.css): texto y botones a la izquierda, foto a la derecha. */
+function cierreConFoto(c, { idioma, wa, mail, nota }, pagina) {
+  const t = TEXTOS_BLOQUES[idioma];
+  const { src, ancho, alto, alt } = c.foto;
+  const foto = procesarHtml(`<img src="${src}" sizes="(max-width: 880px) 94vw, 520px" width="${ancho}" height="${alto}" alt="${alt}" loading="lazy" decoding="async">`, pagina);
+  return [
+    `<section class="block cta-final"${c.id ? ` id="${c.id}"` : ''}>`,
+    '  <div class="wrap"><div class="cierre-caja">',
+    '    <div class="cierre-texto">',
+    `      <h2>${c.titulo}</h2>`,
+    ...c.textos.map((p) => `      <p>${p}</p>`),
+    '      <div class="cta-botones">',
+    `        <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${SVG_WA}${ACCIONES[idioma].canal.wa}</a>`,
+    `        <a class="btn btn-ghost" href="${TEL_HREF}">${SVG_TEL}${t.telefono}</a>`,
+    '      </div>',
+    `      <p><a href="${mail}">transporte@lausof.com</a></p>`,
+    ...(nota ? [`      <p>${nota}</p>`] : []),
+    '    </div>',
+    `    <div class="cierre-foto" data-fotos-cerca>${foto}</div>`,
+    '  </div></div>',
+    '</section>',
+  ];
+}
+
+/** El cierre de una principal sin foto (css/portada.css): una banda pegada al pie. */
+function cierreLlano(c, { idioma, wa, mail }) {
+  return [
+    `<section class="block cta-final cta-final--llano"${c.id ? ` id="${c.id}"` : ''}>`,
+    '  <div class="wrap">',
+    `    <div><h2>${c.titulo}</h2>`,
+    ...c.textos.map((p) => `      <p>${p}</p>`),
+    '    </div>',
+    '    <div class="cta-botones">',
+    `      <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${SVG_WA}${ACCIONES[idioma].canal.wa}</a>`,
+    `      <a class="btn btn-ghost" href="${TEL_HREF}">${SVG_TEL}${TEXTOS_BLOQUES[idioma].telefono}</a>`,
+    `      <a class="cierre-correo" href="${mail}">transporte@lausof.com</a>`,
+    '    </div>',
     '  </div>',
     '</section>',
   ];
@@ -175,7 +242,30 @@ function idiomasDe(html) {
     .map(({ href, idioma }) => `<a href="${href}" hreflang="${idioma}" lang="${LANG[idioma]}">${NOMBRE_IDIOMA[idioma]}</a>`);
 }
 
+/** El pie de las PRINCIPALES: la empresa, las dos secciones y todas las salidas de contacto. */
+function piePrincipal(html, pagina) {
+  const { idioma, wa, mail } = enlaces(html, pagina);
+  const t = TEXTOS_BLOQUES[idioma];
+  const insignia = procesarHtml('<img src="/assets/logo-insignia-web.webp" sizes="104px" width="340" height="340" alt="" loading="lazy" decoding="async">', pagina);
+  return [
+    '<div class="wrap pie-principal">',
+    `  <div class="pie-marca">${insignia}<p>${t.piePrincipal}</p></div>`,
+    ...columnasPrincipal(pagina).map((l) => `  ${l}`),
+    '  <div>',
+    `    <b>${t.contacto}</b>`,
+    '    <ul>',
+    `      <li><a href="${TEL_HREF}">${t.telefono}</a></li>`,
+    `      <li><a href="${wa}" target="_blank" rel="noopener">WhatsApp</a></li>`,
+    `      <li><a href="${mail}">transporte@lausof.com</a></li>`,
+    ...t.otrosEnlaces.map(([texto, href]) => `      <li><a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${texto}</a></li>`),
+    '    </ul>',
+    '  </div>',
+    '</div>',
+  ];
+}
+
 export function contacto(html, pagina) {
+  if (PRINCIPALES.includes(pagina)) return piePrincipal(html, pagina);
   const { idioma, tipo, wa, mail, numero } = enlaces(html, pagina);
   const t = TEXTOS_BLOQUES[idioma];
   const idiomas = idiomasDe(html);

@@ -10,7 +10,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { paginas } = require('./util.js');
+const { conPlantilla, cuantasConPlantilla, paginas } = require('./util.js');
 
 const guion = import('../scripts/acciones.mjs');
 const empresa = import('../scripts/empresa.mjs');
@@ -50,6 +50,7 @@ test('en español ningún botón ni rótulo de la barra dice «mail»', async ()
 });
 
 test('el cierre usa el mismo verbo para WhatsApp y correo, y «consultar» sólo donde no se cotiza', async () => {
+  const { PRINCIPALES } = await import('../scripts/menu.mjs');
   const { ACCIONES, accionDe } = await empresa;
   const { PAGINAS } = await prefill;
   let cierres = 0;
@@ -58,10 +59,14 @@ test('el cierre usa el mismo verbo para WhatsApp y correo, y «consultar» sólo
     if (!z) continue;
     cierres += 1;
     const a = ACCIONES[idiomaDe(nombre)][accionDe(PAGINAS[nombre])];
+    // Las PRINCIPALES cierran con WhatsApp y el teléfono, por su canal; el correo va escrito debajo.
+    const esperados = PRINCIPALES.includes(nombre) ? ['WhatsApp', '387 526-9009'] : [a.wa, a.correo];
+    if (PRINCIPALES.includes(nombre)) assert.match(z, /<a (?:class="cierre-correo" )?href="mailto:[^"]+">transporte@lausof\.com<\/a>/, nombre);
     const rotulos = [...z.matchAll(/<a class="btn[^"]*"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]*)<\/a>/g)].map((m) => m[1]).sort();
-    assert.deepStrictEqual(rotulos, [a.wa, a.correo].sort(), nombre);
+    assert.deepStrictEqual(rotulos, esperados.sort(), nombre);
   }
-  assert.ok(cierres >= 77, `sólo ${cierres} cierres`);
+  assert.ok(cierres >= 77 - Object.values(paginas).filter(conPlantilla).length, // las de un viaje cierran con su propio bloque
+    `sólo ${cierres} cierres`);
 });
 
 test('la barra sigue BARRAS: `tres` si y sólo si lleva tres botones, y cada botón dice su canal', async () => {
@@ -116,7 +121,7 @@ test('«coordinar con el equipo»: en cada página cuya fila «Unidades» nombra
     assert.strictEqual(segunda, t.grupo.replace('{n}', n), `${nombre}: sin el renglón del grupo`);
     assert.ok(/^https:\/\/wa\.me\/5493875269009\?text=/.test(enlaces[0][1]), `${nombre}: otro número`);
   }
-  assert.ok(con >= 45, `sólo ${con} páginas con la salida`);
+  assert.ok(con >= 45 - cuantasConPlantilla, `sólo ${con} páginas con la salida`);
 });
 
 test('plazasDe lee la unidad más grande de la fila «Unidades» en los tres idiomas, y nada en la 4x4', async () => {

@@ -243,7 +243,14 @@ for (const [es, { en, pt }] of Object.entries(privadas)) {
 
 for (const [nombre, html] of Object.entries(paginas)) {
   const esperados = gemelaDelPie[nombre];
-  test(`${nombre}: el pie lleva un enlace a cada otro idioma y apunta a la gemela`, () => {
+  test(`${nombre}: el pie lleva un enlace a cada otro idioma y apunta a la gemela`, async () => {
+    const { PRINCIPALES } = await import('../scripts/menu.mjs');
+    if (PRINCIPALES.includes(nombre)) {
+      // Su selector de la barra de arriba se ve en todos los anchos (css/principal.css): el pie no lo repite.
+      const barra = [...html.matchAll(/<a class="lang-switch" href="([^"]+)" hreflang="([a-z]+)"/g)].map((m) => ({ href: m[1], idioma: m[2] }));
+      assert.deepStrictEqual(barra, esperados, `${nombre}: el selector de idioma de la barra`);
+      return;
+    }
     const enlaces = idiomaEnPie(html);
     assert.strictEqual(enlaces.length, esperados.length,
       `${nombre} tendría que tener ${esperados.length} enlace(s) de idioma en el pie y tiene ${enlaces.length}` +

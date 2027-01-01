@@ -9,8 +9,13 @@
      cierre   el bloque de cierre: título (h2), textos (párrafos), id de la
               sección (si los enlaces de la página saltan a él), una nota
               opcional en HTML y `sinLogo` (galería y golf cierran sin el logo
-              decorativo, por diseño: tests/contenido.test.js). Sin `cierre`, la página no lleva bloque de
+              decorativo, por diseño: tests/contenido.test.js) y `foto`
+              ({ src, ancho, alto, alt }), que lo arma con la foto al costado, el
+              teléfono como botón y el correo debajo (páginas principales,
+              css/principal.css). Sin `cierre`, la página no lleva bloque de
               cierre (los avisos de privacidad y las 404).
+     apertura la primera línea del WhatsApp del pie y de la barra, sólo en las
+              páginas que una plantilla escribe enteras (scripts/viajes.mjs).
 
    Todo lo demás (botones, rótulos, teléfono, correo, dirección, puntaje de
    Google, habilitaciones) vive en scripts/empresa.mjs (DATOS) y es igual en
@@ -427,10 +432,11 @@ export const PAGINAS = {
   "index.html": {
     "asunto": "Pedido de cotización",
     "cierre": {
-      "titulo": "¿Hay un viaje, un grupo o un equipo para trasladar?",
+      "titulo": "Cuéntenos qué viaje necesita",
       "textos": [
-        "Con los datos de qué se traslada, desde dónde y hasta dónde, la cotización se envía por escrito."
-      ]
+        "Viajes a cualquier hora, por Salta, Jujuy, la Puna, Chile y Bolivia."
+      ],
+      "id": "contacto"
     }
   },
   "logistica-minera.html": {
@@ -534,12 +540,7 @@ export const PAGINAS = {
   },
   "salinas-grandes-desde-salta.html": {
     "asunto": "Pedido de cotización — Salinas Grandes desde Salta",
-    "cierre": {
-      "titulo": "¿Organizamos la salida a las Salinas?",
-      "textos": [
-        "Envíenos la fecha, dónde empieza y termina el viaje, cuántas personas viajan y un nombre de contacto. Con esos datos, la cotización se envía por escrito."
-      ]
-    }
+    "apertura": "Hola Lausof, quisiera cotizar una excursión de Salta a las Salinas Grandes."
   },
   "semana-santa-salta-jujuy.html": {
     "asunto": "Pedido de cotización — Semana Santa 2027 en Salta y Jujuy",
@@ -591,21 +592,11 @@ export const PAGINAS = {
   },
   "traslado-salta-cachi.html": {
     "asunto": "Pedido de cotización — Salta a Cachi",
-    "cierre": {
-      "titulo": "¿Armamos el viaje a Cachi?",
-      "textos": [
-        "Envíenos la fecha, cuántos viajan y si es solo ida a Cachi, ida y vuelta en el día o el circuito completo por la Ruta 40. Con esos datos, la cotización se envía por escrito."
-      ]
-    }
+    "apertura": "Hola Lausof, quiero cotizar un traslado de Salta a Cachi"
   },
   "traslado-salta-cafayate.html": {
     "asunto": "Pedido de cotización — Salta a Cafayate",
-    "cierre": {
-      "titulo": "¿Organizamos el viaje a Cafayate?",
-      "textos": [
-        "Envíenos la fecha, cuántos viajan, si es solo ida, día completo o varios días, y dónde los buscamos. Con esos datos, la cotización se envía por escrito."
-      ]
-    }
+    "apertura": "Hola Lausof, quiero cotizar un traslado de Salta a Cafayate"
   },
   "traslado-salta-jujuy.html": {
     "asunto": "Pedido de cotización — Traslado de Salta a Jujuy",
@@ -618,30 +609,15 @@ export const PAGINAS = {
   },
   "traslado-salta-purmamarca-tilcara-humahuaca.html": {
     "asunto": "Pedido de cotización — Salta a Purmamarca, Tilcara y Humahuaca",
-    "cierre": {
-      "titulo": "¿Organizamos el viaje a la Quebrada?",
-      "textos": [
-        "Envíenos las fechas, dónde empieza y termina el viaje, cuántas personas viajan y cuántas valijas llevan, y un nombre de contacto. Con esos datos, la cotización se envía por escrito."
-      ]
-    }
+    "apertura": "Hola Lausof, quisiera cotizar un traslado de Salta a Purmamarca, Tilcara y Humahuaca."
   },
   "traslado-salta-san-antonio-de-los-cobres.html": {
     "asunto": "Pedido de cotización — Salta a San Antonio de los Cobres",
-    "cierre": {
-      "titulo": "¿Subimos a la Puna?",
-      "textos": [
-        "Envíenos la fecha, cuántos viajan, si es solo ida, en el día o parte de un viaje más largo, y dónde los buscamos. Con esos datos, la cotización se envía por escrito."
-      ]
-    }
+    "apertura": "Hola Lausof, quiero cotizar un traslado de Salta a San Antonio de los Cobres"
   },
   "traslado-salta-san-pedro-de-atacama.html": {
     "asunto": "Pedido de cotización — Salta a San Pedro de Atacama",
-    "cierre": {
-      "titulo": "¿Viajamos a San Pedro de Atacama?",
-      "textos": [
-        "Envíenos la fecha, cuántos viajan, dónde los buscamos y si es solo ida o ida y vuelta. Con esos datos, la cotización se envía por escrito."
-      ]
-    }
+    "apertura": "Hola Lausof, quiero cotizar un traslado de Salta a San Pedro de Atacama"
   },
   "traslado-salta-uyuni.html": {
     "asunto": "Pedido de cotización — Salta a Uyuni",
@@ -734,8 +710,10 @@ export const PAGINAS = {
     "cierre": {
       "titulo": "¿Armamos el próximo viaje?",
       "textos": [
-        "Cuéntenos el destino, las fechas, dónde empieza y termina el viaje, cuántas personas viajan y un nombre de contacto. Con eso le enviamos la cotización."
-      ]
+        "Cuéntenos el destino, las fechas y cuántas personas viajan."
+      ],
+      "id": "contacto",
+      "foto": { "src": "/assets/fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1.webp", "ancho": 725, "alto": 1599, "alt": "Vicuñas en una ladera de la Puna" }
     }
   },
   "viajes-de-estudio.html": {
@@ -761,7 +739,6 @@ export const PAGINAS = {
 
 // El párrafo de enlaces del pie de cada portada (va después de los idiomas).
 export const PIE_PORTADAS = {
-  "index.html": "<a href=\"/flota-en-venta.html\">Flota en venta →</a> · <a href=\"/turismo.html\">Turismo en Salta →</a> · <a href=\"/feriados-fines-de-semana-largos.html\">Feriados y fines de semana largos →</a> · <a href=\"/traslado-salta-purmamarca-tilcara-humahuaca.html\">Salta a Purmamarca y Humahuaca →</a> · <a href=\"/salinas-grandes-desde-salta.html\">Salinas Grandes →</a> · <a href=\"/galeria.html\">Galería →</a> · <a href=\"/deposito-galpon.html\">Depósito y galpón →</a>",
   "en/index.html": "English pages: <a href=\"/en/personnel-transport.html\">Personnel transport</a> · <a href=\"/en/mining-logistics.html\">Mining logistics</a> · <a href=\"/en/crew-transport-lithium-projects.html\">Crew transport for lithium projects</a> · <a href=\"/en/tours-and-transfers.html\">Tours and transfers</a> · <a href=\"/en/ground-transport-for-tour-operators.html\">For tour operators and hotels</a> · <a href=\"/en/salta-to-purmamarca-tilcara-humahuaca.html\">Salta to Purmamarca and Humahuaca</a> · <a href=\"/en/salinas-grandes-from-salta.html\">Salinas Grandes from Salta</a> · <a href=\"/en/international-trips.html\">International trips</a> · <a href=\"/en/4x4-rental.html\">4x4 rental</a> · <a href=\"/en/salta-airport-transfer.html\">Salta airport transfer</a> · <a href=\"/en/minibus-with-driver-salta.html\">Minibus with driver by the day</a> · <a href=\"/en/refrigerated-freight.html\">Refrigerated freight</a> · <a href=\"/en/warehouse.html\">Warehouse</a> · <a href=\"/en/film-production-logistics.html\">Film and TV productions</a>",
   "pt/index.html": "<a href=\"/pt/passeios-e-traslados.html\">Passeios e traslados →</a> · <a href=\"/pt/traslado-salta-cafayate.html\">Salta a Cafayate →</a> · <a href=\"/pt/traslado-salta-purmamarca-tilcara-humahuaca.html\">Salta a Purmamarca e Humahuaca →</a> · <a href=\"/pt/salinas-grandes-saindo-de-salta.html\">Salinas Grandes →</a> · <a href=\"/pt/traslado-salta-san-pedro-de-atacama.html\">Salta a San Pedro de Atacama →</a> · <a href=\"/pt/traslado-salta-uyuni.html\">Salta a Uyuni →</a> · <a href=\"/feriados-fines-de-semana-largos.html\">Feriados e fins de semana prolongados (em espanhol) →</a> · <a href=\"/galeria.html\">Fotos da frota (em espanhol) →</a> · <a href=\"/deposito-galpon.html\">Depósito e galpão (em espanhol) →</a>"
 };

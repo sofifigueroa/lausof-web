@@ -17,7 +17,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { paginas, pares, sitemap, redirects, urlDe, rutaDe, sinComentarios, PROMESA_DE_RESPUESTA } = require('./util.js');
+const { conPlantilla, paginas, pares, sitemap, redirects, urlDe, rutaDe, sinComentarios, PROMESA_DE_RESPUESTA } = require('./util.js');
 
 // Páginas de ruta ES → EN. Una ruta nueva entra acá y en el mapa de pares.
 const RUTAS = {
@@ -63,7 +63,8 @@ test('cada página de ruta tiene su gemela registrada', () => {
   }
 });
 
-for (const nombre of todas) {
+// Las de un viaje (scripts/viajes.mjs) lo llevan plegado y con otra forma: tests/viajes.test.js.
+for (const nombre of todas.filter((n) => !conPlantilla(paginas[n]))) {
   const en = esIngles(nombre);
 
   test(`${nombre}: abre con el bloque "cómo llegar", visible y enlazado`, () => {
@@ -180,7 +181,7 @@ const RUTAS_PT = ['pt/traslado-salta-cafayate.html', 'pt/traslado-salta-purmamar
   'pt/salinas-grandes-saindo-de-salta.html', 'pt/traslado-salta-san-pedro-de-atacama.html', 'pt/traslado-salta-uyuni.html'];
 const NOMBRES_AJENOS = /Rome2Rio|Omio|Civitatis|Google|Ruta0|OSRM|OpenStreetMap|Flecha Bus|El Indio|Balut|Andesmar|Pullman|Frontera del Norte|Ale Hnos|SAETA|Viator|GetYourGuide|Tripadvisor/;
 const AGENCIAS_Y_EMPRESAS = /agencias?|agências?|agency|agencies|empresas? (?:figuran?|estão|que lo cubren)|among the companies|one of the companies|varias empresas|several companies|várias empresas|entre otras empresas|entre outras empresas|cada empresa|each company|remis companies/i;
-for (const nombre of [...todas, ...RUTAS_PT]) {
+for (const nombre of [...todas, ...RUTAS_PT].filter((n) => !conPlantilla(paginas[n]))) {
   test(`${nombre}: el bloque «cómo llegar» no nombra empresas ni agencias (14A)`, () => {
     const m = sinComentarios(paginas[nombre]).match(/<section class="[^"]+" id="(?:como-llegar|getting-there)">([\s\S]*?)<\/section>/);
     assert.ok(m, `${nombre} no tiene el bloque`);

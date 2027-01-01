@@ -163,7 +163,7 @@ test('la combi en Cafayate está en assets/ sólo con la patente difuminada', ()
   for (const [carpeta, base] of [['galeria', 'lausof-pasajeros-combi-cafayate'], ['eventos', 'og-serenata-cafayate']]) {
     const variantes = fs.readdirSync(path.join(raiz, 'assets', carpeta)).filter((a) => a.startsWith(base));
     assert.ok(variantes.length > 0, `${base}: no está`);
-    assert.deepStrictEqual(variantes.filter((a) => !a.startsWith(`${base}-v2`)), []);
+    assert.deepStrictEqual(variantes.filter((a) => !a.startsWith(`${base}-v3`)), []);
   }
 });
 
@@ -172,12 +172,12 @@ test('la combi en Cafayate está en assets/ sólo con la patente difuminada', ()
 // quedó con el título viejo hasta el 05/11/2026 (7b-revision-pt.md, B1).
 test('el cierre de las tres portadas no ofrece transportar un vehículo', () => {
   const cierres = {
-    'index.html': '¿Hay un viaje, un grupo o un equipo para trasladar?',
+    'index.html': 'Cuéntenos qué viaje necesita',
     'en/index.html': 'A trip, a group or a crew to move?',
     'pt/index.html': 'Tem uma viagem, um grupo ou uma equipe para transportar?',
   };
   for (const [portada, titulo] of Object.entries(cierres)) {
-    const cierre = sinComentarios(paginas[portada]).match(/<section class="block cta-final">([\s\S]*?)<\/section>/);
+    const cierre = sinComentarios(paginas[portada]).match(/<section class="block cta-final[^>]*>([\s\S]*?)<\/section>/);
     assert.ok(cierre, `${portada}: falta el cierre`);
     const h2 = visible(cierre[1].match(/<h2>([\s\S]*?)<\/h2>/)[1]).trim();
     assert.strictEqual(h2, titulo, `${portada}: título del cierre`);

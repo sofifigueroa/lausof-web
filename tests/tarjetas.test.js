@@ -49,26 +49,26 @@ test('la etiqueta va antes del título y la zona de la vitrina antes del enlace'
 test('control en rojo: título cambiado, fuente perdida, etiqueta con «desde», tarjeta sin enlace', async () => {
   const { conTarjetas, problemasDe, problemasDeDatos } = await guion;
   const { TARJETAS } = await datos;
-  const html = paginas['turismo.html'];
+  const html = paginas['en/tours-and-transfers.html'];
   // 1. el orden o el título de una tarjeta cambió
-  assert.throws(() => conTarjetas(html.replace('<h3>Iruya</h3>', '<h3>Iruya y San Isidro</h3>'), 'turismo.html'), /Iruya y San Isidro/);
+  assert.throws(() => conTarjetas(html.replace('<h3>Iruya</h3>', '<h3>Iruya y San Isidro</h3>'), 'en/tours-and-transfers.html'), /Iruya y San Isidro/);
   // 2. la duración de la página de destino ya no dice el dato de la etiqueta
-  const otra = JSON.parse(JSON.stringify(TARJETAS['turismo.html']));
-  otra[0].fuente.texto = '1 h 45 de manejo';
-  assert.match(problemasDeDatos('turismo.html', otra).join('\n'), /1 h 45 de manejo/);
+  const otra = JSON.parse(JSON.stringify(TARJETAS['en/tours-and-transfers.html']));
+  otra[0].fuente.texto = '1 h 45 of driving';
+  assert.match(problemasDeDatos('en/tours-and-transfers.html', otra).join('\n'), /1 h 45 of driving/);
   // 3. una etiqueta con «desde» (BRIEF: sin precios ni «desde»)
-  const desde = JSON.parse(JSON.stringify(TARJETAS['turismo.html']));
+  const desde = JSON.parse(JSON.stringify(TARJETAS['en/tours-and-transfers.html']));
   desde[0].etiqueta = 'desde Salta';
-  desde[0].fuente.texto = 'manejo';
-  assert.match(problemasDeDatos('turismo.html', desde).join('\n'), /prohibido/);
+  desde[0].fuente.texto = 'driving';
+  assert.match(problemasDeDatos('en/tours-and-transfers.html', desde).join('\n'), /prohibido/);
   // 4. una tarjeta perdió su enlace (contrato de la vitrina)
-  const sinEnlace = html.replace(/<a class="ruta-link" href="\/traslado-salta-cachi\.html">[^<]*<\/a>/, '');
-  assert.match(problemasDe(sinEnlace, 'turismo.html').join('\n'), /no tiene <a class="ruta-link">/);
+  const sinEnlace = html.replace(/<a class="ruta-link" href="\/en\/salta-to-cachi-transfer\.html">[^<]*<\/a>/, '');
+  assert.match(problemasDe(sinEnlace, 'en/tours-and-transfers.html').join('\n'), /no tiene <a class="ruta-link">/);
   // 5. una tarjeta sin enlace y sin href en los datos no se puede escribir
-  const sinHref = JSON.parse(JSON.stringify(TARJETAS['turismo.html']));
+  const sinHref = JSON.parse(JSON.stringify(TARJETAS['en/tours-and-transfers.html']));
   delete sinHref[4].enlace.href;
-  const iruyaSinEnlace = html.replace(/<a class="ruta-link" href="https:\/\/wa\.me[^"]*"[^>]*>Consultar el viaje a Iruya →<\/a>/, '');
-  assert.throws(() => conTarjetas(iruyaSinEnlace, 'turismo.html', sinHref), /no dan href/);
+  const iruyaSinEnlace = html.replace(/<a class="ruta-link" href="mailto:[^"]*"[^>]*>Ask about the trip to Iruya →<\/a>/, '');
+  assert.throws(() => conTarjetas(iruyaSinEnlace, 'en/tours-and-transfers.html', sinHref), /no dan href/);
 });
 
 test('escribir es idempotente y conserva la cantidad de tarjetas', async () => {
@@ -91,13 +91,13 @@ test('la línea de cada tarjeta: una frase, de los datos, sin precio (con contro
     const lineas = (html.match(TARJETA) || []).map((t) => (t.match(/<\/h3>(?:\s*<!--[\s\S]*?-->)*\s*<p>([\s\S]*?)<\/p>/) || [])[1]);
     assert.deepStrictEqual(lineas, lista.map((d) => d.linea.replace(/&/g, '&amp;')), pagina);
   }
-  const mal = JSON.parse(JSON.stringify(TARJETAS['turismo.html']));
+  const mal = JSON.parse(JSON.stringify(TARJETAS['en/tours-and-transfers.html']));
   mal[0].linea = 'La Ruta 68 y los viñedos. Es el clásico día completo.';
   mal[1].linea = 'x'.repeat(LARGO_LINEA + 1);
   mal[2].linea = 'Ida y vuelta por US$ 300.';
   delete mal[3].linea;
-  const p = problemasDeDatos('turismo.html', mal).join('\n');
+  const p = problemasDeDatos('en/tours-and-transfers.html', mal).join('\n');
   for (const r of [/más de una frase/, /mide \d+/, /dice un precio/, /sin línea/]) assert.match(p, r);
   // Sin el <p> después del título, el generador corta.
-  assert.throws(() => conTarjetas(paginas['turismo.html'].replace(/(<h3>Iruya<\/h3>\s*)<p>/, '$1<div>'), 'turismo.html'), /no tiene el <p>/);
+  assert.throws(() => conTarjetas(paginas['en/tours-and-transfers.html'].replace(/(<h3>Iruya<\/h3>\s*)<p>/, '$1<div>'), 'en/tours-and-transfers.html'), /no tiene el <p>/);
 });

@@ -163,7 +163,7 @@ for (const [nombre, km] of Object.entries(distancias)) {
     const html = paginas[nombre];
     const titulo = html.match(/<title>([^<]+)<\/title>/)[1];
     const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
-    const lead = visible(html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1]);
+    const lead = visible(html.match(/<p class="(?:lead|frase)">([\s\S]*?)<\/p>/)[1]);
     for (const [donde, texto] of [['título', titulo], ['descripción', desc], ['primer párrafo', lead]]) {
       assert.match(texto, km, `${nombre}: el ${donde} no dice la distancia`);
       assert.match(texto, /\d h\b|\d Hours\b/, `${nombre}: el ${donde} no dice el tiempo`);
@@ -175,12 +175,12 @@ for (const [nombre, km] of Object.entries(distancias)) {
   });
 }
 
-test('la portada: el título abre con el transporte de pasajeros y la descripción nombra los servicios de pasajeros', () => {
+test('la portada: el título abre con excursiones y traslados y la descripción nombra los servicios de pasajeros', () => {
   const html = paginas['index.html'];
   const titulo = html.match(/<title>([^<]+)<\/title>/)[1];
   const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
   // 03/11/2026, decisión de Lautaro: pasajeros; la grúa se vendió el 04/11/2026 (tests/servicios-retirados.test.js).
-  assert.match(titulo, /^Transporte de Pasajeros en Salta/);
+  assert.match(titulo, /^Excursiones y traslados en Salta/);
   assert.doesNotMatch(titulo, /^Gr[uú]a/i);
   assert.doesNotMatch(desc, /gr[uú]a|remolque/i, 'la descripción de la portada vende la grúa');
   for (const palabra of ['Turismo', 'minería', 'empresas', 'aeropuerto', 'charter']) {
@@ -246,9 +246,8 @@ test('las reseñas de Google se enlazan desde la zona de confianza, sin marcado 
 // «Circuitos que hacemos» pasa a «Destinos». El título de la sección de
 // circuitos y su enlace en «En esta página» dicen lo mismo en los tres idiomas;
 // el ancla no cambia (la enlazan el menú de todas las páginas y sitios de afuera).
-test('el hub de turismo titula la sección «Destinos» en ES/EN/PT, con el mismo nombre en «En esta página»', () => {
+test('el hub de turismo en inglés y portugués titula la sección «Destinos», con el mismo nombre en «En esta página»', () => {
   const HUBS = [
-    ['turismo.html', 'circuitos', 'Destinos', 'Circuitos que hacemos'],
     ['en/tours-and-transfers.html', 'routes', 'Destinations', 'The routes we drive'],
     ['pt/passeios-e-traslados.html', 'circuitos', 'Destinos', 'Roteiros que fazemos'],
   ];

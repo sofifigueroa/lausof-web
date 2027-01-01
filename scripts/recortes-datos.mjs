@@ -15,7 +15,7 @@ export const FIJOS = {
 
 export const RECORTES = [
   {
-    "foto": "/assets/cargas-5-flota-v2.webp",
+    "foto": "/assets/cargas-5-flota-v3.webp",
     "natural": [
       834,
       698
@@ -51,7 +51,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/fotos/4x4/caravana-flota-tolar-grande-lausof-v1.webp",
+    "foto": "/assets/fotos/4x4/caravana-flota-tolar-grande-lausof-v2.webp",
     "natural": [
       1600,
       900
@@ -69,7 +69,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v1.webp",
+    "foto": "/assets/fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2.webp",
     "natural": [
       1600,
       900
@@ -87,7 +87,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v1.webp",
+    "foto": "/assets/fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.webp",
     "natural": [
       1600,
       1067
@@ -105,7 +105,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/fotos/pasajeros-combis/minibus-cartel-la-caldera-lausof-v1.webp",
+    "foto": "/assets/fotos/pasajeros-combis/minibus-cartel-la-caldera-lausof-v2.webp",
     "natural": [
       1600,
       1067
@@ -119,7 +119,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/fotos/pasajeros-combis/minibus-entrada-la-caldera-lausof-v1.webp",
+    "foto": "/assets/fotos/pasajeros-combis/minibus-entrada-la-caldera-lausof-v2.webp",
     "natural": [
       1600,
       1067
@@ -133,7 +133,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/fotos/pasajeros-combis/minibus-lago-cordillera-lausof-v1.webp",
+    "foto": "/assets/fotos/pasajeros-combis/minibus-lago-cordillera-lausof-v2.webp",
     "natural": [
       1600,
       1200
@@ -147,7 +147,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/fotos/pasajeros-combis/minibus-puente-la-caldera-lausof-v1.webp",
+    "foto": "/assets/fotos/pasajeros-combis/minibus-puente-la-caldera-lausof-v2.webp",
     "natural": [
       1600,
       1067
@@ -179,7 +179,7 @@ export const RECORTES = [
     }
   },
   {
-    "foto": "/assets/mineria-personal-v2.webp",
+    "foto": "/assets/mineria-personal-v3.webp",
     "natural": [
       1280,
       720
@@ -249,10 +249,6 @@ export const RECORTES = [
       "pt/passeios-e-traslados.html": {
         "proporcion": 0.694,
         "sizes": "(max-width: 360px) 658px, (max-width: 400px) 611px, 565px"
-      },
-      "turismo.html": {
-        "proporcion": 0.726,
-        "sizes": "(max-width: 360px) 635px, (max-width: 400px) 588px, 565px"
       }
     }
   }
@@ -262,12 +258,12 @@ export const RECORTES = [
 export const FUERA = [
   {
     "pagina": "logistica-minera.html",
-    "foto": "/assets/mineria-personal-v2.webp",
+    "foto": "/assets/mineria-personal-v3.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
     "pagina": "transporte-de-personal.html",
-    "foto": "/assets/personal/personal-1-lacaldera-v2.webp",
+    "foto": "/assets/personal/personal-1-lacaldera-v3.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
@@ -287,17 +283,17 @@ export const FUERA = [
   },
   {
     "pagina": "en/mining-logistics.html",
-    "foto": "/assets/mineria-personal-v2.webp",
+    "foto": "/assets/mineria-personal-v3.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
     "pagina": "en/personnel-transport.html",
-    "foto": "/assets/personal/personal-1-lacaldera-v2.webp",
+    "foto": "/assets/personal/personal-1-lacaldera-v3.webp",
     "motivo": "repite la foto más abajo: el recorte sumaría bytes"
   },
   {
     "pagina": "flota-en-venta.html",
-    "foto": "/assets/pasajeros-5-flota-v2.webp",
+    "foto": "/assets/pasajeros-5-flota-v3.webp",
     "motivo": "el recorte (598 de 675 px) ahorra menos del 15 %"
   },
   {

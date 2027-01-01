@@ -205,7 +205,7 @@ const vaAntesDelEncabezado = (pagina) => MIGAS[pagina]?.clase === 'hub-crumbs';
  * Pura e idempotente.
  */
 export function conMigas(html, pagina) {
-  const lineas = migas(pagina);
+  const lineas = MIGAS[pagina]?.sinMiga ? null : migas(pagina);
   if (!lineas) return html;
   // La vitrina pone su bloque de precios justo después de la miga
   // (tienda.mjs, lugarDelBloque): si quedó dentro de la zona, se conserva.

@@ -68,6 +68,8 @@ test('toda imagen lleva alt descriptivo salvo los logos decorativos', () => {
       // role="presentation" y el texto va encima): alt vacío, se reconoce por
       // fetchpriority="high", que sólo lleva esa foto (tests/imagenes.test.js).
       if (alt[1] === '' && /fetchpriority="high"/.test(etiqueta)) continue;
+      // El relieve va debajo del mapa de un viaje: lo que muestra lo dice el <svg>, con su aria-label.
+      if (alt[1] === '' && / src="\/assets\/mapas\/relieve-/.test(etiqueta)) continue;
       if (alt[1] === '') {
         assert.match(etiqueta, /logo-insignia-web/,
           `alt vacío en una imagen que no es el logo decorativo (${nombre}): ${etiqueta.slice(0, 80)}`);
@@ -130,11 +132,12 @@ test('las páginas que nombran la habilitación citan la CNRT 60284', () => {
 // 24 hs» venía de la guardia de auxilio y Lautaro la sacó el 05/11/2026
 // (la vigila la guardia del pie, más abajo).
 const confirmadas = {
-  // La portada lo dice en la barra de afirmaciones y en la puerta de turismo
-  // (05/11/2026, 4-textos.md §1.2-§1.3).
-  'index.html': [/Agencia de turismo habilitada/, /Viajes internacionales/, /viajes a Chile y Bolivia/],
+  // La portada lo dice en su lista de confianza, en el enlace a los viajes al
+  // exterior y en el cierre (01/01/2027).
+  'index.html': [/Agencia de turismo habilitada/, /Viajes a Chile y Bolivia/, /por Salta, Jujuy, la Puna, Chile y Bolivia/],
   'turismo.html': [/Agencia de turismo habilitada/, /Somos agencia de turismo habilitada/,
-    /Viajes al exterior[^.]{0,60}Chile[^.]{0,40}Bolivia/],
+    // Chile, entre los viajes; Bolivia, a consultar (01/01/2027).
+    /San Pedro de Atacama, ida y vuelta/, /El viaje a Uyuni, en Bolivia, es a consultar/, /Ver viajes internacionales/],
   'viajes-de-estudio.html': [/Agencia de turismo habilitada/],
   'en/index.html': [/Licensed tourism agency/, /International trips/, /Chile and Bolivia/],
   'en/tours-and-transfers.html': [/Licensed tourism agency/, /We are a licensed tourism agency/,
@@ -192,7 +195,8 @@ test('ninguna página vuelve a las promesas retiradas el 05/11 (2A, 5A, 9A, 11A)
 // las cuatro páginas; las dos líneas de «rescate» que Lautaro eligió el 29/08
 // en logistica-minera; y la vuelta del trail con su texto nuevo.
 const MANTENIDAS_0511 = {
-  'index.html': ['Alcohol cero y sin drogas al volante. Unidades libres de humo.', 'Libro de a bordo por unidad', 'Reporte de incidentes firmado por el chofer'],
+  // La portada dice «vehículo», no «unidad» (glosario del 31/12/2026).
+  'index.html': ['Alcohol cero y sin drogas al volante. Vehículos libres de humo.', 'Libro de a bordo por vehículo', 'Reporte de incidentes firmado por el chofer'],
   'empresas-y-mineria.html': ['Alcohol cero y sin drogas al volante. Unidades libres de humo.', 'Libro de a bordo por unidad', 'Reporte de incidentes firmado por el chofer'],
   'en/index.html': ['Zero alcohol and no drugs at the wheel. Smoke-free vehicles.', 'On-board trip log per unit', 'Incident reports signed by the driver'],
   'en/business-and-mining.html': ['Zero alcohol and no drugs at the wheel. Smoke-free vehicles.', 'On-board trip log per unit', 'Incident reports signed by the driver'],
@@ -241,15 +245,15 @@ test('index.html: no habla de izaje', () => {
   assert.ok(!/izaje/i.test(paginas['index.html']), 'apareció "izaje" en index.html');
 });
 
-// La puerta de cargas y la tabla de flota tienen que seguir diciendo, en
+// La puerta de cargas y «Qué podemos mover» tienen que seguir diciendo, en
 // cualquier redacción, que el depósito tiene cámara de frío y que está en
 // Salta capital: son los dos datos que hacen cotizable el servicio. Hasta el
 // 05/11/2026 los decía la tarjeta de cargas, que reemplazó la puerta.
 test('index.html: la portada conserva la cámara de frío del depósito y su ubicación', () => {
   const html = paginas['index.html'];
-  const puertas = html.slice(html.indexOf('class="puertas"'), html.indexOf('class="certs prueba"'));
+  const puertas = html.slice(html.indexOf('id="cargas"'), html.indexOf('id="seguridad"'));
   assert.match(puertas, /dep[oó]sito con c[aá]mara de fr[ií]o/i, 'la puerta de cargas perdió el depósito con cámara de frío');
-  const flota = html.slice(html.indexOf('id="flota"'), html.indexOf('id="nosotros"'));
+  const flota = html.slice(html.indexOf('id="flota"'), html.indexOf('id="como-funciona"'));
   assert.match(flota, /c[aá]mara frigor[ií]fica/i, 'la tabla de flota perdió la cámara frigorífica');
   assert.match(flota, /Salta capital/i, 'la tabla de flota perdió la ubicación en Salta capital');
 });
@@ -257,12 +261,12 @@ test('index.html: la portada conserva la cámara de frío del depósito y su ubi
 // El GPS se afirma solo para las unidades en servicio (las paradas o en
 // venta no tienen por qué tenerlo): toda mención visible de GPS tiene que
 // llevar ese alcance, letra por letra.
-test('index.html: el GPS siempre queda acotado a las unidades en servicio', () => {
+test('index.html: el GPS siempre queda acotado a los vehículos en servicio', () => {
   const visibles = paginas['index.html'].match(/GPS/g) || [];
-  const acotadas = paginas['index.html'].match(/GPS en las unidades en servicio/g) || [];
+  const acotadas = paginas['index.html'].match(/GPS en los vehículos en servicio/g) || [];
   assert.ok(visibles.length > 0, 'desapareció la mención del GPS');
   assert.strictEqual(visibles.length, acotadas.length,
-    'hay una mención de GPS sin el alcance "en las unidades en servicio"');
+    'hay una mención de GPS sin el alcance "en los vehículos en servicio"');
 });
 
 // Junín 1334 no recibe clientes (decisión de Lautaro del 03/11/2026): la
@@ -310,7 +314,7 @@ test('ninguna página repite los renglones marcados el 05/11/2026', () => {
   }
 });
 
-const PREGUNTA_GUIADA = /<summary>(?:¿Es una excursión guiada\?|Is this a guided tour\?|É um passeio guiado\?)<\/summary>\s*<p>([^<]*)/g;
+const PREGUNTA_GUIADA = /<(?:summary|h3)>(?:¿Es una excursión guiada\?|¿Viaja un guía con el grupo\?|Is this a guided tour\?|É um passeio guiado\?)<\/(?:summary|h3)>\s*(?:<div class="plegado__cuerpo">\s*)?<p>([^<]*)/g;
 test('la pregunta por la excursión guiada no cierra la venta: el guía se coordina', () => {
   let vistas = 0;
   for (const [nombre, html] of Object.entries(paginas)) {
@@ -385,12 +389,13 @@ const TURISMO_ES = Object.entries(paginas)
   .filter(([nombre, html]) => !/^(en|pt)\//.test(nombre) && html.includes('data-seccion="turismo"'));
 const planoDe = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+// La licencia de OpenStreetMap (ODbL) pide nombrarla junto a un mapa hecho con sus datos: el crédito del mapa
+// de un viaje (31/12/2026) es el único lugar donde va. Como fuente de un tiempo o una distancia sigue sin nombrarse.
+const sinCredito = (html) => html.replace(/<span class="credito">[\s\S]*?<\/span>/g, ' ');
 const RENGLONES_TURISMO_0511 = [
   ['herramienta de rutas', /\bOSRM\b|\bRuta0\b|OpenStreetMap/],
   ['nota de trabajo', /no tiempos medidos|según Perfil \(2020\)|viajeros que la hicieron/],
   ['capacidad «4 a 10»', /grupo de 4 a 10 personas/],
-  // «Sin call center» volvió con la decisión 13B del 05/11/2026 (su «No problem
-  // with "Sin call center."» del 29/08); lo vigila el test de 13B, más abajo.
   ['frase de venta', /sin costos ocultos|Menos días parados|Menos riesgo de que una rotura|donde tiene que estar, cuando tiene que estar/],
   ['dato que nadie preguntó', /Aguaray|cupos figuraban agotados|no hay cortes de ruta anunciados/],
   ['respuesta que cierra la venta', /No operamos ni vendemos el tren|tiene que resolverlo por su cuenta|El guía lo suma su agencia|se suma aparte/],
@@ -398,14 +403,14 @@ const RENGLONES_TURISMO_0511 = [
 test('turismo ES: no vuelven los renglones arreglados el 05/11/2026', () => {
   assert.ok(TURISMO_ES.length >= 29, `se esperaban 29 páginas de turismo, hay ${TURISMO_ES.length}`);
   for (const [nombre, html] of TURISMO_ES) {
-    const plano = planoDe(html);
+    const plano = planoDe(sinCredito(html));
     for (const [etiqueta, patron] of RENGLONES_TURISMO_0511) {
       assert.doesNotMatch(plano, patron, `${nombre}: ${etiqueta}`);
     }
   }
 });
 
-const PREGUNTA_CHOFER_GUIA = /<summary>¿El chofer hace de guía\?<\/summary>\s*<p>([^<]*)/g;
+const PREGUNTA_CHOFER_GUIA = /<(?:summary|h3)>¿El chofer hace de guía\?<\/(?:summary|h3)>\s*<p>([^<]*)/g;
 test('turismo ES: «¿El chofer hace de guía?» no se contesta con «No» y ofrece coordinar el guía', () => {
   let vistas = 0;
   for (const [nombre, html] of TURISMO_ES) {
@@ -443,7 +448,7 @@ const SAN_PEDRO_3_IDIOMAS = ['traslado-salta-san-pedro-de-atacama.html', 'trasla
 test('San Pedro de Atacama ES/EN/PT: Salta–Purmamarca son 188 km y las notas no nombran OSRM ni OpenStreetMap', () => {
   for (const nombre of SAN_PEDRO_3_IDIOMAS) {
     const html = paginas[nombre];
-    const tramo = html.match(/<tr><th scope="row">(?:Salta – Purmamarca|Purmamarca – Salta|Salta to Purmamarca|Purmamarca to Salta)<\/th><td>([^<]*)/);
+    const tramo = html.match(/<(?:tr><th scope="row"|div><dt)>(?:Salta – Purmamarca|Purmamarca – Salta|Salta to Purmamarca|Purmamarca to Salta)<\/(?:th><td|dt><dd)>([^<]*)/);
     assert.ok(tramo, `${nombre}: falta el tramo Salta–Purmamarca`);
     assert.match(tramo[1], /188 km/, `${nombre}: Salta–Purmamarca no dice 188 km`);
     assert.doesNotMatch(html, /\b180 km\b/, `${nombre}: queda un «180 km»`);
@@ -459,7 +464,7 @@ test('San Pedro de Atacama ES/EN/PT: Salta–Purmamarca son 188 km y las notas n
 // paradas» y la fecha, como las páginas ES. Los comentarios HTML quedan fuera.
 test('ninguna página nombra Ruta0, OSRM ni OpenStreetMap en el texto visible', () => {
   for (const [nombre, html] of Object.entries(paginas)) {
-    const m = sinComentarios(html).match(/Ruta0|OSRM|OpenStreetMap/i);
+    const m = sinCredito(sinComentarios(html)).match(/Ruta0|OSRM|OpenStreetMap/i);
     assert.ok(!m, `${nombre}: nombra la herramienta de rutas («${m && m[0]}»)`);
   }
 });
@@ -515,7 +520,7 @@ test('el patrón del plazo de respuesta distingue la respuesta del viaje', () =>
 // 8A: la pregunta por el precio dice qué lo define; nunca «No publicamos» ni
 // una respuesta que abre con «No». La línea «desde» espera los precios de
 // Natalia, así que ninguna respuesta lleva todavía un monto.
-const PREGUNTA_PRECIO = /<summary>(?:¿Cuánto cuesta\?|How much does it cost\?|Quanto custa\?)<\/summary>\s*<p>([^<]*)<\/p>/g;
+const PREGUNTA_PRECIO = /<summary>(?:¿Cuánto cuesta\?|How much does it cost\?|Quanto custa\?)<\/summary>\s*(?:<div class="plegado__cuerpo">\s*)?<p>([^<]*)<\/p>/g;
 test('8A: el precio se explica, no se niega', () => {
   let vistas = 0;
   for (const [nombre, html] of Object.entries(paginas)) {
@@ -531,24 +536,18 @@ test('8A: el precio se explica, no se niega', () => {
   assert.ok(vistas >= 31, `se esperaban al menos 31 respuestas de precio, hay ${vistas}`);
 });
 
-// 13B: sin la promesa de una sola persona; quedan «Sin call center» y
-// «alguien de la empresa», con sus palabras del 29/08.
+// 13B: sin la promesa de una sola persona. «Sin call center» y «alguien de la
+// empresa» salen de las páginas en español a medida que pasan al diseño nuevo
+// (lo vigila tests/registro.test.js). Inglés y portugués, después.
 const UNA_PERSONA = /misma persona|mismo responsable|sola persona a cargo|solo responsable|un solo contacto de su lado|same person|one person (?:accountable|responsible|coordinating)|one contact on your side|mesmo responsável|só pessoa responsável/i;
 test('13B: ninguna página promete una sola persona', () => {
   for (const [nombre, html] of Object.entries(paginas)) {
     assert.doesNotMatch(planoDe(html), UNA_PERSONA, `${nombre}: vuelve la promesa de una sola persona`);
   }
 });
-test('13B: las portadas y las páginas de la promesa dicen «Sin call center» y «alguien de la empresa»', () => {
-  assert.match(paginas['index.html'], /<b>Empresa familiar<\/b><p>Sin call center: las consultas las responde la propia empresa\.<\/p>/);
-  assert.match(paginas['index.html'], /El teléfono lo atiende alguien de la empresa, no un contestador\./);
+test('13B: las portadas y las páginas de la promesa en inglés y portugués dicen «Sin call center» y «alguien de la empresa»', () => {
   assert.match(paginas['en/index.html'], /<b>A family company<\/b><p>No call center: questions are answered by the company itself\.<\/p>/);
   assert.match(paginas['pt/index.html'], /<b>Empresa familiar<\/b><p>Sem call center: quem atende é alguém da empresa\.<\/p>/);
-  for (const nombre of ['charter-recitales.html', 'clubes-deportivos.html', 'peregrinaciones-eventos.html',
-    'traslados-fiesta-del-milagro.html', 'traslados-trail-jujuy-utmb.html', 'viajes-de-estudio.html',
-    'transporte-de-personal.html', 'traslados-empresas.html', 'cargas-refrigeradas.html', 'deposito-galpon.html']) {
-    assert.ok(planoDe(paginas[nombre]).includes('Sin call center: atiende alguien de la empresa.'), `${nombre}: falta «Sin call center: atiende alguien de la empresa.»`);
-  }
   for (const nombre of ['en/personnel-transport.html', 'en/refrigerated-freight.html', 'en/warehouse.html']) {
     assert.ok(planoDe(paginas[nombre]).includes('No call center: someone from the company answers.'), `${nombre}: falta «No call center: someone from the company answers.»`);
   }

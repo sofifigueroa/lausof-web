@@ -11,7 +11,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { paginas, sitemap, sinComentarios } = require('./util.js');
+const { cuantasConPlantilla, paginas, sitemap, sinComentarios } = require('./util.js');
 
 const raiz = path.join(__dirname, '..');
 const cargar = () => import(pathToFileURL(path.join(raiz, 'scripts', 'menu.mjs')).href);
@@ -75,9 +75,10 @@ test('las dos secciones, en el orden del diseño, con los nombres de 4-textos §
 
 // En las columnas de sección del pie de las portadas, «Ver todo» va al final
 // de cada columna, después de los servicios (Lautaro, 05/11/2026).
+// La española lleva desde el 01/01/2027 el pie de las PRINCIPALES, que se mira aparte.
 test('en el pie de las portadas, «Ver todo» es el último enlace de cada columna', async () => {
-  const { MENU, PORTADAS } = await cargar();
-  for (const portada of PORTADAS) {
+  const { MENU, PORTADAS, PRINCIPALES } = await cargar();
+  for (const portada of PORTADAS.filter((p) => !PRINCIPALES.includes(p))) {
     const t = MENU[idiomaDe(portada)];
     const zona = paginas[portada].match(/<!-- GENERADO:PIE[\s\S]*?<!-- \/GENERADO:PIE -->/)[0];
     const columnas = zona.match(/<div class="wrap pie-secciones"><div>([\s\S]*?)<\/div><div>([\s\S]*)<\/div><\/div>/);
@@ -99,8 +100,8 @@ test('en el pie de las portadas, «Ver todo» es el último enlace de cada colum
 // Personal para minería, justo después de «4x4 mensual», que baja al panel
 // del hub. Sin página propia, así que no cambia ningún contador. El pie de
 // las portadas lo toma del menú, antes de «Ver todo». En portugués, nada.
-test('el menú lleva «Documentación de ingreso» después de «4x4 mensual», al panel del hub, y el pie de las portadas también', async () => {
-  const { MENU } = await cargar();
+test('el menú lleva «Documentación de ingreso» después de «4x4 mensual», al panel del hub, y el pie de la portada en inglés también', async () => {
+  const { MENU, PRINCIPALES } = await cargar();
   const ESPERADO = {
     es: ['Documentación de ingreso', '/empresas-y-mineria.html#documentacion-flota', '4x4 mensual', 'index.html'],
     en: ['Mine entry documents', '/en/business-and-mining.html#fleet-documents', 'Monthly 4x4', 'en/index.html'],
@@ -115,6 +116,7 @@ test('el menú lleva «Documentación de ingreso» después de «4x4 mensual», 
     assert.ok(MENU[idioma].empresas.columnas[1][1].every(([r]) => r !== rotulo), `${idioma}: el servicio no va en Cargas`);
     const [ruta, ancla] = destino.split('#');
     assert.match(paginas[ruta.slice(1)], new RegExp(`\\bid="${ancla}"`), `${destino}: no existe el ancla`);
+    if (PRINCIPALES.includes(portada)) continue;   // su pie lleva una selección y «Ver todo»
     const pie = paginas[portada].match(/<!-- GENERADO:PIE[\s\S]*?<!-- \/GENERADO:PIE -->/)[0];
     assert.ok(pie.includes(`<a href="${destino}">${rotulo}</a>`), `${portada}: el pie no lleva el servicio`);
   }
@@ -127,7 +129,7 @@ test('el menú lleva «Documentación de ingreso» después de «4x4 mensual», 
 // 05/11/2026: «Datos para proveedores y compras» se leía como los proveedores
 // de Lausof, y «NOA» no se entiende fuera de la Argentina.
 test('el pie lleva «Datos de facturación» y la línea legal generados, sin «proveedores» ni «NOA»', async () => {
-  const { PIE_DATOS } = await cargar();
+  const { PIE_DATOS, PRINCIPALES } = await cargar();
   let conBloque = 0;
   for (const [nombre, html] of Object.entries(paginas)) {
     const pie = (html.match(/<footer class="site"[^>]*>[\s\S]*?<\/footer>/) || [''])[0];
@@ -135,7 +137,7 @@ test('el pie lleva «Datos de facturación» y la línea legal generados, sin «
     const d = PIE_DATOS[idiomaDe(nombre)];
     const legal = pie.match(/<!-- GENERADO:LEGAL[\s\S]*?<!-- \/GENERADO:LEGAL -->/);
     assert.ok(legal, `${nombre}: el pie no tiene la zona GENERADO:LEGAL`);
-    assert.deepStrictEqual([...legal[0].matchAll(/<span>([^<]*)<\/span>/g)].map((m) => m[1]), d.legal, `${nombre}: línea legal`);
+    assert.deepStrictEqual([...legal[0].matchAll(/<span>([^<]*)<\/span>/g)].map((m) => m[1]), PRINCIPALES.includes(nombre) ? d.legalPrincipal : d.legal, `${nombre}: línea legal`);
     const texto = sinComentarios(pie).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     assert.doesNotMatch(texto, /proveedores y compras|Supplier and procurement|fornecedores e compras/i, `${nombre}: título viejo del bloque`);
     assert.doesNotMatch(texto, /\bNOA\b/, `${nombre}: «NOA» en el pie`);
@@ -146,7 +148,7 @@ test('el pie lleva «Datos de facturación» y la línea legal generados, sin «
     assert.ok(zona[0].includes(`<b>${d.titulo}</b>`), `${nombre}: el título no es «${d.titulo}»`);
     for (const item of d.items) assert.ok(zona[0].includes(`<li>${item}</li>`), `${nombre}: falta «${item}»`);
   }
-  assert.ok(conBloque >= 75, `sólo ${conBloque} pies con bloque de facturación`);
+  assert.ok(conBloque >= 75 - cuantasConPlantilla, `sólo ${conBloque} pies con bloque de facturación`);
   assert.ok(PIE_DATOS.es.items.includes('Emitimos factura A o B.'), 'el español dice A o B: Lausof emite las dos');
 });
 
@@ -225,13 +227,13 @@ test('cada página declara su sección, su línea y su tipo en <body>', async ()
   assert.strictEqual(lineas.filter((l) => l === 'cargas').length, 5);
   assert.strictEqual(cuenta.inicio, 3);
   // Los enganches siguen inertes para todo lo demás: sólo js/contacto.js y
-  // js/galeria.js leen data-seccion y data-tipo, para los parámetros de GA4
+  // las galerías (js/galeria.js y la de js/viaje.js) leen data-seccion y data-tipo, para los parámetros de GA4
   // (3a §7, 3b §2.3; la galería, imagenes-2026-11-05/3b-diseno-sitio.md §2.2).
   // Nada lee data-linea; el asistente se instala recién en W5.
   for (const archivo of fs.readdirSync(path.join(raiz, 'js'))) {
     const js = fs.readFileSync(path.join(raiz, 'js', archivo), 'utf8');
-    if (archivo === 'contacto.js' || archivo === 'galeria.js') {
-      assert.doesNotMatch(js, /data-linea|dataset\./, 'js/contacto.js lee otro enganche');
+    if (['contacto.js', 'galeria.js', 'viaje.js'].includes(archivo)) {
+      assert.doesNotMatch(js, /data-linea|dataset\./, `js/${archivo} lee otro enganche`);
       assert.match(js, /'data-seccion'/);
       assert.match(js, /'data-tipo'/);
       continue;

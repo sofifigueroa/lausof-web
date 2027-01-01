@@ -181,18 +181,51 @@ export const RESENAS_GOOGLE = {
   fecha: '2026-11-03',
 };
 const MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-/** «4,9 de 5, con 9 reseñas (03/11/2026)» en el idioma pedido: un solo dato, tres idiomas. */
+// Cuántas reseñas hacen falta para decir la cantidad.
+const RESENAS_PARA_CONTAR = 50;
+/** «4,9 de 5» en español, sin la fecha de lectura y con la cantidad recién cuando pasa de 50.
+    Inglés y portugués siguen como estaban hasta que se cierre el español (31/12/2026). */
 export function datoResenas(idioma) {
   const { puntaje, cantidad, fecha } = RESENAS_GOOGLE;
   const [a, m, d] = fecha.split('-');
   if (idioma === 'en') return `${puntaje.toFixed(1)} out of 5 from ${cantidad} reviews (${MESES_EN[Number(m) - 1]} ${Number(d)}, ${a})`;
   const coma = puntaje.toFixed(1).replace('.', ',');
-  return idioma === 'pt' ? `${coma} de 5, com ${cantidad} avaliações (${d}/${m}/${a})` : `${coma} de 5, con ${cantidad} reseñas (${d}/${m}/${a})`;
+  if (idioma === 'pt') return `${coma} de 5, com ${cantidad} avaliações (${d}/${m}/${a})`;
+  return `${coma} de 5${cantidad > RESENAS_PARA_CONTAR ? `, con ${cantidad} reseñas` : ''}`;
 }
 
 const CUIT = FICHA.taxID;
 const CNRT = FICHA.identifier.value;
 const RESENA = { resena: true };
+
+/* La confianza de las PRINCIPALES (scripts/menu.mjs): los mismos reclamos que
+   la franja, con lo que significa cada uno. La escribe bloques.mjs en la zona
+   CONFIANZA de esas páginas. */
+export const CONFIANZA_PRINCIPAL = {
+  es: [
+    ['Empresa familiar de Salta', `Desde ${FICHA.foundingDate}, por las rutas de Salta y Jujuy.`],
+    ['Agencia de turismo habilitada', 'La reserva se hace directamente con nosotros.'],
+    [`Habilitación CNRT N.º&nbsp;${CNRT}`, 'De la Comisión Nacional de Regulación del Transporte, para viajes entre provincias.'],
+    ['Habilitación AMT', 'De la Autoridad Metropolitana de Transporte, para viajes dentro de Salta.'],
+    ['Seguro de pasajeros vigente'],
+    ['Choferes profesionales', 'Con licencia habilitante, examen psicofísico y ART al día.'],
+  ],
+};
+
+/* La de la portada, más corta: tres renglones [qué, detalle]. */
+export const CONFIANZA_PORTADA = {
+  es: [
+    ['Agencia de turismo habilitada'],
+    ['Habilitación nacional y provincial', `CNRT N.º&nbsp;${CNRT} entre provincias y AMT dentro de Salta`],
+    ['Seguro de pasajeros vigente', 'y choferes con licencia habilitante'],
+  ],
+};
+
+/* Reseñas de Google citadas en la portada, palabra por palabra: [texto, quién].
+   Todas de 5 estrellas. */
+export const CITAS_PORTADA = {
+  es: { titulo: 'Reseñas de nuestros clientes', lista: [['El mejor servicio y calidad.', 'Facundo Nahuel Zavodsky']] },
+};
 
 /* La franja de habilitaciones, por familia de página y por idioma. Cada
    renglón es [negrita, resto], un texto llano (las portadas) o RESENA. Ningún
@@ -404,6 +437,10 @@ export const TEXTOS_BLOQUES = {
     telefonos: 'Teléfono', telefonosVarios: 'Teléfonos', telefono: '387 526-9009', llamadasY: 'llamadas y', correo: 'Correo', notasTelefono: [],
     flotaEnVenta: '<a href="/flota-en-venta.html">Flota en venta →</a>',
     barra: 'Acciones rápidas', cierreNota: null,
+    // El pie de las páginas principales (diseño del 31/12/2026, scripts/bloques.mjs piePrincipal).
+    piePrincipal: 'Empresa familiar de transporte y logística. Junín 1334 / Siria 1333, Salta Capital (4400).',
+    contacto: 'Contacto',
+    otrosEnlaces: [['Instagram', 'https://www.instagram.com/lausofsrl'], ['Facebook', 'https://www.facebook.com/lausoftransportes'], ['Galería', '/galeria.html'], ['Flota en venta', '/flota-en-venta.html']],
   },
   en: {
     pie: 'Transport and logistics in Salta and northwest Argentina.<br>Junín 1334 / Siria 1333 — Salta (A4400), Argentina',

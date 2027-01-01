@@ -26,6 +26,7 @@ const IDA = /^(Solo ida o ida y vuelta|One way or return|Só ida ou ida e volta)
 const REQUISITOS = {
   pasajeros: PASAJEROS,
   turismo: [/^(Destino|Destination)/, ...PASAJEROS],
+  carnaval: [/^(Pueblo|Town|Cidade)$/, /^(Fecha|Date|Data)$/, /^(Personas|People|Pessoas)$/],
   internacional: [/^(Destino|Destination)$/, ...PASAJEROS],
   aeropuerto: [/vuelo$|^Flight number$|^Número do voo$/i, /^(Fecha|Flight date|Data e horário do voo)/, /^(Pasajeros|Passengers|Passageiros)/, /^(Hotel)/, IDA],
   'combi-dia': [/^(Fecha|Date|Data)$/, /días|days|dias/, /^(Pasajeros|Passengers|Passageiros)$/, /^(Lugar de salida|Pickup place|Local de saída)$/],

@@ -45,11 +45,13 @@ test('la fila «Unidades» no repite la salida de los grupos grandes', async () 
 });
 
 // El pie: «Teléfono» con una línea, «Teléfonos» sólo donde hay dos (la flota en venta).
-test('el pie dice «Teléfono» salvo en la flota en venta', () => {
+test('el pie dice «Teléfono» salvo en la flota en venta', async () => {
+  const { PRINCIPALES } = await import('../scripts/menu.mjs');
   for (const [nombre, html] of Object.entries(paginas)) {
     if (nombre.startsWith('en/') || nombre.startsWith('pt/') || !html.includes('<!-- GENERADO:CONTACTO')) continue;
     const pie = html.split('<!-- GENERADO:CONTACTO')[1];
-    const esperado = nombre === 'flota-en-venta.html' ? 'Teléfonos' : 'Teléfono';
+    // Las PRINCIPALES juntan teléfono, WhatsApp y correo en «Contacto».
+    const esperado = nombre === 'flota-en-venta.html' ? 'Teléfonos' : PRINCIPALES.includes(nombre) ? 'Contacto' : 'Teléfono';
     assert.ok(pie.includes(`<b>${esperado}</b>`), `${nombre}: el pie no dice «${esperado}»`);
   }
 });

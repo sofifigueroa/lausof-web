@@ -11,7 +11,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { paginas, sinComentarios } = require('./util.js');
+const { conPlantilla, paginas, sinComentarios } = require('./util.js');
 
 const guion = import('../scripts/viaje.mjs');
 const datos = import('../scripts/viaje-datos.mjs');
@@ -35,7 +35,7 @@ test('cada página está al día con scripts/viaje.mjs (correr node scripts/viaj
 
 test('toda página de ruta tiene duración, salida e incluye', async () => {
   const { VIAJES } = await datos;
-  assert.ok(RUTAS.length >= 35, `sólo ${RUTAS.length} páginas de ruta`);
+  assert.ok(RUTAS.length >= 35 - Object.values(paginas).filter(conPlantilla).length, `sólo ${RUTAS.length} páginas de ruta`);
   for (const n of RUTAS) {
     assert.ok(VIAJES[n], `${n} no tiene datos del viaje`);
     for (const c of ['duracion', 'salida', 'incluye']) assert.ok(VIAJES[n].filas[c], `${n}: falta «${c}»`);

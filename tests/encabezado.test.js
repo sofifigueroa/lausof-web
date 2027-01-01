@@ -10,7 +10,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { paginas } = require('./util.js');
+const { cuantasConPlantilla, paginas } = require('./util.js');
 
 const guion = import('../scripts/encabezado.mjs');
 const datos = import('../scripts/encabezado-datos.mjs');
@@ -42,7 +42,7 @@ test('una sola forma de miga: toda página con encabezado tiene su nav.crumbs, d
     const actual = zonas[0].match(/<li aria-current="page">([^<]+)<\/li>/);
     assert.ok(actual, `${nombre}: la página actual no es <li aria-current="page">texto</li>`);
   }
-  assert.ok(n >= 70, `sólo ${n} páginas con encabezado`);
+  assert.ok(n >= 70 - cuantasConPlantilla, `sólo ${n} páginas con encabezado`);
 });
 
 test('el encabezado cumple lo que lee la vitrina: una vez, .ctas adentro y sin secciones anidadas', () => {
@@ -153,7 +153,7 @@ test('la miga va justo después del encabezado (salvo los hubs de empresas, que 
     assert.strictEqual(entre.trim(), '', `${nombre}: hay algo entre el encabezado y la miga`);
   }
   // Control en rojo: la miga después de la franja (como estaba en 8 páginas hasta la ronda 10).
-  const nombre = 'salinas-grandes-desde-salta.html';
+  const nombre = 'traslado-salta-jujuy.html';
   const html = paginas[nombre];
   const miga = html.match(/\n[ \t]*<!-- GENERADO:MIGAS [\s\S]*?<!-- \/GENERADO:MIGAS -->/)[0];
   const sin = html.replace(miga, '');

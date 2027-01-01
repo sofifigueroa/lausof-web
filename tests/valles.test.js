@@ -136,13 +136,14 @@ for (const nombre of Object.keys(rutas)) {
 // La página general de San Antonio de los Cobres nombra el Tren a las Nubes:
 // lleva la línea de independencia cerca del dato y enlaza al sitio oficial.
 test('San Antonio de los Cobres: aviso de independencia del Tren a las Nubes', () => {
-  for (const [nombre, aviso] of [
-    ['traslado-salta-san-antonio-de-los-cobres.html', /no opera el tren ni vende sus boletos/],
-    ['en/salta-to-san-antonio-de-los-cobres.html', /we do not operate the train or sell its tickets/],
+  for (const [nombre, aviso, enlace] of [
+    // En español lleva a nuestro traslado al tren, sin mandar a otro operador.
+    ['traslado-salta-san-antonio-de-los-cobres.html', /no opera el tren ni vende sus boletos/, '/traslado-tren-a-las-nubes.html'],
+    ['en/salta-to-san-antonio-de-los-cobres.html', /we do not operate the train or sell its tickets/, 'https://www.trenalasnubes.com.ar/'],
   ]) {
     const html = paginas[nombre];
     assert.match(visible(html), aviso, `${nombre} perdió el aviso de independencia`);
-    assert.ok(html.includes('href="https://www.trenalasnubes.com.ar/"'), `${nombre} no enlaza al sitio oficial del tren`);
+    assert.ok(html.includes(`href="${enlace}"`), `${nombre} no enlaza ${enlace}`);
     assert.ok(!/\boficial(es)? de Lausof|official (Lausof|partner)/i.test(visible(html)),
       `${nombre} sugiere una relación oficial con el tren`);
   }

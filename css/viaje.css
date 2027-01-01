@@ -1,0 +1,326 @@
+/* ==========================================================================
+   La página de un viaje (scripts/viajes.mjs): sólo lo propio de esta
+   plantilla. Los colores, las medidas, los botones, las tarjetas, los plegados
+   y la barra del teléfono están en css/principal.css, que va antes.
+   ========================================================================== */
+
+.viaje{--tono:var(--valles)}
+.viaje[data-tono=quebrada]{--tono:var(--quebrada)}
+.viaje[data-tono=puna]{--tono:var(--puna)}
+.viaje[data-tono=atacama]{--tono:var(--atacama)}
+/* lo que no es de la primera elección espera a js/viaje.js; sin JavaScript se ve todo */
+html.js .viaje:not([data-listo]) [data-otra]{display:none}
+html.js .sin-js{display:none}
+.sin-js{margin:14px 0 4px;font-weight:700}
+.viaje *::before,.viaje *::after{box-sizing:border-box}
+.solo-lectura{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* dos columnas en el escritorio: el viaje a la izquierda, elegir y pedir siempre a la vista a la derecha */
+.viaje{display:grid;grid-template-columns:minmax(0,1fr) 424px;gap:0 clamp(36px,4.4vw,64px);align-items:start}
+.viaje__inicio{grid-column:1;padding-top:8px}
+.viaje__compra{grid-column:2;grid-row:1/span 2;align-self:stretch;padding-top:20px}
+.viaje__resto{grid-column:1}
+
+.viaje .crumbs{max-width:none;margin:0;padding:0;font-size:var(--t1);color:var(--tinta-2)}
+.viaje .crumbs li{display:flex;align-items:center}
+.viaje .crumbs li+li::before{content:"";color:inherit;width:6px;height:6px;margin:0 10px 0 8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.7}
+.viaje .crumbs a{display:flex;align-items:center;min-height:44px;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.foto{position:relative;overflow:hidden;border-radius:var(--radio);background:var(--hielo)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:var(--foco,50% 50%);transform:scale(var(--zoom,1));transform-origin:var(--foco,50% 50%)}
+/* el <picture> no ocupa lugar: la foto llena el recuadro */
+.foto :is(picture,span){display:contents}
+.foto--inicio{height:100%}
+/* la principal y dos más: en el teléfono queda sólo la principal, y las otras no se piden */
+.portada{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 33%;grid-template-rows:1fr 1fr;gap:8px;height:clamp(300px,31vw,440px)}
+.portada .foto--inicio{grid-row:1/span 2}
+.portada__mas img,.paso__fotos img{transition:transform .35s}
+@media(hover:hover){.portada__mas:hover img,.paso__fotos a:hover img{transform:scale(calc(var(--zoom,1)*1.04))}}
+.portada__ver{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 13px;border-radius:var(--radio-s);background:#fff;color:var(--tinta);font-size:var(--t1);font-weight:700;text-decoration:none;box-shadow:0 2px 10px rgba(19,27,48,.28)}
+.portada__ver:hover{background:var(--hielo)}
+.portada__ver .icono,.fotos svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.titulo{margin-top:26px}
+.titulo small{display:block;margin-bottom:8px;font-size:var(--t2);font-weight:600;letter-spacing:0;line-height:1.3;color:var(--azul)}
+.frase{margin-top:14px;max-width:60ch;font-size:var(--t3);line-height:1.45;color:var(--tinta-2);text-wrap:pretty}
+.datos{display:flex;gap:0 40px;margin-top:22px}
+.datos div{min-width:0}
+.datos div+div{padding-left:40px;border-left:1px solid var(--linea)}
+.datos dt{font-size:var(--t1);color:var(--tinta-2);line-height:1.35}
+.datos dd{order:-1;font-size:var(--t3);font-weight:700;line-height:1.3;white-space:nowrap}
+.datos div{display:flex;flex-direction:column}
+
+/* ---- elegir y pedir ------------------------------------------------------ */
+.compra{position:sticky;top:min(calc(var(--alto-barra) + 20px),calc(100vh - var(--panel,0px) - 16px));padding:22px;border:1px solid var(--linea);border-radius:var(--radio);background:#fff;box-shadow:var(--sombra)}
+.compra fieldset{border:0;margin-inline:0;margin-bottom:0;padding:0;min-width:0}
+.compra>:first-child{margin-top:0}
+.compra legend,main .compra__titulo{padding:0;margin-bottom:10px;font-size:var(--t3);font-weight:700;line-height:1.25}
+.compra>*+*{margin-top:14px}
+.compra input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+
+.opcion{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 22px;gap:0 12px;align-items:center;min-height:66px;padding:9px 14px 9px 9px;border:1.5px solid var(--linea);background:#fff;cursor:pointer}
+.opcion+.opcion{margin-top:-1.5px}
+.opcion:first-of-type{border-radius:var(--radio) var(--radio) 0 0}
+.opcion:last-of-type{border-radius:0 0 var(--radio) var(--radio)}
+.opcion b{display:block;line-height:1.25}
+.opcion__que{display:block;margin-top:1px;font-size:var(--t1);line-height:1.35;color:var(--tinta-2)}
+.opcion svg{display:block;width:48px;height:48px;border-radius:9px}
+.opcion svg .cielo{fill:#dfe6f6}
+.opcion svg .noche{fill:#27346f}
+.opcion svg .lejos{fill:#8d9bcc}
+.opcion svg .cerca{fill:var(--azul)}
+.opcion svg .astro{fill:var(--tono)}
+.opcion svg .luna,.opcion svg .ojo{fill:#fff}
+.opcion svg .borde{stroke:#fff;stroke-width:1.5}
+.opcion svg .camino,.opcion svg .capa{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.opcion svg .capa{stroke:var(--azul);stroke-width:3}
+.opcion svg .capa--tono{stroke:var(--tono)}
+.opcion::after{content:"";width:22px;height:22px;border:2px solid #a9b3c9;border-radius:50%;background:#fff}
+.opcion:has(:checked){z-index:1;border-color:var(--azul);background:var(--hielo)}
+.opcion:has(:checked)::after{border:7px solid var(--azul)}
+.opcion:has(:focus-visible),.par label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:2px;z-index:2}
+@media(hover:hover){.opcion:hover{border-color:var(--azul);z-index:1}}
+
+/* la segunda elección, siempre de a dos y siempre en el mismo lugar */
+.par{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:var(--radio);background:var(--hielo)}
+.par label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:7px 12px;border-radius:var(--radio-s);cursor:pointer;line-height:1.25}
+/* de a tres o más: una lista, un renglón cada una */
+.par--lista{grid-template-columns:1fr}
+.par--lista label{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+.par b{font-weight:700}
+.par span{font-size:var(--t1);color:var(--tinta-2)}
+.par label:has(:checked){background:#fff;box-shadow:0 1px 5px rgba(19,27,48,.18)}
+.par label:has(:checked) b{color:var(--azul-fuerte)}
+.par label:has(:disabled){cursor:default}
+.par label:has(:disabled) b{color:var(--tinta-2)}
+
+.cuando{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dato{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dato__rotulo{font-size:var(--t1);font-weight:600;white-space:nowrap}
+.cuando .personas{display:flex;height:48px}
+.cuando .personas output{flex:1}
+.cuando .campo{padding-left:12px}
+
+.lleva{display:flex;align-items:center;gap:14px}
+.lleva__foto{flex:none;width:92px;height:62px;border-radius:var(--radio-s);overflow:hidden;background:var(--hielo)}
+.lleva b{display:block;line-height:1.3}
+.lleva span{font-size:var(--t1);color:var(--tinta-2);line-height:1.35}
+
+.compra .precio__monto{font-size:var(--t4)}
+.compra .precio__monto small{font-size:var(--t2)}
+.compra__nota{font-size:var(--t1);color:var(--tinta-2);text-align:center;text-wrap:pretty}
+/* el lugar del precio y del botón queda guardado mientras llega el catálogo */
+.precio--viaje{min-height:66px}
+.precio--viaje .precio__quien{margin-top:8px;color:var(--tinta)}
+.es-espera{visibility:hidden}
+.compra__botones{display:grid;gap:10px}
+.compra__botones .boton{width:100%}
+.compra__otra+.compra__otra,.compra__nota+.compra__otra{margin-top:4px}
+.compra__otra{font-size:var(--t1);color:var(--tinta-2);text-align:center}
+.compra__otra a{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:600;text-underline-offset:3px}
+
+/* ---- el resto ------------------------------------------------------------ */
+.parte{padding-top:clamp(44px,4.6vw,68px)}
+.parte>h2{margin-bottom:20px}
+
+.incluye{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.incluye h3{padding-bottom:10px;border-bottom:1px solid var(--linea);font-size:var(--t2)}
+.incluye li{position:relative;padding:10px 0 0 32px;line-height:1.4;text-wrap:pretty}
+.incluye li::before{content:"";position:absolute;left:3px;top:15px;width:14px;height:8px;border:solid var(--azul);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.incluye__aparte li::before{left:3px;top:14px;width:14px;height:14px;border:0;transform:none;background:linear-gradient(var(--tinta-2),var(--tinta-2)) 50%/14px 2px no-repeat,linear-gradient(var(--tinta-2),var(--tinta-2)) 50%/2px 14px no-repeat}
+
+.paseo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,3.4vw,48px);align-items:start}
+.trazo{position:relative;border-radius:var(--radio);overflow:hidden;background:#efe6d8}
+.trazo img{position:absolute;inset:0;width:100%;height:100%}
+.trazo svg{position:relative;display:block;width:100%;height:auto}
+/* .dibujo va en el <g>: el mapa repetido con <use> no ve las clases de afuera */
+.dibujo path,.dibujo use{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dibujo .camino{stroke:#fff;stroke-width:2.4}
+.dibujo .ruta-borde{stroke:#fff;stroke-width:8}
+.dibujo .ruta{stroke:var(--tono);stroke-width:4}
+/* en el escritorio el camino se va pintando hasta el paso que se lee */
+.dibujo .ruta--hecha{stroke-dasharray:var(--avance,100) 100;stroke-dashoffset:0;transition:stroke-dasharray .5s}
+.paseo.es-vivo .ruta:not(.ruta--hecha){stroke-opacity:.38}
+.dibujo .dique{fill:#8fb4cf;stroke:#6f9abb;stroke-width:.6}
+.dibujo .salar{fill:#fff;stroke:#b9b0a6;stroke-width:1}
+.dibujo .limite{stroke:#4a556f;stroke-width:1.6;stroke-dasharray:7 4 1 4}
+.dibujo .tropico{stroke:#4a556f;stroke-width:1;stroke-dasharray:2 5}
+.dibujo .parada{fill:#fff;stroke:var(--tinta);stroke-width:2}
+.dibujo text{font:600 13.5px/1 var(--font);fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-opacity:.85;stroke-width:3.5px;stroke-linejoin:round}
+.dibujo .lugar{font-size:16px;font-weight:700}
+.dibujo .zona{font-size:12.5px;font-weight:500;fill:#3b4560}
+.dibujo .agua{font-size:12.5px;font-weight:500;fill:#2c5a80}
+.dibujo .pais{font-size:12px;font-weight:700;letter-spacing:.14em;fill:#4a556f}
+.dibujo .escala{stroke:#4a556f;stroke-width:1.5}
+.dibujo .escala__km{font-size:11.5px;fill:#3b4560}
+/* los números son enlaces a su paso: el círculo mide 26 px y el lugar para tocar, 44 */
+.pin{position:absolute;display:grid;place-items:center;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--tono);color:#fff;font-size:var(--t1);font-weight:700;line-height:1;text-decoration:none;box-shadow:0 0 0 2.5px #fff,0 2px 6px 2px rgba(19,27,48,.28);transition:transform .2s,background .2s}
+.pin::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.pin--junto::after{inset:0}   /* dos números pegados: cada uno responde en su círculo */
+.pin:hover,.pin.es-actual{transform:scale(1.28);z-index:1}
+.paseo.es-vivo .pin:not(.es-actual,.es-hecho,:hover){background:#fff;color:var(--tono);box-shadow:0 0 0 2px var(--tono),0 2px 6px 2px rgba(19,27,48,.2)}
+.paseo__mapa{position:sticky;top:calc(var(--alto-barra) + 20px)}
+.paseo .nota{margin-top:10px}
+.paseo .nota:has(a){margin-top:4px}
+.paseo .nota a{display:inline-flex;align-items:center;min-height:44px}
+.paseo .nota a{color:var(--azul);font-weight:600;text-underline-offset:3px}
+.paseo .credito{display:block;font-size:.8125rem;line-height:1.4}
+.paseo .credito a{display:inline;min-height:0;color:inherit;font-weight:400}
+
+.pasos li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 16px;padding-bottom:26px;scroll-margin-top:0}
+.pasos li:last-child{padding-bottom:0}
+.pasos li:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--linea)}
+.pasos__n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tono);color:#fff;font-size:var(--t1);font-weight:700;text-decoration:none;transition:box-shadow .2s}
+a.pasos__n{position:relative}
+a.pasos__n::after{content:"";position:absolute;inset:-6px}
+.es-actual>.pasos__n{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--tono)}
+.pasos__n svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pasos h3{padding-top:4px;font-size:var(--t3)}
+.pasos p{margin-top:4px;color:var(--tinta-2);text-wrap:pretty}
+.pasos b{color:var(--tinta)}
+.paso__fotos{display:flex;gap:6px;height:clamp(190px,46vw,232px);margin-top:14px}
+.paso__fotos .foto{flex:2 1 0;color:#fff}
+.paso__fotos .foto+.foto{flex:1 1 0}
+/* el lugar, sobre la foto: el fondo oscuro da 7:1 o más aun sobre la nieve */
+.paso__pie{position:absolute;left:0;bottom:0;display:block!important;max-width:100%;padding:6px 12px 7px;border-radius:0 var(--radio-s) 0 0;background:rgba(19,27,48,.78);font-size:var(--t1);line-height:1.35}
+
+/* ---- las fotos en grande: un <dialog>; sin JavaScript, una tira en la página ---- */
+.fotos__tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.fotos__tira>li{scroll-snap-align:center;scroll-snap-stop:always}
+.fotos__marco{aspect-ratio:var(--w)/var(--h)}
+.fotos figcaption{line-height:1.45}
+html:not(.js) .fotos{display:block;position:static;width:auto;max-width:none;margin:clamp(44px,4.6vw,68px) 0 0;padding:0;border:0;color:inherit}
+html:not(.js) .fotos__tira{gap:14px;margin-top:20px;padding-bottom:12px}
+html:not(.js) .fotos__tira>li{flex:0 0 auto}
+html:not(.js) .fotos__marco{height:300px;max-width:84vw}
+html.js .fotos{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e1426;color:#fff}
+html.js .fotos[open]{display:grid;grid-template:"cabeza" auto "tira" minmax(0,1fr) "minis" auto/minmax(0,1fr)}
+.fotos::backdrop{background:#0e1426}
+html.js .fotos__titulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fotos__cabeza{grid-area:cabeza;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px}
+.fotos__cuenta{font-weight:600;font-variant-numeric:tabular-nums}
+.fotos button{color:inherit;cursor:pointer}
+.fotos__boton{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14)}
+.fotos__boton:hover{background:rgba(255,255,255,.28)}
+.fotos__boton:disabled{visibility:hidden}
+.fotos :focus-visible{outline:3px solid #fff;outline-offset:2px}
+html.js .fotos__tira:focus-visible{outline-offset:-3px}
+html.js .fotos__tira{grid-area:tira;scrollbar-width:none}
+html.js .fotos__tira::-webkit-scrollbar{display:none}
+html.js .fotos__tira>li{flex:0 0 100%;display:grid;place-items:center;padding:0 clamp(0px,7vw,104px)}
+html.js .fotos figure{display:flex;flex-direction:column;align-items:center;width:100%}
+/* nunca más grande que el original, ni más alta que el lugar que queda */
+html.js .fotos__marco{width:min(100%,var(--w)*1px,(100dvh - var(--aparte,250px))*var(--w)/var(--h));background:#1a2340}
+html.js .fotos figcaption{margin-top:14px;padding:0 20px;max-width:640px;text-align:center;text-wrap:balance;color:#d5dcec}
+.fotos figcaption b{display:block;color:#fff}
+html:not(.js) .fotos figcaption{margin-top:10px;max-width:84vw}
+html:not(.js) .fotos figcaption b{color:inherit}
+.fotos__ir{grid-area:tira;align-self:center;z-index:1;margin:0 20px 60px}
+.fotos__ir--sig{justify-self:end}
+.fotos__minis{grid-area:minis;display:flex;justify-content:safe center;gap:8px;overflow-x:auto;padding:12px 20px 18px;scrollbar-width:none}
+.fotos__minis button{flex:none;width:84px;height:56px;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a2340;opacity:.55;transition:opacity .2s}
+.fotos__minis button:hover,.fotos__minis [aria-current]{opacity:1}
+.fotos__minis [aria-current]{box-shadow:0 0 0 2px #0e1426,0 0 0 4px #fff}
+.fotos__minis img{width:100%;height:100%;object-fit:cover;object-position:var(--foco,50% 50%);transform:scale(var(--zoom,1.35));transform-origin:var(--foco,50% 50%)}
+html.con-fotos{overflow:hidden}
+
+.nota--fecha{margin-top:16px}
+
+.vehiculos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vehiculos .foto{aspect-ratio:3/2}
+.vehiculos figcaption{margin-top:12px;line-height:1.4}
+.vehiculos figcaption b{display:block;font-size:var(--t3);line-height:1.25}
+.vehiculos figcaption span{color:var(--tinta-2)}
+.vehiculos+p{margin-top:18px;color:var(--tinta-2);max-width:62ch;text-wrap:pretty}
+.v-4x4{--foco:57% 78%;--zoom:1.75}
+.v-combi{--foco:52% 58%;--zoom:1.12}
+
+.confianza{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.confianza dt{font-weight:700;line-height:1.35}
+.confianza dd{margin-top:3px;color:var(--tinta-2);line-height:1.45}
+
+.tramos{display:grid;gap:0}
+main .plegado__cuerpo .tramos div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--linea)}
+main .plegado__cuerpo .tramos dt{margin:0}
+main .plegado__cuerpo .tramos dd{margin:0}
+main .plegado__cuerpo .tramos dd:first-of-type{font-weight:700;color:var(--tinta);white-space:nowrap}
+main .plegado__cuerpo .tramos dd+dd{grid-column:1/-1}
+
+.despues{border-top:1px solid var(--linea);margin-top:var(--seccion)}
+.despues__cabeza{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:24px}
+.despues__cabeza a{display:inline-flex;align-items:center;min-height:44px}
+.despues .f-purmamarca{--foco:98% 30%;--zoom:1.5}   /* sin el poste ni las zonas difuminadas */
+.sueltos{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:30px;font-size:1rem}
+.sueltos a{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:600;text-underline-offset:3px}
+
+/* la barra del teléfono se corre mientras el botón del bloque está a la vista */
+.wa-bar{transition:transform .2s}
+.wa-bar.es-de-mas{transform:translateY(110%)}
+/* en la copia con precios: el precio, WhatsApp chico y «Reservar» */
+.wa-bar .precio{flex:1.1}
+.wa-bar .precio p{margin:0}
+.wa-bar .precio__monto small{display:block;line-height:1.2}
+.wa-bar .btn-reservar{flex:1;background:var(--azul);border-color:var(--azul);color:#fff}
+.wa-bar .precio~.btn-wa{flex:0 0 auto;padding-inline:16px}
+.wa-bar .precio~.btn-wa span{display:none}
+.wa-bar.es-solo-wa .btn-wa{flex:1}
+.wa-bar.es-solo-wa .btn-wa span{display:inline}
+
+@media(max-width:1080px) and (min-width:881px){.viaje{grid-template-columns:minmax(0,1fr) 372px}.compra{padding:18px}.paseo{grid-template-columns:1fr}.paseo__mapa{position:static}.trazo{max-width:400px}}
+@media(max-width:880px){
+  /* al ir con el teclado, nada queda debajo de la barra fija */
+  html{scroll-padding-bottom:110px}
+  .viaje{display:block}
+  .viaje__inicio{display:flex;flex-direction:column;padding-top:0}
+  .portada{order:-1;display:block;margin-inline:calc(-1*var(--margen));height:clamp(214px,56vw,420px)}
+  .portada .foto--inicio{border-radius:0}
+  .portada__mas{display:none}
+  .fotos__ir{display:none}
+  html.js .fotos{--aparte:232px}
+  html.js .fotos__tira>li{padding:0}
+  html.js .fotos__marco{border-radius:0}
+  .fotos__minis button{width:64px;height:46px}
+  .viaje .crumbs{margin-top:2px}
+  /* en un renglón: la página actual, que ya dice el título, se corta con puntos */
+  .viaje .crumbs ol{flex-wrap:nowrap;align-items:center}
+  .viaje .crumbs li{flex:none}
+  .viaje .crumbs li:last-child{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .viaje .crumbs li:last-child::before{display:inline-block;vertical-align:2px}
+  .titulo{margin-top:2px}
+  .titulo small{margin-bottom:5px;font-size:var(--t1)}
+  .frase{margin-top:10px;font-size:var(--t2)}
+  .datos{margin-top:16px}
+  .viaje__compra{padding-top:26px}
+  .compra{position:static;padding:0;border:0;box-shadow:none}
+  .paseo{grid-template-columns:minmax(0,1fr)}
+  .paseo__mapa{position:static}
+  .trazo{max-width:420px}
+}
+/* en la tableta entran el mapa y los pasos, uno al lado del otro */
+@media(min-width:721px) and (max-width:880px){.paseo{grid-template-columns:300px minmax(0,1fr)}.paseo__mapa{position:sticky}}
+@media(max-width:720px){
+  .datos{gap:0;justify-content:space-between}
+  .datos div+div{padding-left:14px}
+  .datos div:not(:last-child){padding-right:12px}
+  .datos div:nth-child(2){flex:1 1 0;min-width:auto}
+  .incluye{grid-template-columns:1fr;gap:26px}
+  .vehiculos{gap:14px}
+  .vehiculos figcaption b{font-size:var(--t2)}
+  .vehiculos figcaption span{font-size:var(--t1)}
+  .confianza{grid-template-columns:1fr;gap:16px}
+  .dato__rotulo{letter-spacing:-.01em}
+  .viaje .plegado>summary{min-height:58px;font-size:var(--t2)}
+  /* otros destinos: en renglón, para que el cierre no pese más que el viaje */
+  .despues .grilla{gap:0}
+  .despues .tarjeta{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--linea)}
+  .despues .tarjeta__foto{aspect-ratio:4/3;border-radius:var(--radio-s)}
+  .despues .tarjeta__cuerpo{padding:0}
+  .despues .tarjeta__nombre{font-size:var(--t2)}
+  .despues .tarjeta__linea{display:none}
+  .despues__cabeza{margin-bottom:14px}
+  .sueltos{margin-top:18px}
+}
+@media(max-width:480px){.wa-bar .precio__monto{font-size:clamp(var(--t2),5vw,var(--t3))}.datos dd{font-size:clamp(var(--t2),5vw,var(--t3))}.par label{padding-inline:10px}}
+.confianza+.confianza__google{margin-top:20px}
+.confianza__google a{color:var(--azul);text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.portada__mas img,.paso__fotos img,.pin,.dibujo .ruta--hecha{transition:none}}

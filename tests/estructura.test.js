@@ -99,19 +99,20 @@ test('la CSS trae las reglas de mobile de la revisión de agosto', () => {
 // aprobada (opción A) son tres puertas apiladas que entran en la primera
 // pantalla, y toda la puerta es un enlace a su hub: sin carrusel no hay nada
 // que deslizar, y el aviso no puede volver solo.
-test('en el teléfono las puertas de la portada se apilan y toda la puerta es un enlace', () => {
+// Desde el 01/01/2027 valen para las portadas EN y PT; la española tiene diseño propio.
+test('en el teléfono las puertas de las portadas EN y PT se apilan y toda la puerta es un enlace', () => {
   const mobile = css.slice(css.indexOf('@media(max-width:720px){\n  .hero-grid'));
   const bloque = mobile.slice(0, mobile.indexOf('\n}\n'));
   assert.match(bloque, /\.puertas-grid\{grid-template-columns:1fr;/, 'las puertas no se apilan en una columna');
   assert.match(bloque, /\.puerta h2 a::after\{content:"";position:absolute;inset:0\}/,
     'la puerta entera dejó de ser un enlace en el teléfono');
-  assert.ok(index.indexOf('<section class="puertas"') > -1, 'no están las puertas');
-  assert.ok(!index.includes('class="swipe-hint"'), 'volvió el aviso de deslizar sin carrusel');
+  for (const p of ['en/index.html', 'pt/index.html']) assert.ok(paginas[p].includes('<section class="puertas"'), `${p}: no están las puertas`);
+  for (const p of ['index.html', 'en/index.html', 'pt/index.html']) assert.ok(!paginas[p].includes('class="swipe-hint"'), `${p}: volvió el aviso de deslizar sin carrusel`);
 });
 
 test('todo botón verde de WhatsApp lleva el logo inline', () => {
   const botones = [...index.matchAll(/<a class="[^"]*\bbtn-wa\b[^"]*"[^>]*>([\s\S]*?)<\/a>/g)];
-  assert.ok(botones.length >= 4, `se esperaban al menos 4 botones btn-wa, hay ${botones.length}`);
+  assert.ok(botones.length >= 3, `se esperaban al menos 3 botones btn-wa, hay ${botones.length}`);
   for (const [entero, cuerpo] of botones) {
     assert.ok(cuerpo.includes('<svg'), `botón sin logo: ${entero.slice(0, 80)}...`);
   }
@@ -134,15 +135,14 @@ test('todas las páginas cargan Google Analytics con el ID de la propiedad', () 
 test('#nosotros conserva su foto de flota y la columna que la sostiene', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const seccion = index.match(/<section class="block" id="nosotros">([\s\S]*?)<\/section>/);
+  const seccion = index.match(/<section class="quienes" id="nosotros"[^>]*>([\s\S]*?)<\/section>/);
   assert.ok(seccion, 'no está la sección #nosotros');
-  assert.match(seccion[1], /class="nosotros-grid"/, '#nosotros perdió la grilla de texto + foto');
+  assert.match(seccion[1], /class="ancho quienes__grilla"/, '#nosotros perdió la grilla de texto + foto');
   const img = seccion[1].match(/<img src="\/(assets\/[^"]+)"[^>]*alt="([^"]+)"/);
   assert.ok(img, '#nosotros se quedó sin foto');
   assert.ok(fs.existsSync(path.join(__dirname, '..', img[1])),
     `#nosotros apunta a ${img[1]}, que no existe en assets/`);
-  assert.match(css, /\.nosotros-grid\{display:grid;grid-template-columns:1\.1fr \.9fr/,
-    'falta la grilla de dos columnas de .nosotros-grid');
-  assert.match(css, /\.nosotros-grid\{grid-template-columns:1fr[;}]/,
-    'falta el colapso a una columna de .nosotros-grid en mobile');
+  const portada = fs.readFileSync(path.join(__dirname, '..', 'css', 'portada.css'), 'utf8');
+  assert.match(portada, /\.quienes__grilla\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/, 'falta la grilla de dos columnas');
+  assert.match(portada, /\.quienes__grilla\{grid-template-columns:1fr[;}]/, 'falta el colapso a una columna en el teléfono');
 });

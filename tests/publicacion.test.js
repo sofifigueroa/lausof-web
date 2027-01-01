@@ -162,7 +162,7 @@ test('cada imagen y URL del sitio en el JSON-LD es un archivo que la exportació
       }
     }
   }
-  assert.ok(imagenes.includes('https://www.lausof.com/assets/og-combi-dique.jpg'), 'la ficha de la portada perdió su foto');
+  assert.ok(imagenes.includes('https://www.lausof.com/assets/og-combi-dique-v2.jpg'), 'la ficha de la portada perdió su foto');
 
   // Control en rojo: la ficha de la portada vuelve a nombrar la foto retirada.
   const conRetirada = (rel) => (rel === 'index.html'

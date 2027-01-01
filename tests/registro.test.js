@@ -14,7 +14,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { paginasEs, sinComentarios } = require('./util.js');
+const { conPlantilla, paginasEs, sinComentarios } = require('./util.js');
 
 // Páginas que siguen en "vos" (medido el 31/12/2026).
 const EN_VOS = new Set([
@@ -86,4 +86,58 @@ for (const [nombre, html] of Object.entries(paginasEs)) {
 
 test('la lista de páginas en vos sólo nombra páginas que existen', () => {
   for (const nombre of EN_VOS) assert.ok(nombre in paginasEs, `${nombre} no existe`);
+});
+
+/* ---- las reglas de texto del 31/12/2026, 22:00 -----------------------------
+   Valen para toda página en español con el diseño nuevo (PRINCIPALES, en
+   scripts/menu.mjs): una que se suma entra sola. Las de un viaje se miran
+   también como quedan en la copia con precios. */
+
+const llano = (html) => sinComentarios(html).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+// Los títulos grandes: H1, H2 y el renglón de cada plegado. El nombre de un
+// servicio en su tarjeta (H3, «Vehículo con chofer por un día») no es un título grande.
+const titulosDe = (html) => [...sinComentarios(html).matchAll(/<(h1|h2|summary)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => llano(m[2]).trim());
+
+const REGLAS_2200 = [
+  ['aclara quién atiende', /contestador|call center|(?:atiende|contesta|responde) (?:alguien|una persona)/i],
+  ['cantidad o fecha de las reseñas', /\d+ reseñas|de 5,? ?\(|reseñas \(/i],
+  ['compara Compartido con Privado', /Privado (?:cuesta|sale) (?:menos|lo mismo)|el guía va aparte/i],
+  ['otro medio de transporte', /\bcolectivos?\b|\bmicros?\b|\b(?:mini|auto|ómni)bus(?:es)? de línea|\bremis(?:es)?\b|\btaxis?\b|autos? de alquiler|alquil(?:ar|e|er de) (?:un )?(?:auto|coche)/i],
+  ['excursión u operador de otros', /\b[Hh]ay excursiones|\bde otr[oa]s? (?:operador|empresa|agencia)(?:es|s)?\b|sitio oficial del tren/i],
+  ['promete una sola forma de guía', /guía(?: de turismo)?,? y (?:un )?chofer|chofer,? y (?:un )?guía|viaja también un guía|viaja un guía de turismo/i],
+];
+const problemas2200 = (html) => [
+  ...titulosDe(html).filter((t) => /con chofer/i.test(t)).map((t) => `«con chofer» en un título: ${t}`),
+  ...REGLAS_2200.flatMap(([que, re]) => { const m = llano(html).match(re); return m ? [`${que}: «${m[0]}»`] : []; }),
+  ...(/trenalasnubes\.com\.ar/.test(sinComentarios(html)) ? ['enlaza a otro operador'] : []),
+  ...[...sinComentarios(html).matchAll(/<(?:summary|h3)>¿El chofer hace de guía\?<\/(?:summary|h3)>\s*(?:<div[^>]*>\s*)?<p>([^<]*)/g)]
+    .filter((m) => !/el mismo chofer/.test(m[1])).map(() => 'la pregunta del guía no dice que puede ser el mismo chofer'),
+];
+
+test('las reglas del 31/12/2026 reconocen lo que él marcó y dejan pasar lo nuestro', () => {
+  for (const mal of ['<h1>Excursiones y traslados con chofer en Salta</h1>', '<p>El teléfono lo atiende alguien de la empresa, no un contestador.</p>',
+    '<p>Sin call center: atiende alguien de la empresa.</p>', '<p>4,9 de 5, con 9 reseñas (03/11/2026)</p>', '<p>4,9 de 5 (03/11/2026)</p>',
+    '<p>Privado sale lo mismo y el vehículo es solo para su grupo.</p>', '<dd>Hay colectivos de línea desde la terminal de ómnibus de Salta.</dd>',
+    '<dd>Hay excursiones de día completo a Cachi, en grupo o privadas.</dd>', '<dd>Es una excursión aparte, de otro operador.</dd>', '<p>Puede ir en auto de alquiler o en taxi.</p>',
+    '<p>Salida con guía y chofer.</p>', '<p>En Compartido viaja también un guía de turismo.</p>', '<h3>¿El chofer hace de guía?</h3><p>El chofer conoce el camino.</p>']) {
+    assert.ok(problemas2200(mal).length, `no detecta ${mal}`);
+  }
+  for (const bien of ['<h1>Excursiones y traslados en Salta</h1><p>En 4x4 o combi con chofer.</p>', '<h3>Vehículo con chofer por un día</h3>', '<p>Reseñas en Google: 4,9 de 5</p>',
+    '<p>De su hotel, la terminal de ómnibus o el aeropuerto.</p>', '<p>Una excursión privada de día completo.</p>', '<p>Salida con guía.</p>',
+    '<h3>¿El chofer hace de guía?</h3><p>Según el viaje, el guía es el mismo chofer o una persona que va con él.</p>', '<h2>Para agencias de turismo</h2>']) {
+    assert.deepStrictEqual(problemas2200(bien), [], bien);
+  }
+});
+
+test('las páginas con el diseño nuevo cumplen las reglas del 31/12/2026, en los dos estados', async () => {
+  const { PRINCIPALES } = await import('../scripts/menu.mjs');
+  const { conViaje } = await import('../scripts/viajes.mjs');
+  const malas = [];
+  for (const nombre of PRINCIPALES.filter((n) => n in paginasEs)) {
+    const html = paginasEs[nombre];
+    malas.push(...problemas2200(html).map((p) => `${nombre}: ${p}`));
+    if (conPlantilla(html)) malas.push(...problemas2200(conViaje(html, nombre, { precio: true })).map((p) => `${nombre}, copia con precios: ${p}`));
+  }
+  assert.deepStrictEqual(malas, []);
 });

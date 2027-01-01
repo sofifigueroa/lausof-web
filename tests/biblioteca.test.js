@@ -92,7 +92,7 @@ test('las páginas usan sólo fotos del manifiesto y el manifiesto dice dónde e
 // Una excepción, del 31/12/2026: en Salinas Grandes y San Pedro de Atacama la
 // combi frente al salar (original de 1280 px, no hay uno más grande) reemplaza
 // a una foto de 1200 px de un estacionamiento con autos ajenos.
-const ENCABEZADO_1280 = '/assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v1.webp';
+const ENCABEZADO_1280 = '/assets/fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2.webp';
 test('una foto de la biblioteca en un encabezado mide al menos 1600 px de ancho', () => {
   for (const [nombre, html] of Object.entries(paginas)) {
     const cabeza = sinComentarios(html).match(/<div class="page-head-photo[^"]*" role="presentation">([\s\S]*?)<\/div>/);

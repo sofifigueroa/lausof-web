@@ -35,7 +35,7 @@
 export const LIMITES = { titulo: 65, descripcion: 160 };
 
 export const LARGOS = {
-  'index.html': 'título de la portada: los cinco servicios de la decisión del 03/11/2026',
+  'index.html': 'título de la portada: abre con excursiones y traslados y conserva los servicios de la decisión del 03/11/2026',
   'en/index.html': 'título de la portada en inglés: Tours, Mining, Airport y Charter (tests/seo.test.js)',
   'pt/index.html': 'título de la portada en portugués: Passeios, mineração, aeroporto y charter (tests/seo.test.js)',
 };
@@ -98,7 +98,7 @@ export const METADATOS = {
     "descripcion": "Lausof SRL ha llevado delegaciones y grupos a torneos de golf en el NOA. Fotos de esos eventos y contacto por WhatsApp para traslados especiales."
   },
   "index.html": {
-    "titulo": "Transporte de Pasajeros en Salta: Turismo, Minería, Empresas, Aeropuerto, Charter | Lausof",
+    "titulo": "Excursiones y traslados en Salta: aeropuerto, minería, empresas y charter | Lausof",
     "descripcion": "Turismo y excursiones, personal para minería y empresas, cargas refrigeradas, aeropuerto y charter para grupos en Salta y Jujuy, con habilitación CNRT."
   },
   "logistica-minera.html": {

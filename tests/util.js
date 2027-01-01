@@ -55,6 +55,16 @@ if (fs.existsSync(dirPt)) {
 
 const paginas = { ...paginasEs, ...paginasEn, ...paginasPt };
 
+// Las páginas de un viaje con el diseño del 31/12/2026 (scripts/viajes.mjs) no
+// llevan encabezado, franja, «Datos del viaje» ni el bloque «Precios y reserva»:
+// las prueba tests/viajes.test.js. Las piezas de siempre siguen en las otras
+// páginas; sus tests usan, en lugar de cada una, el cuerpo de una página de ruta
+// de antes, guardada en fixtures/, con el <head> y el nombre de la de hoy.
+const conPlantilla = (html) => html.includes('<!-- GENERADO:PLANTILLA ');
+const cuantasConPlantilla = Object.values(paginas).filter(conPlantilla).length;
+const cuerpoDeAntes = leer('tests/fixtures/pagina-de-ruta.html').replace(/^[\s\S]*?(?=<body)/, '');
+const paginasDeAntes = Object.fromEntries(Object.entries(paginas).map(([n, html]) => [n, conPlantilla(html) ? html.replace(/<body[\s\S]*$/, () => cuerpoDeAntes) : html]));
+
 // ---------------------------------------------------------------------------
 // Mapa de gemelas ES ↔ EN. ÚNICA fuente de verdad de qué página tiene versión
 // en inglés: de acá salen el hreflang recíproco, el selector de idioma, el
@@ -163,15 +173,16 @@ const rutaDe = (archivo) => urlDe(archivo).slice(DOMINIO.length);
 
 
 // Reseñas de Google (03/11/2026): el único texto sobre reseñas permitido fuera
-// de la portada es un enlace simple al perfil real, con el puntaje y la
-// cantidad que muestra Google en público y la fecha en que se leyeron. Sin
-// marcado de reseñas, sin citas, sin puntajes inventados (BUILD-BRIEF).
+// de la portada es un enlace simple al perfil real, con el puntaje que muestra
+// Google en público. Sin marcado de reseñas, sin citas, sin puntajes inventados
+// (BUILD-BRIEF). En español, desde el 31/12/2026, sin la fecha de lectura y sin
+// la cantidad hasta que pase de 50; inglés y portugués todavía llevan las dos.
 // `sinEnlaceResenas` saca ese renglón exacto para que las guardias que vedan
 // hablar de reseñas sigan cortando cualquier otro texto.
 const RESENAS = 'https://www.google.com/maps?cid=13700114490953273065';
 // Dos formas, las dos de scripts/bloques.mjs: el renglón de la franja (y del
 // cierre) y el de la lista de pruebas del hub de empresas (ronda 4, 08/11/2026).
-const RENGLON_RESENAS = /<span><a href="https:\/\/www\.google\.com\/maps\?cid=13700114490953273065" target="_blank" rel="noopener"><b>(?:Reseñas en Google|Google reviews|Avaliações no Google)<\/b><\/a>: (?:4,9 de 5, con 9 reseñas \(03\/11\/2026\)|4\.9 out of 5 from 9 reviews \(November 3, 2026\)|4,9 de 5, com 9 avaliações \(03\/11\/2026\))<\/span>|<li><b><a href="https:\/\/www\.google\.com\/maps\?cid=13700114490953273065" target="_blank" rel="noopener">(?:Reseñas en Google|Google reviews)<\/a><\/b>(?:4,9 de 5, con 9 reseñas \(03\/11\/2026\)|4\.9 out of 5 from 9 reviews \(November 3, 2026\))<\/li>/g;
+const RENGLON_RESENAS = /<span><a href="https:\/\/www\.google\.com\/maps\?cid=13700114490953273065" target="_blank" rel="noopener"><b>(?:Reseñas en Google|Google reviews|Avaliações no Google)<\/b><\/a>: (?:4,9 de 5|4\.9 out of 5 from 9 reviews \(November 3, 2026\)|4,9 de 5, com 9 avaliações \(03\/11\/2026\))<\/span>|<li><b><a href="https:\/\/www\.google\.com\/maps\?cid=13700114490953273065" target="_blank" rel="noopener">(?:Reseñas en Google|Google reviews)<\/a><\/b>(?:4,9 de 5|4\.9 out of 5 from 9 reviews \(November 3, 2026\))<\/li>/g;
 const sinEnlaceResenas = (html) => html.replace(RENGLON_RESENAS, '');
 
 // Plazo de respuesta (decisión 1A de Lautaro, 05/11/2026,
@@ -207,6 +218,7 @@ const PANEL_FLOTA = { es: 'documentacion-flota', en: 'fleet-documents' };
 const PORTALES = ['SICOP', 'Exactian', 'Minexus'];
 
 module.exports = {
+  conPlantilla, cuantasConPlantilla, paginasDeAntes,
   ASUNTO_FLOTA,
   PANEL_FLOTA,
   PORTALES,

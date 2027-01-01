@@ -11,7 +11,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { paginas, pares, paresPt, sinComentarios } = require('./util.js');
+const { paginasDeAntes: paginas, pares, paresPt, sinComentarios } = require('./util.js');
 const t = require('../js/tienda.js');
 
 const raiz = path.join(__dirname, '..');
@@ -96,8 +96,8 @@ test('mapa: cada página y su gemela existen y coinciden con los pares del sitio
     for (const b of o.bloques) for (const s of b.servicios) assert.ok(s.clave in SERVICIOS, `${es}: ${s.clave} sin unidad`);
     if (o.cabeza) assert.strictEqual(o.cabeza, o.bloques[0].servicios[0].clave, `${es}: el encabezado muestra el primer servicio`);
   }
-  assert.strictEqual(pares[HUB.paginas.es], HUB.paginas.en);
-  assert.strictEqual(paresPt[HUB.paginas.es], HUB.paginas.pt);
+  assert.strictEqual(pares['turismo.html'], HUB.paginas.en);
+  assert.strictEqual(paresPt['turismo.html'], HUB.paginas.pt);
 });
 
 /* ---- la salida con el perfil demo ---------------------------------------- */
@@ -174,7 +174,7 @@ test('el encabezado: línea de precio y «Ver precios y reservar» sólo donde e
   }
 });
 
-test('el hub de turismo: cada tarjeta de circuito lleva su zona de precio, en los tres idiomas', async () => {
+test('el hub de turismo en inglés y portugués: cada tarjeta de circuito lleva su zona de precio', async () => {
   const { HUB } = await cargar();
   const out = await salida();
   for (const archivo of Object.values(HUB.paginas)) {
@@ -183,7 +183,7 @@ test('el hub de turismo: cada tarjeta de circuito lleva su zona de precio, en lo
   }
 });
 
-test('el hub: la línea de cada tarjeta dice la ruta del servicio que reserva, en los tres idiomas; www conserva la suya', async () => {
+test('el hub: la línea de cada tarjeta dice la ruta del servicio que reserva, en inglés y portugués; www conserva la suya', async () => {
   const { HUB } = await cargar();
   const out = await salida();
   const linea = (html, titulo) => sinComentarios(html).match(new RegExp(`<h3>${titulo}[^<]*</h3>\\s*<p>([^<]+)</p>`))[1];
@@ -817,8 +817,8 @@ test('el bloque: el contador inerte en el HTML, la región viva vacía de precio
   // En la página EN, las palabras de EN.
   assert.match(out['en/salta-to-cafayate-transfer.html'], /<label for="personas-precios">People<\/label>[\s\S]*aria-label="Remove one person"[\s\S]*aria-valuetext="2 people"/);
   // El hub: los controles bajo la bajada, con su propia región.
-  const hub = out['turismo.html'];
-  assert.match(hub, /<p class="sub">[^<]+<\/p><!-- GENERADO:TIENDA hub-controles -->\n {6}<div class="tienda-controles" data-tienda-controles data-inerte>[\s\S]*?id="personas-destinos"[\s\S]*?data-tienda-vivo>Cargando precios…<\/p><!-- \/GENERADO:TIENDA -->/);
+  const hub = out['en/tours-and-transfers.html'];
+  assert.match(hub, /<p class="sub">[^<]+<\/p><!-- GENERADO:TIENDA hub-controles -->\n {6}<div class="tienda-controles" data-tienda-controles data-inerte>[\s\S]*?id="personas-destinos"[\s\S]*?data-tienda-vivo>Loading prices…<\/p><!-- \/GENERADO:TIENDA -->/);
   // La 4x4 mensual (bloque secundario): sin controles propios.
   const cuatro = out['alquiler-4x4.html'];
   assert.strictEqual((sinEstilos(cuatro).match(/data-tienda-controles/g) || []).length, 1);
@@ -865,7 +865,8 @@ test('la unidad que dicen los textos cambia en <main> y en <head>, y ninguna fra
       const antes = partes(paginas[archivo])[parte];
       const despues = partes(out[archivo])[parte];
       for (const [de, a] of pares) {
-        assert.ok(antes.includes(de) && !despues.includes(de), `${archivo} <${parte}>: «${de}»`);
+        // Donde la frase de la vitrina sólo agrega algo a la de www, la de www sigue adentro.
+        assert.ok(antes.includes(de) && (a.includes(de) || !despues.includes(de)), `${archivo} <${parte}>: «${de}»`);
         assert.ok(despues.includes(a), `${archivo} <${parte}>: falta «${a}»`);
       }
     }
@@ -891,12 +892,11 @@ test('el mapa cruza el catálogo por clave, por id o por el nombre de la semilla
   assert.strictEqual(t.buscar(cat, { clave: 'iruya_2d', nombre: 'Iruya en 2 días (noche en Iruya)' }), null);
 });
 
-test('el hub: «Destinos» en la demo, en los tres idiomas; producción conserva su título', async () => {
+test('el hub en inglés y portugués: «Destinos» en la demo; producción conserva su título', async () => {
   const out = await salida();
-  assert.match(out['turismo.html'], /<h2><!-- GENERADO:TIENDA destinos -->Destinos <span class="tienda-chip" data-tienda-chip>PRECIOS DE PRUEBA<\/span><!-- \/GENERADO:TIENDA --><\/h2>/);
   assert.match(out['en/tours-and-transfers.html'], /<h2><!-- GENERADO:TIENDA destinos -->Destinations <span class="tienda-chip" data-tienda-chip>TEST PRICES<\/span><!-- \/GENERADO:TIENDA --><\/h2>/);
   assert.match(out['pt/passeios-e-traslados.html'], /<h2><!-- GENERADO:TIENDA destinos -->Destinos <span class="tienda-chip" data-tienda-chip>PREÇOS DE TESTE<\/span><!-- \/GENERADO:TIENDA --><\/h2>/);
-  assert.match(paginas['turismo.html'], /<h2>Destinos<\/h2>/);
+  assert.match(paginas['en/tours-and-transfers.html'], /<h2>Destinations<\/h2>/);
   const sinSitio = await salida(perfilDemo({ sitio: null, app: null, clave: null }));
   assert.strictEqual(sinSitio['turismo.html'], paginas['turismo.html']);
 });
@@ -970,6 +970,8 @@ test('textos: los tres idiomas tienen las mismas claves, y ninguno dice lo que l
   // Sólo pesos (3e §5 A): ningún texto de moneda, ni «Aprox.»; nunca «$» ni «≈».
   for (const [idioma, textos] of Object.entries(TEXTOS)) {
     for (const [id, valor] of Object.entries(textos)) {
+      // «por vehículo» va sólo junto al monto de la lista, donde otros viajes dicen «por persona» (diseño del 31/12/2026).
+      if (id === 'tienda.lista.por_vehiculo') continue;
       assert.doesNotMatch(valor, /\bdesde\s+(ARS|USD|\$|\d)|a partir de|\bfrom\s+(ARS|USD|\$|\d)|starting at|orientativ|Apacheta|tienda|e-commerce|carrito|comprar|tarifario|seña|respondemos|a la brevedad|por vehículo|per vehicle|por veículo|\$|≈|US\$/i, `${idioma} ${id}`);
       assert.doesNotMatch(valor, /\ba(pp|p)rox|aproximad|BCRA|\{aprox|\{codigo\}|\{cotizacion\}/i, `${idioma} ${id}: sin conversión`);
       assert.ok(!/^tienda\.(moneda\.|vivo\.(moneda|ars|aprox)$)/.test(id), `${idioma} ${id}: sin textos de moneda`);

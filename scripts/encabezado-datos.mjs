@@ -12,6 +12,9 @@
                     clase   una clase de más para la nav (hub-crumbs: las migas
                             del hub de empresas van entre la barra y el
                             encabezado)
+                    sinMiga true: la página no la muestra (las PRINCIPALES, que
+                            abren con la foto); sigue siendo un nivel de las
+                            demás y su BreadcrumbList se revisa igual
      NODOS[idioma]  los niveles que no son una página con su propia miga, o
                     que en las migas de otras páginas se nombran distinto: las
                     secciones del hub de empresas (#cargas, #personal…), el
@@ -88,7 +91,7 @@ export const MIGAS = {
   "traslados-empresas.html": { nombre: "Traslados corporativos", padre: "/empresas-y-mineria.html#personal" },
   "traslados-fiesta-del-milagro.html": { nombre: "Fiesta del Milagro", padre: "/peregrinaciones-eventos.html" },
   "traslados-trail-jujuy-utmb.html": { nombre: "Trail en Jujuy", padre: "/clubes-deportivos.html" },
-  "turismo.html": { nombre: "Turismo en Salta y Jujuy" },
+  "turismo.html": { nombre: "Turismo en Salta y Jujuy", sinMiga: true },
   "viajes-de-estudio.html": { nombre: "Viajes de estudio" },
   "viajes-internacionales.html": { nombre: "Viajes internacionales", padre: "/turismo.html" },
   "en/4x4-rental.html": { nombre: "4x4 pickup rental" },

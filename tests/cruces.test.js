@@ -41,7 +41,8 @@ const zonaRe = (nombre) => new RegExp(`<!-- GENERADO:${nombre}[\\s\\S]*?<!-- \\/
 const zonas = (html, nombre) => html.match(zonaRe(nombre)) || [];
 // La página sin el menú ni el enlace del pie (los dos caminos permitidos por
 // T2) y sin comentarios.
-const cuerpo = (html) => sinComentarios(html.replace(zonaRe('MENU'), '').replace(zonaRe('CRUCE'), ''));
+// Sin el menú, ni las columnas del pie que lo repiten (GENERADO:PIE, las PRINCIPALES), ni el cruce.
+const cuerpo = (html) => sinComentarios(html.replace(zonaRe('MENU'), '').replace(zonaRe('CRUCE'), '').replace(zonaRe('PIE'), ''));
 const destinos = (html) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
   .map((m) => archivoDe(m[1])).filter(Boolean);
 
@@ -87,7 +88,8 @@ test('T1: ninguna página de turismo enlaza, muestra o prefija cargas fuera del 
     for (const [, tipo] of html.matchAll(/\bdata-prefill="([^"]+)"/g)) {
       assert.ok(!PREFILL_CARGA.includes(tipo), `${nombre}: un contacto con prefill de carga (${tipo})`);
     }
-    const foto = html.match(FOTO_CARGA);
+    // El tren de la Puna es un paisaje del viaje a San Antonio de los Cobres, no una carga nuestra.
+    const foto = html.replaceAll('/tren-de-carga-puna-', '/').match(FOTO_CARGA);
     assert.strictEqual(foto, null, `${nombre} muestra una foto de carga: ${foto && foto[0]}`);
   }
 });

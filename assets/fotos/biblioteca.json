@@ -3,7 +3,7 @@
  "fotos": [
   {
    "id": "F0002",
-   "archivo": "cargas-frio/camion-termico-ripio-puna-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-termico-ripio-puna-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1115,
    "alto": 1600,
@@ -11,7 +11,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "b55cb9901b977481f24a8955d12d62393d4df8e0e2440b115289ff292145c4b5",
+   "sha256": "8b533f86eed3d6ddef91f9338205b5056573dc1b8846fccbf4a50df2abeb0b80",
    "usos": []
   },
   {
@@ -94,9 +94,14 @@
     "producciones.html",
     "pt/passeios-e-traslados.html",
     "pt/traslado-salta-uyuni.html",
+    "salinas-grandes-desde-salta.html",
     "transporte-de-personal-obras-de-litio.html",
     "traslado-aeropuerto-salta.html",
     "traslado-salta-cachi.html",
+    "traslado-salta-cafayate.html",
+    "traslado-salta-purmamarca-tilcara-humahuaca.html",
+    "traslado-salta-san-antonio-de-los-cobres.html",
+    "traslado-salta-san-pedro-de-atacama.html",
     "traslado-salta-uyuni.html",
     "traslado-tren-a-las-nubes.html",
     "traslado-uyuni-salta.html",
@@ -106,7 +111,7 @@
   },
   {
    "id": "F0044",
-   "archivo": "pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 622,
    "alto": 1280,
@@ -114,12 +119,17 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "e7c95a8b540517d3f2317744c7f700f7d4edd63a848bc454507e8b4f60dd0449",
-   "usos": []
+   "sha256": "481e3a8aff291407e7e79792372f348d301539d0dfa61c24fe9cb1b74898187a",
+   "usos": [
+    "index.html",
+    "salinas-grandes-desde-salta.html",
+    "traslado-salta-san-pedro-de-atacama.html",
+    "turismo.html"
+   ]
   },
   {
    "id": "F0045",
-   "archivo": "pasajeros-combis/minibus-portal-fiambala-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-portal-fiambala-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1600,
    "alto": 900,
@@ -127,12 +137,12 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "e221802fd9087e51373227f3138eb2b522c579d3efd380a618eea074fa10acdc",
+   "sha256": "dcd13e962261a3b5c86eaff3b62f25680b64d49573bcc4f488a3438eb4122505",
    "usos": []
   },
   {
    "id": "F0046",
-   "archivo": "pasajeros-combis/minibus-lago-cordillera-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-lago-cordillera-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1600,
    "alto": 1200,
@@ -140,7 +150,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "412de30cc83655601d04b13d5e7eb1421db1ce912ae6fe2d8ead00dfa7284831",
+   "sha256": "76c8e64031a3aa8097cf0e2a94a7c9775327a3fe55a59d03f16683aee166f692",
    "usos": [
     "en/international-trips.html",
     "viajes-de-estudio.html",
@@ -149,7 +159,7 @@
   },
   {
    "id": "F0047",
-   "archivo": "pasajeros-combis/minibus-ruta-monte-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-ruta-monte-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 960,
    "alto": 1280,
@@ -157,12 +167,12 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "c7343f5ad3f97faf6a2c1473c2335136b8e4d8b44aa3cd1c7cee6712bdfff6f1",
+   "sha256": "9aef5e93f151e835a61910b02bef8f19abf3781e0ea9668682b6c147593358b2",
    "usos": []
   },
   {
    "id": "F0051",
-   "archivo": "pasajeros-combis/minibus-puente-la-caldera-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-puente-la-caldera-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1600,
    "alto": 1067,
@@ -170,14 +180,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "683ea1453fa929ffc172ed3433bac6c882958e8c951d553c4927d652d196ec02",
+   "sha256": "a94154ad288f0d5d829515c0d6d930eeed3e586f8fc56f7d240edd2f1493fd3d",
    "usos": [
     "clubes-deportivos.html"
    ]
   },
   {
    "id": "F0053",
-   "archivo": "pasajeros-combis/minibus-cartel-la-caldera-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-cartel-la-caldera-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1600,
    "alto": 1067,
@@ -185,14 +195,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "737882a3b8795a4190f29d9e895fb986c1cc590c6759970fa9ef05b542238a77",
+   "sha256": "7c8316c4f6714bd9707ab131199058d59bafde592c94062efe0b8705c5d8401e",
    "usos": [
     "traslados-empresas.html"
    ]
   },
   {
    "id": "F0058",
-   "archivo": "pasajeros-combis/combi-sprinter-dique-lausof-v1.webp",
+   "archivo": "pasajeros-combis/combi-sprinter-dique-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1600,
    "alto": 1067,
@@ -200,13 +210,15 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "592c1df25451df366c29a2db1295f1d979eb9b988087f9dc188f9fd0418ec164",
+   "sha256": "301ee10e550a5d188a3cc378f8aaa8d824532e1b8b8f7ac4edc29f234d73b0e3",
    "usos": [
     "alquiler-combi-con-chofer-salta.html",
     "en/minibus-with-driver-salta.html",
     "en/wedding-transportation.html",
     "galeria.html",
-    "traslados-casamientos.html"
+    "index.html",
+    "traslados-casamientos.html",
+    "turismo.html"
    ]
   },
   {
@@ -220,7 +232,10 @@
    "lote": "lote-1",
    "aprobada": "2026-11-06",
    "sha256": "c75ab5e57c315f031cec9232f766b3557ac757ec33d268df69ad5723d6a2f771",
-   "usos": []
+   "usos": [
+    "index.html",
+    "traslado-salta-san-antonio-de-los-cobres.html"
+   ]
   },
   {
    "id": "F0064",
@@ -272,7 +287,9 @@
    "lote": "lote-1",
    "aprobada": "2026-11-06",
    "sha256": "685bbd40b83255ec9ffef2fa89d1e318bbb1d2253d8e8bb90ac136213717b879",
-   "usos": []
+   "usos": [
+    "traslado-salta-san-antonio-de-los-cobres.html"
+   ]
   },
   {
    "id": "F0075",
@@ -285,7 +302,11 @@
    "lote": "lote-1",
    "aprobada": "2026-11-06",
    "sha256": "437048025f75aecc316719174afd7b1991018c3e8312d5e2818c0784073ad315",
-   "usos": []
+   "usos": [
+    "traslado-salta-cachi.html",
+    "traslado-salta-cafayate.html",
+    "turismo.html"
+   ]
   },
   {
    "id": "F0077",
@@ -300,7 +321,13 @@
    "sha256": "9b3aecd343ee9781888dffcc566ec57e7c17aeaeff91432852abfbf6f44adbd3",
    "usos": [
     "en/tours-and-transfers.html",
+    "index.html",
     "pt/passeios-e-traslados.html",
+    "salinas-grandes-desde-salta.html",
+    "traslado-salta-cachi.html",
+    "traslado-salta-cafayate.html",
+    "traslado-salta-purmamarca-tilcara-humahuaca.html",
+    "traslado-salta-san-antonio-de-los-cobres.html",
     "turismo.html"
    ]
   },
@@ -315,19 +342,22 @@
    "lote": "lote-1",
    "aprobada": "2026-11-06",
    "sha256": "3da97eaa6865cabfbb59ac840e3895d8eb96a300c60f5b8af3fbce438b8eebb6",
-   "usos": []
+   "usos": [
+    "traslado-salta-san-antonio-de-los-cobres.html",
+    "turismo.html"
+   ]
   },
   {
    "id": "F0083",
-   "archivo": "turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1.webp",
+   "archivo": "turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.webp",
    "categoria": "turismo-destinos",
    "ancho": 1280,
-   "alto": 960,
+   "alto": 732,
    "alt_es": "Purmamarca, al pie del cerro de los Siete Colores, en Jujuy",
    "credito": "Lausof SRL",
    "lote": "lote-2",
    "aprobada": "2026-11-06",
-   "sha256": "2d10c0f8a4ce70e2d6da47801a59946ab43c1c6e97bc7be106e391d3182960c4",
+   "sha256": "84b59f2b052e129e5a252afe193cb98d1a0b9ffb3395d0d6f9b7c69b615d21a9",
    "usos": [
     "en/salinas-grandes-from-salta.html",
     "en/salta-to-purmamarca-tilcara-humahuaca.html",
@@ -336,12 +366,15 @@
     "en/san-pedro-de-atacama-to-salta.html",
     "en/tours-and-transfers.html",
     "en/uyuni-to-salta.html",
+    "index.html",
     "pt/passeios-e-traslados.html",
     "pt/salinas-grandes-saindo-de-salta.html",
     "pt/traslado-salta-purmamarca-tilcara-humahuaca.html",
     "pt/traslado-salta-san-pedro-de-atacama.html",
     "pt/traslado-salta-uyuni.html",
     "salinas-grandes-desde-salta.html",
+    "traslado-salta-cachi.html",
+    "traslado-salta-cafayate.html",
     "traslado-salta-purmamarca-tilcara-humahuaca.html",
     "traslado-salta-san-pedro-de-atacama.html",
     "traslado-salta-uyuni.html",
@@ -362,11 +395,14 @@
    "lote": "lote-1",
    "aprobada": "2026-11-06",
    "sha256": "3bb9d52b5e31a3cdbb157df81e13306d9b69ca097ee1278819ad32ce684669bd",
-   "usos": []
+   "usos": [
+    "traslado-salta-cachi.html",
+    "traslado-salta-cafayate.html"
+   ]
   },
   {
    "id": "F0096",
-   "archivo": "cargas-frio/camioneta-y-camion-termico-nieve-lausof-v1.webp",
+   "archivo": "cargas-frio/camioneta-y-camion-termico-nieve-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 899,
    "alto": 1599,
@@ -374,12 +410,12 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "f6053788863fa81d2af05a5f4393542c44f5be36516d1fcb7c265b802a9f2532",
+   "sha256": "5b5bec2230362bb4270e5c65056dbb9bb8ea7ceac04b2a3325fc5e82fbaca08b",
    "usos": []
   },
   {
    "id": "F0103",
-   "archivo": "4x4/caravana-flota-tolar-grande-lausof-v1.webp",
+   "archivo": "4x4/caravana-flota-tolar-grande-lausof-v2.webp",
    "categoria": "4x4",
    "ancho": 1600,
    "alto": 900,
@@ -387,7 +423,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "5f6267e54ac7436354ad18ee9367d05781d60fa6c5b7379ec65225414beceaa6",
+   "sha256": "6c4e29df4f9a836fee25deb32295dfe6f96c2b6f4cc36e6ac296f5693a7dd478",
    "usos": [
     "en/film-production-logistics.html",
     "producciones.html"
@@ -395,7 +431,7 @@
   },
   {
    "id": "F0104",
-   "archivo": "cargas-frio/camiones-termicos-y-camionetas-puna-lausof-v1.webp",
+   "archivo": "cargas-frio/camiones-termicos-y-camionetas-puna-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1600,
    "alto": 900,
@@ -403,7 +439,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-2",
    "aprobada": "2026-11-06",
-   "sha256": "9128e30e072ee9371ee46ef256475d15cba60526f959a8061f5bfa68e762a8a2",
+   "sha256": "c735f701821d5a1afe6f1213d0f05b2e80dc8854176037688710dace228f6628",
    "usos": [
     "en/mining-logistics.html",
     "logistica-minera.html"
@@ -411,7 +447,7 @@
   },
   {
    "id": "F0108",
-   "archivo": "4x4/camionetas-4x4-barro-lausof-v1.webp",
+   "archivo": "4x4/camionetas-4x4-barro-lausof-v2.webp",
    "categoria": "4x4",
    "ancho": 1600,
    "alto": 1200,
@@ -419,14 +455,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "4d08b6b2c967166fff4b3e5eaf5ea301c0c811282ee87e919ab2fb7aa2f56df7",
+   "sha256": "e09215b5261d4bc74616f6399495ab0581e355edff37c75373cee0e866f72350",
    "usos": [
     "galeria.html"
    ]
   },
   {
    "id": "F0110",
-   "archivo": "4x4/camionetas-4x4-cerros-de-roca-lausof-v1.webp",
+   "archivo": "4x4/camionetas-4x4-cerros-de-roca-lausof-v2.webp",
    "categoria": "4x4",
    "ancho": 1600,
    "alto": 1200,
@@ -434,14 +470,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "3f2af1543eee28cbd4c8f866b17412f66b3695cf3d9062253c463d54b2b14162",
+   "sha256": "275272088fce58feecdf454dedc944454c7bd2348966c962565df93ed0918587",
    "usos": [
     "galeria.html"
    ]
   },
   {
    "id": "F0113",
-   "archivo": "4x4/camioneta-4x4-y-camion-termico-tierra-roja-lausof-v1.webp",
+   "archivo": "4x4/camioneta-4x4-y-camion-termico-tierra-roja-lausof-v2.webp",
    "categoria": "4x4",
    "ancho": 590,
    "alto": 1280,
@@ -449,7 +485,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "b0e8bf1feabca464b143e40aff280cff07b3d63f2384ec2db29a00782c39e346",
+   "sha256": "8db1af41e76be9ff53830eaf9df4bca8144ce2db33908b25550884d6a28a8339",
    "usos": []
   },
   {
@@ -467,7 +503,7 @@
   },
   {
    "id": "F0144",
-   "archivo": "cargas-frio/camion-termico-iveco-puna-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-termico-iveco-puna-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1600,
    "alto": 900,
@@ -475,16 +511,17 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "1fd6a62a180eec760c580970d8deb78b5e7dff127bd4f1ef5ca3a34a8e03353d",
+   "sha256": "fa316b1794f59094c11ba0f2bff737008d145e9db12ee492fbe0395257071c19",
    "usos": [
     "cargas-refrigeradas.html",
     "en/refrigerated-freight.html",
-    "galeria.html"
+    "galeria.html",
+    "index.html"
    ]
   },
   {
    "id": "F0145",
-   "archivo": "cargas-frio/camion-4x4-refrigerado-puertas-abiertas-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-4x4-refrigerado-puertas-abiertas-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1280,
    "alto": 960,
@@ -492,7 +529,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-2",
    "aprobada": "2026-11-06",
-   "sha256": "9e9f64676d5ed2f1f4aaa243dab271234c8025a48cbf0251cdf23a1a4c022896",
+   "sha256": "85396519004b4d654433e75eb041df7d8b700362da878f465205e911015d36db",
    "usos": [
     "en/mining-logistics.html",
     "galeria.html",
@@ -501,7 +538,7 @@
   },
   {
    "id": "F0150",
-   "archivo": "cargas-frio/camion-termico-iveco-frente-volcan-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-termico-iveco-frente-volcan-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1600,
    "alto": 900,
@@ -509,14 +546,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "791622e1b4c8b6b716bd374c861f64bc8e16e2eb06d9d8dd532bed28a42e79ab",
+   "sha256": "11a18e749a62121fa84cd93082ede21c0a0240622b82e092ce2f7d131e591209",
    "usos": [
     "galeria.html"
    ]
   },
   {
    "id": "F0152",
-   "archivo": "cargas-frio/camion-4x4-refrigerado-atardecer-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-4x4-refrigerado-atardecer-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 780,
    "alto": 1040,
@@ -524,14 +561,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-2",
    "aprobada": "2026-11-06",
-   "sha256": "2aa19ce2be3a1172b7fdfe168189a33b2e8bc0ac65c90155568106d9c5f44278",
+   "sha256": "1c81a588bfa5b2e61a4fbc0f41ec413701322f824c4feeda28c2df1e82ab781d",
    "usos": [
     "galeria.html"
    ]
   },
   {
    "id": "F0163",
-   "archivo": "cargas-frio/camion-termico-camino-nevado-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-termico-camino-nevado-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 899,
    "alto": 1599,
@@ -539,7 +576,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "b73ab9965fa4cd0070fe6492405eb9d10c75c429e0fc217fce479562147f309b",
+   "sha256": "1bfef6b5cab4f1d7cd1a933a294fed6b5876fd0265938306e5fd718938ed43b9",
    "usos": []
   },
   {
@@ -558,14 +595,13 @@
     "en/film-production-logistics.html",
     "en/index.html",
     "en/refrigerated-freight.html",
-    "index.html",
     "producciones.html",
     "pt/index.html"
    ]
   },
   {
    "id": "F0184",
-   "archivo": "cargas-frio/camion-termico-furgon-abierto-rampa-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-termico-furgon-abierto-rampa-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1280,
    "alto": 960,
@@ -573,7 +609,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "6d4bf8a5fef7a43b034be0aaede4ffb1fe26bfd91b66ef68c625b9b9a3808eff",
+   "sha256": "dd218848e6bc4d2bcb660dbe4471a0a7a098d25c71f8875840551a97f4adead3",
    "usos": [
     "cargas-refrigeradas.html",
     "en/refrigerated-freight.html",
@@ -582,7 +618,7 @@
   },
   {
    "id": "F0193",
-   "archivo": "cargas-frio/camion-4x4-refrigerado-frente-lausof-v1.webp",
+   "archivo": "cargas-frio/camion-4x4-refrigerado-frente-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1200,
    "alto": 1600,
@@ -590,14 +626,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-2",
    "aprobada": "2026-11-06",
-   "sha256": "f059f6293904bcf5394d528725de6f552fa85b3b5bfbb9b6e4931011a1a18b70",
+   "sha256": "08dcce6e6db923378cdc419bcb4f5fc8c3b66ce38a729de4eacb736994c12234",
    "usos": [
     "galeria.html"
    ]
   },
   {
    "id": "F0254",
-   "archivo": "4x4/camioneta-4x4-baliza-cerros-nevados-lausof-v1.webp",
+   "archivo": "4x4/camioneta-4x4-baliza-cerros-nevados-lausof-v2.webp",
    "categoria": "4x4",
    "ancho": 1280,
    "alto": 720,
@@ -605,7 +641,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-2",
    "aprobada": "2026-11-06",
-   "sha256": "bc28d22d7cb2f4984079a1f264a450e8743ad25e18dc3cd0dc99900b1466ce01",
+   "sha256": "3a125bbc61c4902ae9267296ac05f10ac14b4a28414405eefcc8e98217fae8bc",
    "usos": [
     "alquiler-4x4.html",
     "empresas-y-mineria.html",
@@ -648,7 +684,7 @@
   },
   {
    "id": "F0284",
-   "archivo": "pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v1.webp",
+   "archivo": "pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1280,
    "alto": 960,
@@ -656,7 +692,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "7f7b8a79d4912ca4d042b5c68f2e8d8b9baa61f89f2ec94a6657c13cfaa25d6e",
+   "sha256": "d4fc62f8624dde868407d5440ed0d32748333463062c8525aaf072f1af52b9f6",
    "usos": [
     "en/salinas-grandes-from-salta.html",
     "en/salta-to-san-pedro-de-atacama.html",
@@ -665,13 +701,18 @@
     "pt/salinas-grandes-saindo-de-salta.html",
     "pt/traslado-salta-san-pedro-de-atacama.html",
     "salinas-grandes-desde-salta.html",
+    "traslado-salta-cachi.html",
+    "traslado-salta-cafayate.html",
+    "traslado-salta-purmamarca-tilcara-humahuaca.html",
+    "traslado-salta-san-antonio-de-los-cobres.html",
     "traslado-salta-san-pedro-de-atacama.html",
-    "traslado-san-pedro-de-atacama-salta.html"
+    "traslado-san-pedro-de-atacama-salta.html",
+    "turismo.html"
    ]
   },
   {
    "id": "F0317",
-   "archivo": "pasajeros-combis/minibus-formaciones-de-roca-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-formaciones-de-roca-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1200,
    "alto": 1600,
@@ -679,12 +720,12 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "08c655700eb0680266a6e58bdde9498b277fa9a1be36a960f6b665fd0842053b",
+   "sha256": "234c3bd5cb8d5c47587cd018bca9de92cddbf2ac4575939d5f678faff1973bc2",
    "usos": []
   },
   {
    "id": "F0321",
-   "archivo": "pasajeros-combis/minibus-entrada-la-caldera-lausof-v1.webp",
+   "archivo": "pasajeros-combis/minibus-entrada-la-caldera-lausof-v2.webp",
    "categoria": "pasajeros-combis",
    "ancho": 1600,
    "alto": 1067,
@@ -692,14 +733,14 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "30f90bbeaeadba4a52cc71dcc6db6241a48d17a1a3b78125728adc4ead720b06",
+   "sha256": "0eb10ac50a2900e03b5b18e85dcf06da6e7f7147eeba056b82e5f37f49ab271d",
    "usos": [
     "charter-recitales.html"
    ]
   },
   {
    "id": "F0340",
-   "archivo": "cargas-frio/camioneta-y-camion-termico-altura-lausof-v1.webp",
+   "archivo": "cargas-frio/camioneta-y-camion-termico-altura-lausof-v2.webp",
    "categoria": "cargas-frio",
    "ancho": 1280,
    "alto": 576,
@@ -707,7 +748,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "0b798530ac550288f36819c6cef4e25c862a8dc49370f1313e21a0aed27a43d0",
+   "sha256": "4127c32abb83fa9708b75dd4693be1fcf9ae238eb1406f62dccd70dbe39a6bbe",
    "usos": []
   },
   {
@@ -727,7 +768,7 @@
   },
   {
    "id": "F0425",
-   "archivo": "autoelevadores/autoelevadores-lonking-patio-atras-lausof-v1.webp",
+   "archivo": "autoelevadores/autoelevadores-lonking-patio-atras-lausof-v2.webp",
    "categoria": "autoelevadores",
    "ancho": 864,
    "alto": 1152,
@@ -735,7 +776,7 @@
    "credito": "Lausof SRL",
    "lote": "lote-1",
    "aprobada": "2026-11-06",
-   "sha256": "68a47959866fc414c8858a887a848c3d0c8a4004bf98c87fe9911151c94a629d",
+   "sha256": "4e061adb6b89632a9eb8b25e673f9db7e3543ce96b0f1547d645e369088c894c",
    "usos": []
   },
   {
@@ -766,10 +807,10 @@
  "_nota_en_uso": "Todas las fotos que muestra el sitio (también fuera de assets/fotos/): «vehiculo» dice si se ve alguno, propio o ajeno, y «revisada» es el día en que alguien miró ese archivo a tamaño completo y no se lee ninguna patente. El sha256 fija la versión revisada. Una foto nueva entra acá después de mirarla; tests/biblioteca.test.js lo vigila.",
  "en_uso": [
   {
-   "archivo": "4x4-1-salinas-v2.webp",
+   "archivo": "4x4-1-salinas-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "4f9b3812ace2374e072a3c25b0ab8b5ca4785f527b4c3b08dda7b43513bd297f"
+   "revisada": "2026-12-31",
+   "sha256": "eb33fb22a9e4408c70cb08a8ae5f9c4278b233299fc373ea189c7fbb56f26c4a"
   },
   {
    "archivo": "4x4-2-hilux.webp",
@@ -778,10 +819,10 @@
    "sha256": "ffb5c0085f2f4c1ad5edfc953829ff8f8ad505ddba4c8f3232f1b7258583bd8d"
   },
   {
-   "archivo": "alquiler-4x4/og-alquiler-4x4-v2.jpg",
+   "archivo": "alquiler-4x4/og-alquiler-4x4-v3.jpg",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "6fb3b165440ccddeafbbbb4fa041ca0842a730daf782c3d4f3057919688168e3"
+   "revisada": "2026-12-31",
+   "sha256": "392de06dc73885ab96d04818ffe86265466870fcc7c3339cff2e26952a2cde71"
   },
   {
    "archivo": "autoelevadores/og-autoelevadores.jpg",
@@ -790,16 +831,16 @@
    "sha256": "508455f7271b6d828dcfe2299ddebd32ac5fad778f9b6e3cf1631d865e98f810"
   },
   {
-   "archivo": "cargas-5-flota-v2.webp",
+   "archivo": "cargas-5-flota-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "8ac051fcadaee5a555ccffb9a53b3042844aafda4844ef51a226b2770eb93064"
+   "revisada": "2026-12-31",
+   "sha256": "dc7156a433e4dc627983a8ad867fc6ea663a19f6febfdc9f60b49c70689d7a05"
   },
   {
-   "archivo": "charter/charter-1-hornocal-v2.webp",
+   "archivo": "charter/charter-1-hornocal-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "181f7ddf8de24bebfd58e732a341fb222e227835825f04a9224a71c77832da01"
+   "revisada": "2026-12-31",
+   "sha256": "45f8111b82f7d2e18b7754af46209560d6e0b230a358b27ff84f6a20fe814de1"
   },
   {
    "archivo": "charter/charter-2-grupo.webp",
@@ -808,46 +849,46 @@
    "sha256": "b256920a14eb329be22119c0e80845e6bffb3dd726f01a6fa9d3b9d64335aba4"
   },
   {
-   "archivo": "charter/charter-3-minibus-v2.webp",
+   "archivo": "charter/charter-3-minibus-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "fe5da74e896e83558ce19b184d28246a81902f1499532d2ebecdfa0a04945be8"
+   "revisada": "2026-12-31",
+   "sha256": "dc5a17c82bdc7e4eb3960d73015f7d451419a41f4ee359d6140f8ca79caab7f5"
   },
   {
-   "archivo": "charter/og-charter-v2.jpg",
+   "archivo": "charter/og-charter-v3.jpg",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "537ac6a72dd0a48bc26534bc89954b63b5b6e6f3ca69d79171c296d91c8f97f7"
+   "revisada": "2026-12-31",
+   "sha256": "c7fcfc2b941adea51f4d5f44ad45b460b394ec2620c9c70802f3cce4ca8239ae"
   },
   {
-   "archivo": "clubes/clubes-minibus-delegaciones-lausof-v2.webp",
+   "archivo": "clubes/clubes-minibus-delegaciones-lausof-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "fe5da74e896e83558ce19b184d28246a81902f1499532d2ebecdfa0a04945be8"
+   "revisada": "2026-12-31",
+   "sha256": "e20b7a05759ba6950a6b0ddf7606813d0ccbccda43aa0c6df70c3ba98a701e0d"
   },
   {
-   "archivo": "clubes/clubes-minibus-nieve-lausof-v2.webp",
+   "archivo": "clubes/clubes-minibus-nieve-lausof-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "371307c0c3b95a125ed6b1a78c5aa6e10f745e1ab37c1e5e4b74063f7587eb35"
+   "revisada": "2026-12-31",
+   "sha256": "10f3aff3748d9c587f93e2a6521fee3df284595c40a2c5b4aa55526df7dda994"
   },
   {
-   "archivo": "clubes/clubes-minibus-ruta-noa-lausof-v2.webp",
+   "archivo": "clubes/clubes-minibus-ruta-noa-lausof-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "2730d644b4770978e66eaf1af1f8fb8c4ee12ddbbb45264d9eb8708e4f37722b"
+   "revisada": "2026-12-31",
+   "sha256": "8407650fcd85b2952febfe2c8ac46d60962dce44ff8cb5907f7ef7da07193d1a"
   },
   {
-   "archivo": "clubes/og-clubes-v2.jpg",
+   "archivo": "clubes/og-clubes-v3.jpg",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "537ac6a72dd0a48bc26534bc89954b63b5b6e6f3ca69d79171c296d91c8f97f7"
+   "revisada": "2026-12-31",
+   "sha256": "c7fcfc2b941adea51f4d5f44ad45b460b394ec2620c9c70802f3cce4ca8239ae"
   },
   {
-   "archivo": "empresas/og-empresas-v2.jpg",
+   "archivo": "empresas/og-empresas-v3.jpg",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "55e3658c9b8da21669ff633560362232aa933b007da97e2c906a73f4d5aa920c"
+   "revisada": "2026-12-31",
+   "sha256": "b8e81aee47daec2a3fcc28d8e478fa658d8f502bdd7fe86233e8bc361028d9c0"
   },
   {
    "archivo": "estudio/og-estudio.jpg",
@@ -868,10 +909,10 @@
    "sha256": "2a71ecbef2f07a3f7a7708911145ed3e107fa2accffa23d2d78c43c90d2e8977"
   },
   {
-   "archivo": "eventos/og-serenata-cafayate-v2.jpg",
+   "archivo": "eventos/og-serenata-cafayate-v3.jpg",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "c5c844d32a7b8af7b0a520fa38c5be9f60bc4dc4279ad27b11e5b4f15a0df21c"
+   "revisada": "2026-12-31",
+   "sha256": "4eb947539d9566c77eb73088f9bffe82a8b03822309b04a514a2118bfd3aabb4"
   },
   {
    "archivo": "eventos/og-trail-jujuy.jpg",
@@ -892,10 +933,10 @@
    "sha256": "8cf772526991c5bb08113e9f6b61433668c10d4dc0df06d6d76874a1b09de632"
   },
   {
-   "archivo": "fotos/4x4/camioneta-4x4-baliza-cerros-nevados-lausof-v1.webp",
+   "archivo": "fotos/4x4/camioneta-4x4-baliza-cerros-nevados-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "bc28d22d7cb2f4984079a1f264a450e8743ad25e18dc3cd0dc99900b1466ce01"
+   "revisada": "2026-12-31",
+   "sha256": "3a125bbc61c4902ae9267296ac05f10ac14b4a28414405eefcc8e98217fae8bc"
   },
   {
    "archivo": "fotos/4x4/camioneta-4x4-camino-de-montana-lausof-v1.webp",
@@ -910,22 +951,22 @@
    "sha256": "ae1378b33fcdab255814eeb19b08dcaffb9bcca4fb57460ada73a2c27d713460"
   },
   {
-   "archivo": "fotos/4x4/camionetas-4x4-barro-lausof-v1.webp",
+   "archivo": "fotos/4x4/camionetas-4x4-barro-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "4d08b6b2c967166fff4b3e5eaf5ea301c0c811282ee87e919ab2fb7aa2f56df7"
+   "revisada": "2026-12-31",
+   "sha256": "e09215b5261d4bc74616f6399495ab0581e355edff37c75373cee0e866f72350"
   },
   {
-   "archivo": "fotos/4x4/camionetas-4x4-cerros-de-roca-lausof-v1.webp",
+   "archivo": "fotos/4x4/camionetas-4x4-cerros-de-roca-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "3f2af1543eee28cbd4c8f866b17412f66b3695cf3d9062253c463d54b2b14162"
+   "revisada": "2026-12-31",
+   "sha256": "275272088fce58feecdf454dedc944454c7bd2348966c962565df93ed0918587"
   },
   {
-   "archivo": "fotos/4x4/caravana-flota-tolar-grande-lausof-v1.webp",
+   "archivo": "fotos/4x4/caravana-flota-tolar-grande-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "5f6267e54ac7436354ad18ee9367d05781d60fa6c5b7379ec65225414beceaa6"
+   "revisada": "2026-12-31",
+   "sha256": "6c4e29df4f9a836fee25deb32295dfe6f96c2b6f4cc36e6ac296f5693a7dd478"
   },
   {
    "archivo": "fotos/autoelevadores/autoelevadores-lonking-patio-lausof-v1.webp",
@@ -934,28 +975,28 @@
    "sha256": "0d72a56b8d867ec95df16c8ad38343a83c3cca70a5b659329da2b00af574d906"
   },
   {
-   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-atardecer-lausof-v1.webp",
+   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-atardecer-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "2aa19ce2be3a1172b7fdfe168189a33b2e8bc0ac65c90155568106d9c5f44278"
+   "revisada": "2026-12-31",
+   "sha256": "1c81a588bfa5b2e61a4fbc0f41ec413701322f824c4feeda28c2df1e82ab781d"
   },
   {
-   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-frente-lausof-v1.webp",
+   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-frente-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "f059f6293904bcf5394d528725de6f552fa85b3b5bfbb9b6e4931011a1a18b70"
+   "revisada": "2026-12-31",
+   "sha256": "08dcce6e6db923378cdc419bcb4f5fc8c3b66ce38a729de4eacb736994c12234"
   },
   {
-   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-puertas-abiertas-lausof-v1.webp",
+   "archivo": "fotos/cargas-frio/camion-4x4-refrigerado-puertas-abiertas-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "9e9f64676d5ed2f1f4aaa243dab271234c8025a48cbf0251cdf23a1a4c022896"
+   "revisada": "2026-12-31",
+   "sha256": "85396519004b4d654433e75eb041df7d8b700362da878f465205e911015d36db"
   },
   {
-   "archivo": "fotos/cargas-frio/camion-termico-furgon-abierto-rampa-lausof-v1.webp",
+   "archivo": "fotos/cargas-frio/camion-termico-furgon-abierto-rampa-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "6d4bf8a5fef7a43b034be0aaede4ffb1fe26bfd91b66ef68c625b9b9a3808eff"
+   "revisada": "2026-12-31",
+   "sha256": "dd218848e6bc4d2bcb660dbe4471a0a7a098d25c71f8875840551a97f4adead3"
   },
   {
    "archivo": "fotos/cargas-frio/camion-termico-iveco-de-costado-lausof-v1.webp",
@@ -964,22 +1005,22 @@
    "sha256": "8f8ed717c064ddcda085fab8420f49ed42d7c74f148cf7104787d27d800986bd"
   },
   {
-   "archivo": "fotos/cargas-frio/camion-termico-iveco-frente-volcan-lausof-v1.webp",
+   "archivo": "fotos/cargas-frio/camion-termico-iveco-frente-volcan-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "791622e1b4c8b6b716bd374c861f64bc8e16e2eb06d9d8dd532bed28a42e79ab"
+   "revisada": "2026-12-31",
+   "sha256": "11a18e749a62121fa84cd93082ede21c0a0240622b82e092ce2f7d131e591209"
   },
   {
-   "archivo": "fotos/cargas-frio/camion-termico-iveco-puna-lausof-v1.webp",
+   "archivo": "fotos/cargas-frio/camion-termico-iveco-puna-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "1fd6a62a180eec760c580970d8deb78b5e7dff127bd4f1ef5ca3a34a8e03353d"
+   "revisada": "2026-12-31",
+   "sha256": "fa316b1794f59094c11ba0f2bff737008d145e9db12ee492fbe0395257071c19"
   },
   {
-   "archivo": "fotos/cargas-frio/camiones-termicos-y-camionetas-puna-lausof-v1.webp",
+   "archivo": "fotos/cargas-frio/camiones-termicos-y-camionetas-puna-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "9128e30e072ee9371ee46ef256475d15cba60526f959a8061f5bfa68e762a8a2"
+   "revisada": "2026-12-31",
+   "sha256": "c735f701821d5a1afe6f1213d0f05b2e80dc8854176037688710dace228f6628"
   },
   {
    "archivo": "fotos/interior-unidades/furgon-termico-interior-equipo-frio-lausof-v1.webp",
@@ -988,46 +1029,94 @@
    "sha256": "04e7cffcd3bd744579f13998cf55e3e990ed835844ee98dfa7d3ae7f50aaf196"
   },
   {
-   "archivo": "fotos/pasajeros-combis/combi-sprinter-dique-lausof-v1.webp",
+   "archivo": "fotos/pasajeros-combis/combi-sprinter-dique-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "592c1df25451df366c29a2db1295f1d979eb9b988087f9dc188f9fd0418ec164"
+   "revisada": "2026-12-31",
+   "sha256": "301ee10e550a5d188a3cc378f8aaa8d824532e1b8b8f7ac4edc29f234d73b0e3"
   },
   {
-   "archivo": "fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v1.webp",
+   "archivo": "fotos/pasajeros-combis/combi-sprinter-salinas-grandes-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "7f7b8a79d4912ca4d042b5c68f2e8d8b9baa61f89f2ec94a6657c13cfaa25d6e"
+   "revisada": "2026-12-31",
+   "sha256": "d4fc62f8624dde868407d5440ed0d32748333463062c8525aaf072f1af52b9f6"
   },
   {
-   "archivo": "fotos/pasajeros-combis/minibus-cartel-la-caldera-lausof-v1.webp",
+   "archivo": "fotos/pasajeros-combis/minibus-cartel-la-caldera-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "737882a3b8795a4190f29d9e895fb986c1cc590c6759970fa9ef05b542238a77"
+   "revisada": "2026-12-31",
+   "sha256": "7c8316c4f6714bd9707ab131199058d59bafde592c94062efe0b8705c5d8401e"
   },
   {
-   "archivo": "fotos/pasajeros-combis/minibus-entrada-la-caldera-lausof-v1.webp",
+   "archivo": "fotos/pasajeros-combis/minibus-entrada-la-caldera-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "30f90bbeaeadba4a52cc71dcc6db6241a48d17a1a3b78125728adc4ead720b06"
+   "revisada": "2026-12-31",
+   "sha256": "0eb10ac50a2900e03b5b18e85dcf06da6e7f7147eeba056b82e5f37f49ab271d"
   },
   {
-   "archivo": "fotos/pasajeros-combis/minibus-lago-cordillera-lausof-v1.webp",
+   "archivo": "fotos/pasajeros-combis/minibus-lago-cordillera-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "412de30cc83655601d04b13d5e7eb1421db1ce912ae6fe2d8ead00dfa7284831"
+   "revisada": "2026-12-31",
+   "sha256": "76c8e64031a3aa8097cf0e2a94a7c9775327a3fe55a59d03f16683aee166f692"
   },
   {
-   "archivo": "fotos/pasajeros-combis/minibus-puente-la-caldera-lausof-v1.webp",
+   "archivo": "fotos/pasajeros-combis/minibus-puente-la-caldera-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "683ea1453fa929ffc172ed3433bac6c882958e8c951d553c4927d652d196ec02"
+   "revisada": "2026-12-31",
+   "sha256": "a94154ad288f0d5d829515c0d6d930eeed3e586f8fc56f7d240edd2f1493fd3d"
   },
   {
-   "archivo": "fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v1.webp",
+   "archivo": "fotos/pasajeros-combis/minibus-salinas-grandes-reflejo-lausof-v2.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "2d10c0f8a4ce70e2d6da47801a59946ab43c1c6e97bc7be106e391d3182960c4"
+   "revisada": "2026-12-31",
+   "sha256": "481e3a8aff291407e7e79792372f348d301539d0dfa61c24fe9cb1b74898187a"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/camino-de-cornisa-cerros-verdes-lausof-v1.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-31",
+   "sha256": "437048025f75aecc316719174afd7b1991018c3e8312d5e2818c0784073ad315"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "9b3aecd343ee9781888dffcc566ec57e7c17aeaeff91432852abfbf6f44adbd3"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/purmamarca-cerro-de-los-siete-colores-lausof-v2.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-31",
+   "sha256": "84b59f2b052e129e5a252afe193cb98d1a0b9ffb3395d0d6f9b7c69b615d21a9"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/tren-de-carga-puna-lausof-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "685bbd40b83255ec9ffef2fa89d1e318bbb1d2253d8e8bb90ac136213717b879"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/valle-cultivos-pueblo-lausof-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "3bb9d52b5e31a3cdbb157df81e13306d9b69ca097ee1278819ad32ce684669bd"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/vicunas-camino-de-ripio-puna-lausof-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "c75ab5e57c315f031cec9232f766b3557ac757ec33d268df69ad5723d6a2f771"
+  },
+  {
+   "archivo": "fotos/turismo-destinos/vicunas-ladera-puna-lausof-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "3da97eaa6865cabfbb59ac840e3895d8eb96a300c60f5b8af3fbce438b8eebb6"
+  },
+  {
+   "archivo": "galeria/lausof-combi-trenalasnubes-apaisada.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-31",
+   "sha256": "daec7d17025ce8d6b067ef00ff474e2532e45f5a22cdcfee085f8309cc12eb1d"
   },
   {
    "archivo": "galeria/lausof-combi-trenalasnubes.webp",
@@ -1036,28 +1125,28 @@
    "sha256": "13a6f8d91b96364df4770ed4b7ddbc618dc163db2c044406a66a9a4481fe79ab"
   },
   {
-   "archivo": "galeria/lausof-combis-vehiculos-turismo-salta-v2.webp",
+   "archivo": "galeria/lausof-combis-vehiculos-turismo-salta-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "060943822682c18ce33bb39d4e65cedda57b0e866fbe354e65d132b5dc221a57"
+   "revisada": "2026-12-31",
+   "sha256": "c4e9c47903cd7fd70a80d619c0abf11b5519ad179912ce6182ab7ad5aaa1dd30"
   },
   {
-   "archivo": "galeria/lausof-minibus-nieve-v2.webp",
+   "archivo": "galeria/lausof-minibus-nieve-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "12a3d3fdeaf1883a3feebed38541a0bca59fe7ee803871912a4eb50d90585142"
+   "revisada": "2026-12-31",
+   "sha256": "57b892a914e5c8d6e910da0950f422b5838b69e0b9d8db5e99a833e2339618f1"
   },
   {
-   "archivo": "galeria/lausof-pasajeros-combi-cafayate-v2.webp",
+   "archivo": "galeria/lausof-pasajeros-combi-cafayate-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "efaad4da0b547ed26e2b556c5cbb590c76b241c56d78925905a903c331857cb5"
+   "revisada": "2026-12-31",
+   "sha256": "c0566865e19956945d87011c09330844428c46a252e5923525e75acd350da079"
   },
   {
-   "archivo": "galeria/lausof-salinasgrandes-combis-v2.webp",
+   "archivo": "galeria/lausof-salinasgrandes-combis-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "aa9b7933a6f3d36d3a58916e84b830d5bc1d7918ddbfb91a7479cb625f80627d"
+   "revisada": "2026-12-31",
+   "sha256": "48a25f3619a13f7744c9effb3ae081edfadcf93f2b5215b5a0b5d85b5ed37ca0"
   },
   {
    "archivo": "galeria/turismo-humahuaca-purmamarca-lausof.webp",
@@ -1150,34 +1239,82 @@
    "sha256": "fcbc065627a49242f58259bffee215f5ee2117b1352f7c2ec36df83598c3f523"
   },
   {
-   "archivo": "mineria-personal-v2.webp",
-   "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "506826d591049c606395ab42a1befb7ba86ee0852d17d6ba570e7c6b68b4d9d9"
+   "archivo": "mapas/relieve-cachi-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "328420e96d258290b39518db035738dbca366e7a9fd381b15a7db835a2a2d83f"
   },
   {
-   "archivo": "nosotros-flota-mixta-lausof-v2.webp",
-   "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "481c8ef0463ca0008542d4cd1a5e29174162647d75e84a8abd5d1998d8aec1ad"
+   "archivo": "mapas/relieve-cafayate-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "0263dd48fef242c0570538a22db25935277af0d8c55e33591abd0c8b8c8caee5"
   },
   {
-   "archivo": "og-combi-dique.jpg",
-   "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "f14981eccf57531c36c379d26bb6b3196129907e6ceb1a17b5d27f74300fe7c2"
+   "archivo": "mapas/relieve-cobres-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "cb9fa0205cb7be246379e13bf09e7db11e1ee0d67a8e16e9ca0df8236b58bbde"
   },
   {
-   "archivo": "og-flota-v2.jpg",
-   "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "7350fce2444e0d5aa469f4e3ca1444e2287f9b246f18b5009c52da2b5bd25d8b"
+   "archivo": "mapas/relieve-hornocal-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "54b5adfd28bd1551dc1f29571a67f3dd4c403ed6291c23bb380738b91cd8c714"
   },
   {
-   "archivo": "og-mineria-v2.jpg",
+   "archivo": "mapas/relieve-jama-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "6891ed77c1c9eb6d060757c68e444c1e97361ff2866887fed9e2617a158bec51"
+  },
+  {
+   "archivo": "mapas/relieve-quebrada-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "cd1096ff7f1cedda64151beb3f65a453ce0d2b11bfc89844a87b2df9cb62a491"
+  },
+  {
+   "archivo": "mapas/relieve-salinas-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "527205db00db3f4f232bf59be2523de24d8ef1b9f36e52bc0b984da885f6e5c9"
+  },
+  {
+   "archivo": "mapas/relieve-valles-v1.webp",
+   "vehiculo": false,
+   "revisada": "2026-12-31",
+   "sha256": "b34ab1e3098077b09b668cf0d0dad22079f4d25eb889f0a37bdfc0062e8157a2"
+  },
+  {
+   "archivo": "mineria-personal-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "4a02d60be53d3e4c3db2905ee40b5db08ddc8df33ae3ccfba9b8160b880aaf59"
+   "revisada": "2026-12-31",
+   "sha256": "bd09f555b6150f1916a1758d21f7c1d4772ca29eead7e8bc9d0673fd92a9e1b0"
+  },
+  {
+   "archivo": "nosotros-flota-mixta-lausof-v3.webp",
+   "vehiculo": true,
+   "revisada": "2026-12-31",
+   "sha256": "29de0e0c939183780e80724d246f6b56ae6d37ddbc00c749ec578f20fe39a885"
+  },
+  {
+   "archivo": "og-combi-dique-v2.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-31",
+   "sha256": "8c2a278d1f31b0c753c7da781b4e387c566a49402cd76e868bf4d87475961ef0"
+  },
+  {
+   "archivo": "og-flota-v3.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-31",
+   "sha256": "8a25550e3b22861bceca7ce86a7aa4b79a6ae0b2219f12f8b5f1f0b2ccdddaf0"
+  },
+  {
+   "archivo": "og-mineria-v3.jpg",
+   "vehiculo": true,
+   "revisada": "2026-12-31",
+   "sha256": "407cdd03bb90890c4eb96d65b39e9f0494912fdf5292836defde40482f9d8bc9"
   },
   {
    "archivo": "og-personal.jpg",
@@ -1198,22 +1335,22 @@
    "sha256": "87321ed5b49e7d40fd670bd8c0f512206c9f77bc591d99ee2bf34de9ae96860a"
   },
   {
-   "archivo": "pasajeros-3-taller-v2.webp",
+   "archivo": "pasajeros-3-taller-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "384d4cf584ef470137f9d9e34174baa9d8149c7cf14831c834d991e71fc39674"
+   "revisada": "2026-12-31",
+   "sha256": "87c233acfaafd04f6f9df8ab49c4cd7df7fd4e04ccc8e0c525361e650d16816a"
   },
   {
-   "archivo": "pasajeros-4-ruta-v2.webp",
+   "archivo": "pasajeros-4-ruta-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "0fbf97e59401dc8f378b41af0c691622bbe1f88ee5f51339ba6bc269ea6e0920"
+   "revisada": "2026-12-31",
+   "sha256": "a9876c2a01ecb625f2495a328df1f23d3a457c9426a3397e9aca1f06fe1a3b9e"
   },
   {
-   "archivo": "pasajeros-5-flota-v2.webp",
+   "archivo": "pasajeros-5-flota-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "0020778e09df1b49a03f0e68bbbaa4d3ea61e3f766851aef892b294fc338b016"
+   "revisada": "2026-12-31",
+   "sha256": "de1202a1024a2535038ee4b7e7c7f4540db2b8f0ab8f93339e1f82a250de05b3"
   },
   {
    "archivo": "peregrinaciones/og-peregrinaciones.jpg",
@@ -1222,28 +1359,28 @@
    "sha256": "f69420e5a8d7608a085f280959382739238b6df46a05d2865a951e7b85a140f5"
   },
   {
-   "archivo": "personal/personal-1-lacaldera-v2.webp",
+   "archivo": "personal/personal-1-lacaldera-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "f04d092eca68fef990cf0c87f234fb183aea69aa318893b3b84f9dd96f771e4a"
+   "revisada": "2026-12-31",
+   "sha256": "15a6506f8586bbe0598ee13eb98f8f363c5608078066d7fadcebabe78050aa74"
   },
   {
-   "archivo": "producciones/og-producciones-v2.jpg",
+   "archivo": "producciones/og-producciones-v3.jpg",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "6fb3b165440ccddeafbbbb4fa041ca0842a730daf782c3d4f3057919688168e3"
+   "revisada": "2026-12-31",
+   "sha256": "392de06dc73885ab96d04818ffe86265466870fcc7c3339cff2e26952a2cde71"
   },
   {
-   "archivo": "refrigerados-3-interior-v2.webp",
+   "archivo": "refrigerados-3-interior-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "9ef680d1b511f01a8c4ced167e261f47cf1920eed7c88ac1ce9e64cc9dd4645d"
+   "revisada": "2026-12-31",
+   "sha256": "ebb83cf617341876f30f0379e87b0983185369574298c4044876370da682b03d"
   },
   {
-   "archivo": "refrigerados-4-trasera-v2.webp",
+   "archivo": "refrigerados-4-trasera-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "c6a08122ed46a1302743d1aa5655bbe223ebf94ec2ee206535fe93a368012f01"
+   "revisada": "2026-12-31",
+   "sha256": "335e9139535a8c7c2deddeeb7f169dd85fb566e432cba9e5ec132f9b96321bea"
   },
   {
    "archivo": "turismo/catedral-de-salta-atardecer-lausof.webp",
@@ -1288,10 +1425,10 @@
    "sha256": "f56537439213a10de056dad15ec2d9122eb7d16a0c1e0602e24f54420092710b"
   },
   {
-   "archivo": "unidades/amarok-v6-2023-v2.webp",
+   "archivo": "unidades/amarok-v6-2023-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "3c022d767603c86d6b304ea856c0eb0cb2ba04f678e0331a96d33c30ce723896"
+   "revisada": "2026-12-31",
+   "sha256": "ad7fb5487bd7721115c3442c5ba6e5b2f9d746fa8b61d5e1144edb430a5f3917"
   },
   {
    "archivo": "unidades/sprinter-2016.webp",
@@ -1300,16 +1437,10 @@
    "sha256": "418c00311e5e9f2fb54e2ddad9e2c39f1c0a4887b94410af879ee8cfd471295d"
   },
   {
-   "archivo": "unidades/sprinter-2019-v2.webp",
+   "archivo": "unidades/sprinter-2019-v3.webp",
    "vehiculo": true,
-   "revisada": "2026-12-28",
-   "sha256": "b71ffe4061de1e5a6bdb8a2367a572d499afc29634caab296c4d0f40a39e477a"
-  },
-  {
-   "archivo": "fotos/turismo-destinos/iglesia-de-cachi-noche-lausof-v1.webp",
-   "vehiculo": false,
    "revisada": "2026-12-31",
-   "sha256": "9b3aecd343ee9781888dffcc566ec57e7c17aeaeff91432852abfbf6f44adbd3"
+   "sha256": "2576ddcd0dd81771530cb99891c4738cf4454c30b3876ef3c670b39c0729f140"
   }
  ]
 }

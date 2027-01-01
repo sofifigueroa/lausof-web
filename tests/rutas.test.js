@@ -11,7 +11,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { paginas, pares, urlDe, sitemap, index, sinComentarios, sinEnlaceResenas, DOMINIO } = require('./util.js');
+const { conPlantilla, paginas, pares, urlDe, sitemap, index, sinComentarios, sinEnlaceResenas, DOMINIO } = require('./util.js');
 
 const raiz = path.join(__dirname, '..');
 
@@ -65,15 +65,16 @@ for (const nombre of conMarcado) {
     assert.strictEqual(pagina.description, desc, `el WebPage de ${nombre} no repite la meta description`);
     assert.strictEqual(pagina.url, urlDe(nombre));
     assert.strictEqual(pagina.inLanguage, nombre.startsWith('en/') ? 'en' : 'es');
-    assert.strictEqual(pagina.dateModified, FECHA);
+    assert.strictEqual(pagina.dateModified, nombre === 'turismo.html' ? '2026-12-31' : FECHA); // la lista de viajes nueva
     const servicio = nodos.find((n) => n['@type'] === 'Service');
     assert.strictEqual(servicio.provider['@id'], `${DOMINIO}/#empresa`);
     assert.ok(!servicio.provider.taxID, `${nombre} redefine la empresa en vez de referenciarla`);
 
     // La miga visible dice lo mismo que el BreadcrumbList, en el mismo orden.
     const miga = sinComentarios(html).match(/<nav class="crumbs[^"]*"[^>]*>([\s\S]*?)<\/nav>/);
-    assert.ok(miga, `${nombre} no muestra la miga de pan`);
-    const visibles = [...miga[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)]
+    // turismo.html abre con la foto y marca su sección en el menú (sinMiga en encabezado-datos.mjs); el dato queda.
+    assert.strictEqual(Boolean(miga), nombre !== 'turismo.html', `${nombre}: la miga de pan`);
+    const visibles = !miga ? ['Inicio', 'Turismo en Salta y Jujuy'] : [...miga[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)]
       .map((m) => m[1].replace(/<[^>]+>/g, '').trim());
     const lista = nodos.find((n) => n['@type'] === 'BreadcrumbList').itemListElement;
     assert.deepStrictEqual(visibles, lista.map((i) => i.name), `la miga de ${nombre} no coincide con el JSON-LD`);
@@ -223,7 +224,7 @@ test('turismo.css trae las piezas compartidas y todas sus páginas piden la mism
   for (const [nombre, html] of Object.entries(paginas)) {
     const m = html.match(/css\/turismo\.css\?v=([0-9a-f]+)/);
     if (m) versiones.add(`${m[1]}`);
-    if (conMarcado.includes(nombre) || nombre === 'en/tours-and-transfers.html') {
+    if ((paginasRuta.includes(nombre) && !conPlantilla(html)) || nombre === 'en/tours-and-transfers.html') {
       assert.ok(m, `${nombre} no carga turismo.css`);
     }
   }

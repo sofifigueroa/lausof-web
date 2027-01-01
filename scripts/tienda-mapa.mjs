@@ -9,6 +9,8 @@
 // (pedido R13 a Apacheta, 7-contrato-overlay.md). Una clave que el catálogo
 // no trae no dibuja su tarjeta (3a §3.3).
 
+import { VIAJES, EN_PORTADA } from './lista-datos.mjs';
+
 // Cada servicio: qué renglón de unidad lleva (4-textos §2.3; null = sin
 // precio publicado, la tarjeta es «Pedir presupuesto») y su nombre en
 // castellano en la semilla de la demo de Apacheta (lane/demo-semilla,
@@ -32,6 +34,7 @@ export const SERVICIOS = Object.freeze({
   salinas_purma: S('excursion', 'Salinas Grandes por Purmamarca y Cuesta de Lipán'),
   salinas_sac: S('excursion', 'Vuelta a las Nubes (S. A. de los Cobres – Salinas Grandes – Purmamarca)'),
   sac_viaducto: S('excursion', 'San Antonio de los Cobres y Viaducto La Polvorilla'),
+  iruya_1d: S('excursion', 'Iruya en el día'),
   iruya_2d: S('varios_dias', 'Iruya en 2 días (noche en Iruya)'),
   tren_combo: S('tren', 'Tren a las Nubes «Solo Tren» + traslado privado (pasaje aparte)'),
   salta_jujuy: S('traslado', 'Salta – San Salvador de Jujuy (un tramo)'),
@@ -41,6 +44,7 @@ export const SERVICIOS = Object.freeze({
   spa_ida_vuelta: S('internacional_varios_dias', 'Salta – San Pedro de Atacama, ida y vuelta con un día libre'),
   uyuni_ida: S('traslado', 'Salta – Uyuni (pueblo), solo ida; el salar con operador boliviano, aparte'),
   // Por día: el renglón lleva los km incluidos de la opción (4-textos §2.3, por_dia).
+  city_tour: S('excursion', 'City Tour Salta y San Lorenzo'),
   charter_dia: S('por_dia', 'Vehículo con chofer a disposición (día, hasta 250 km)'),
   charter_medio: S('traslado', 'Vehículo con chofer a disposición (4 h, hasta 40 km)'),
   // Sin renglón en el tarifario: Apacheta los lista con `precio: null` (R9; R14 para el resto).
@@ -140,7 +144,9 @@ export const PAGINAS = Object.freeze({
 // en que aparece en la página, suma la zona de precio del día completo y
 // «Reservar»; un solo contador «Personas» bajo la bajada las mueve a todas (3c §3).
 export const HUB = Object.freeze({
-  paginas: { es: 'turismo.html', en: 'en/tours-and-transfers.html', pt: 'pt/passeios-e-traslados.html' },
+  // En español, turismo.html lista todos los viajes con las tarjetas de
+  // scripts/lista.mjs: sus precios van en cada una (js/tienda.js, «la lista»).
+  paginas: { en: 'en/tours-and-transfers.html', pt: 'pt/passeios-e-traslados.html' },
   circuitos: ['cafayate', 'cachi', 'quebrada', 'salinas_purma', 'iruya_2d', 'sac_viaducto'], // Iruya: la tarjeta dice «En dos días»
   // La línea de la tarjeta donde reserva un servicio más preciso que el viaje a
   // pedido de www (scripts/tarjetas-datos.mjs): dice lo que dice el nombre del
@@ -148,12 +154,10 @@ export const HUB = Object.freeze({
   // de los Cobres; el Hornocal es otro servicio de la Quebrada.
   lineas: {
     quebrada: {
-      es: 'El cerro de los Siete Colores y los pueblos de la Quebrada.',
       en: 'The Cerro de los Siete Colores and the villages of the gorge.',
       pt: 'O Cerro de los Siete Colores e os povoados da Quebrada.',
     },
     salinas_purma: {
-      es: 'Por Purmamarca y la Cuesta de Lipán, en unidades preparadas para la altura.',
       en: 'Through Purmamarca and the Cuesta de Lipán, in vehicles prepared for altitude.',
       pt: 'Por Purmamarca e pela Cuesta de Lipán, em veículos preparados para a altitude.',
     },
@@ -220,10 +224,6 @@ const ANTICIPACION = {
   pt: (pais) => [`uma semana de antecedência. O veículo viaja com seguro com extensão para ${pais}.`, 'uma semana de antecedência.'],
 };
 const VIAJES_INTERNACIONALES = {
-  'traslado-salta-san-pedro-de-atacama.html': [
-    PERMISO.es, INCLUYE.es('Chile'), ANTICIPACION.es('Chile'),
-    ['El precio depende de la fecha, de cuántos viajan, de si es solo ida o ida y vuelta y de la unidad que hace falta. Envíenos esos datos y le respondemos con la cotización.', PRECIO_EN_LA_TARJETA.es],
-  ],
   'en/salta-to-san-pedro-de-atacama.html': [
     PERMISO.en, INCLUYE.en('Chile'), ANTICIPACION.en('Chile'),
     ['The price depends on the date, the number of travelers, one way or return, and the vehicle the group needs. Send us those details and we reply with a price.', PRECIO_EN_LA_TARJETA.en],
@@ -258,14 +258,27 @@ const VIAJES_INTERNACIONALES = {
     ['<b>Insurance extended to the destination country.</b> The vehicle travels with the cover the international permit requires.', "<b>We handle the paperwork.</b> We file the vehicle's international trip permit and tell you which documents each passenger needs."],
   ],
 };
+// Los viajes de la lista que la oficina confirma antes, en el orden de la página.
+export const CON_CONFIRMACION = ['salinas_sac', 'valles_1d', 'iruya_1d', 'spa_ida_vuelta', 'spa_ida'];
+// Un par con `true` promete precio o reserva: si el catálogo no responde, js/tienda.js deja la frase de www.
 export const UNIDADES = Object.freeze({
+  'index.html': [
+    [EN_PORTADA.spa_ida_vuelta.linea, `${EN_PORTADA.spa_ida_vuelta.linea} La oficina le confirma la fecha.`],
+    ['Llega la cotización', 'Se reserva en línea', true],
+    ['Por escrito, para esa ruta y esas fechas.', 'Con el precio en pesos argentinos.', true],
+    ['Desde su hotel, la terminal o el aeropuerto.', 'En Privado, desde su hotel, la terminal o el aeropuerto.'],
+  ],
   ...VIAJES_INTERNACIONALES,
+  // La lista (scripts/lista.mjs) dice el vehículo por la cantidad de personas en
+  // los dos estados. Con precio cambian lo que se ofrece compartido y los viajes
+  // que la oficina mira antes.
   'turismo.html': [
-    ['Combi o 4x4, según el grupo y el equipaje.', 'Combi o 4x4, según el grupo.'],
-    ['o solo ida como traslado. Combi.', 'o solo ida como traslado. Combi o 4x4, según el grupo.'],
-    ['Camionetas 4x4 para ripio y altura', `${HASTA_4.es}, preparadas para ripio y altura`],
-    ['En las rutas asfaltadas, una combi de 19+1 plazas. Donde el camino pasa a ser de ripio o sube a la Puna (Iruya, el Hornocal), usamos una camioneta 4x4 o una combi preparada para esos caminos. Se lo indicamos al cotizar, para que no haya sorpresas al momento de la búsqueda.',
-      'Depende de cuántas personas viajen: hasta 4, en camioneta 4x4; de 5 a 19, en una combi de 19+1 plazas. Es así en todos los destinos, en asfalto o en ripio, y la tarjeta de cada destino muestra la unidad para su grupo.'],
+    ['Excursiones privadas de día completo, traslados', 'Excursiones de día completo, compartidas o privadas, traslados'],
+    ['Hasta 4 personas, en camioneta 4x4; de 5 a 19, en combi.', 'Precios en pesos argentinos. Entradas, comidas y alojamiento, aparte.'],
+    ...CON_CONFIRMACION.map((clave) => [VIAJES[clave].linea, `${VIAJES[clave].linea} ${SERVICIOS[clave].unidad.startsWith('internacional') ? 'Se reserva con al menos 72 horas de anticipación, y la oficina' : 'La oficina'} le confirma la fecha.`]),
+    ['El grupo viaja con un chofer', 'En las excursiones compartidas, el guía está incluido. En un viaje privado, el grupo viaja con un chofer'],
+    ['El precio depende de la ruta, las fechas y la cantidad de personas. Con esos datos, la cotización se envía por escrito.',
+      'Cada viaje muestra su precio en pesos argentinos. En Compartido es por persona. En los demás es por vehículo, con chofer, y depende de cuántas personas viajan.', true],
   ],
   'en/tours-and-transfers.html': [
     ['Minibus or 4x4, chosen for the group and the luggage.', 'Minibus or 4x4, depending on the group.'],
@@ -280,15 +293,6 @@ export const UNIDADES = Object.freeze({
     ['Caminhonetes 4x4 para cascalho e altitude', `${HASTA_4.pt}, preparadas para cascalho e altitude`],
     ['Nas estradas asfaltadas, uma van de 19+1 lugares. Onde a estrada passa a ser de cascalho ou sobe muito (Iruya, o Hornocal), usamos uma caminhonete 4x4 ou uma van preparada para esses caminhos. Informamos no orçamento, para que não haja surpresas na hora de buscar vocês.',
       'Depende de quantas pessoas viajam: até 4, em caminhonete 4x4; de 5 a 19, em uma van de 19+1 lugares. É assim em todos os destinos, no asfalto ou no cascalho, e o cartão de cada destino mostra o veículo para o seu grupo.'],
-  ],
-  'traslado-salta-cafayate.html': [
-    ['Traslado de Salta a Cafayate en combi con chofer', 'Traslado privado de Salta a Cafayate con chofer'],
-    ['La unidad se elige según el grupo y el equipaje.', POR_GRUPO.es],
-    ['La combi queda con el grupo: Cafayate', 'La unidad queda con el grupo: Cafayate'],
-    ['Con una combi con chofer, nadie', 'Con un traslado con chofer, nadie'],
-    ['Camionetas 4x4 para grupos chicos', HASTA_4.es],
-    ['La misma combi sigue por la Ruta 40', 'La misma unidad sigue por la Ruta 40'],
-    ['La unidad se elige según el grupo y el equipaje.', POR_GRUPO.es],
   ],
   'en/salta-to-cafayate-transfer.html': [
     ['We choose the vehicle for the group and the luggage.', POR_GRUPO.en],
@@ -306,15 +310,6 @@ export const UNIDADES = Object.freeze({
     ['A mesma van segue pela Ruta 40', 'O mesmo veículo segue pela Ruta 40'],
     ['O veículo é escolhido conforme o grupo e a bagagem.', POR_GRUPO.pt],
   ],
-  'traslado-salta-cachi.html': [
-    ['la unidad elegida según la época y el camino, y paradas', 'la unidad según cuántas personas viajen, y paradas'],
-    ['Combis de 19+1 plazas preparadas para ripio y camionetas 4x4', `${TRAMOS.es}, preparadas para ripio`],
-    ['Combi o camioneta 4x4 con chofer, elegida según la época y el estado del camino', 'Camioneta 4x4 o combi de 19+1 plazas con chofer, según el grupo'],
-    ['Por eso elegimos la unidad según la época y el estado del camino.', 'Por eso la camioneta 4x4 y la combi van preparadas para ripio.'],
-    ['Camionetas 4x4 para grupos chicos o cuando el camino lo pide', HASTA_4.es],
-    ['Le decimos qué unidad va al cotizar, según la época y el estado de la ruta', EN_LA_TARJETA.es],
-    ['Para los tramos de ripio también hay camionetas 4x4.', FOTO_4X4.es],
-  ],
   'en/salta-to-cachi-transfer.html': [
     ['the vehicle chosen for the season and the road, and stops', 'the vehicle for the size of your group, and stops'],
     ['19-seat minibuses prepared for gravel and 4x4 pickups', `${TRAMOS.en}, prepared for gravel`],
@@ -323,15 +318,6 @@ export const UNIDADES = Object.freeze({
     ['4x4 pickups for small groups or when the road calls for it', HASTA_4.en],
     ['We tell you which vehicle when we quote, based on the season and the road', EN_LA_TARJETA.en],
     ['For the gravel, 4x4 pickups as well.', FOTO_4X4.en],
-  ],
-  'traslado-salta-purmamarca-tilcara-humahuaca.html': [
-    ['Traslado en combi de Salta a Purmamarca', 'Traslado privado de Salta a Purmamarca'],
-    ['Una combi privada de 19+1 plazas con chofer profesional, desde su hotel', `Un ${VIAJE.es}, desde su hotel`],
-    ['Combi privada de 19+1 plazas; 4x4 o combi para ripio con el Hornocal', TRAMOS.es],
-    ['Combi privada de 19+1 plazas con chofer, desde', 'Camioneta 4x4 o combi de 19+1 plazas con chofer, según el grupo, desde'],
-    ['Una combi privada de 19+1 plazas con chofer profesional; para más', 'Una unidad privada con chofer profesional: camioneta 4x4 hasta 4 personas, combi de 19+1 plazas de 5 a 19; para más'],
-    ['Camioneta 4x4 o combi preparada para ripio cuando el plan incluye el Hornocal', 'Las dos unidades van preparadas para el ripio del Hornocal, si el plan lo incluye'],
-    ['¿Cuánto equipaje entra en la combi?', '¿Cuánto equipaje entra en la unidad?'],
   ],
   'en/salta-to-purmamarca-tilcara-humahuaca.html': [
     ['Salta to Purmamarca, Tilcara and Humahuaca by private minibus.', 'Private transfer from Salta to Purmamarca, Tilcara and Humahuaca.'],
@@ -351,13 +337,6 @@ export const UNIDADES = Object.freeze({
     ['Caminhonete 4x4 ou van preparada para cascalho quando o plano inclui o Hornocal', 'Os dois veículos vão preparados para o cascalho do Hornocal, se o plano incluir esse trecho'],
     ['Quanta bagagem cabe na van?', 'Quanta bagagem cabe no veículo?'],
   ],
-  'salinas-grandes-desde-salta.html': [
-    ['Una combi privada con chofer profesional, desde su hotel', `Un ${VIAJE.es}, desde su hotel`],
-    ['Combi privada de 19+1 plazas o camioneta 4x4, preparadas para la altura', `${TRAMOS.es}, preparadas para la altura`],
-    ['Combi privada con chofer, desde su hotel', 'Camioneta 4x4 o combi de 19+1 plazas con chofer, según el grupo, desde su hotel'],
-    ['Una combi privada de 19+1 plazas con chofer profesional; para más', 'Una unidad privada con chofer profesional: camioneta 4x4 hasta 4 personas, combi de 19+1 plazas de 5 a 19; para más'],
-    ['O una camioneta 4x4, según el grupo; unidades preparadas para la altura', 'Unidades preparadas para la altura'],
-  ],
   'en/salinas-grandes-from-salta.html': [
     ['A private minibus with a professional driver, from your hotel', `${VIAJE.en}, from your hotel`],
     ['A private 19-seat minibus or a 4x4 pickup, prepared for altitude', `${TRAMOS.en}, prepared for altitude`],
@@ -371,11 +350,6 @@ export const UNIDADES = Object.freeze({
     ['Van privativa com motorista, do seu hotel', 'Caminhonete 4x4 ou van de 19+1 lugares com motorista, conforme o grupo, do seu hotel'],
     ['Uma van privativa de 19+1 lugares para o grupo, com motorista profissional: um grupo de 4 a 10 pessoas viaja com espaço de sobra, e os grupos maiores', 'Um veículo privativo com motorista profissional: caminhonete 4x4 até 4 pessoas, van de 19+1 lugares de 5 a 19; os grupos maiores'],
     ['Ou uma caminhonete 4x4, conforme o grupo; veículos preparados para a altitude', 'Veículos preparados para a altitude'],
-  ],
-  'traslado-salta-san-antonio-de-los-cobres.html': [
-    ['Combis de 19+1 plazas o camionetas 4x4, según el grupo y el camino', TRAMOS.es],
-    ['El viaducto, en combi', 'El viaducto, por la Ruta 40'],
-    ['Combis de 19+1 plazas o camionetas 4x4, según el grupo y el camino', TRAMOS.es],
   ],
   'en/salta-to-san-antonio-de-los-cobres.html': [
     ['19-seat minibuses or 4x4 pickups, chosen for the group and the road', TRAMOS.en],
